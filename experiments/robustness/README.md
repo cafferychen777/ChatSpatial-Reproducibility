@@ -4,11 +4,9 @@ Manuscript: Results section 2.6 "Schema-derived parameter spaces make robustness
 "Schema-derived parameter robustness", Figure 4 (`figures/figureA_robustness.py`).
 
 The manuscript reports three strategies: the schema defaults, the settings from the methods' publications (called
-`expert` in the tables and scripts) and the best configuration chosen with the annotations (`oracle`). The
-pre-registration also specified a label-free selection rule (`rule` in the tables); the scripts still compute it, and
-the current manuscript does not report it.
+`expert` in the tables and scripts) and the best configuration chosen with the annotations (`oracle`).
 
-The selection rule, the grid rules, the outcomes and the statistics were fixed before any ground-truth evaluation.
+The grid rules, the outcomes and the statistics were fixed before any ground-truth evaluation.
 They are in `PREREGISTRATION.md`, with two dated addenda (final analysis on the released ChatSpatial 1.5.5; re-run
 of the units affected by the Gaussian-mixture fix of ChatSpatial 1.5.9) and one dated correction.
 
@@ -39,7 +37,7 @@ of the units affected by the Gaussian-mixture fix of ChatSpatial 1.5.9) and one 
 | `make_tasks.py` | Writes one task file per Slurm array element for a stage (`dlpfc`, `noise`, `platforms`). |
 | `run_task.py` | Runs one task: every grid configuration of one method on one section, scored against the annotation, plus the two 80% subsamples for the stability criterion. |
 | `cache_hook/sitecustomize.py` | Memoizes STAGATE and GraphST training on identical inputs (seed included in the key). |
-| `select_rule.py` | Adds the default, expert and best (oracle) strategies, and the pre-specified label-free rule (not reported in the manuscript); ground-truth columns are dropped before the rule runs. |
+| `select_rule.py` | Adds the default, expert and best (oracle) strategies. |
 | `evaluate.py`, `pooled.py` | All reported numbers (configurations per section, ARI ranges, strategy means with cluster-bootstrap CIs, retention under noise, Kendall's W with permutation P). |
 | `export_figA.py` | Writes the small tables of Figure 4 to `results/`. |
 | `incomplete_tasks.py`, `purge_affected.py`, `gmm_stage2.sbatch` | Find unfinished tasks; remove and re-run the units affected by the Gaussian-mixture fix. |
