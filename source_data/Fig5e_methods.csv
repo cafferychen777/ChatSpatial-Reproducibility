@@ -1,0 +1,31 @@
+cell_type,method,estimated,le_enriched,tc_enriched,samples
+CAF,CARD,True,11.0,0.0,12
+CAF,RCTD,False,,,12
+CAF,FlashDeconv,True,10.0,1.0,12
+Fibroblast,CARD,True,9.0,0.0,12
+Fibroblast,RCTD,True,10.0,0.0,12
+Fibroblast,FlashDeconv,True,10.0,1.0,12
+Macrophage,CARD,True,11.0,0.0,12
+Macrophage,RCTD,True,11.0,0.0,12
+Macrophage,FlashDeconv,True,8.0,0.0,12
+Endothelial,CARD,True,10.0,0.0,12
+Endothelial,RCTD,True,10.0,0.0,12
+Endothelial,FlashDeconv,True,8.0,0.0,12
+Myocyte,CARD,True,10.0,0.0,12
+Myocyte,RCTD,False,,,12
+Myocyte,FlashDeconv,True,7.0,0.0,12
+B cell,CARD,True,11.0,0.0,12
+B cell,RCTD,True,8.0,0.0,12
+B cell,FlashDeconv,True,1.0,0.0,12
+T cell,CARD,True,10.0,0.0,12
+T cell,RCTD,True,8.0,0.0,12
+T cell,FlashDeconv,True,1.0,0.0,12
+Dendritic,CARD,True,9.0,0.0,12
+Dendritic,RCTD,True,4.0,2.0,12
+Dendritic,FlashDeconv,True,0.0,0.0,12
+Mast cell,CARD,True,11.0,0.0,12
+Mast cell,RCTD,True,7.0,0.0,12
+Mast cell,FlashDeconv,True,0.0,0.0,12
+Cancer,CARD,True,0.0,6.0,12
+Cancer,RCTD,True,0.0,10.0,12
+Cancer,FlashDeconv,True,0.0,8.0,12

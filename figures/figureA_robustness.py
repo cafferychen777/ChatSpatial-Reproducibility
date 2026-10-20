@@ -1,8 +1,8 @@
 """
-Figure 4: schema-derived parameter spaces make robustness analysis and
-label-free parameter selection systematic (experiment A).
+Figure A: schema-derived parameter spaces make robustness analysis and
+cross-platform method comparison systematic (experiment A).
 
-Inputs are small tables exported from the final experiment-A
+Inputs are small tables exported on the cluster from the final ChatSpatial 1.5.5
 stages (dlpfc155, noise155, platforms155) by experiments/robustness/scripts/export_figA.py:
     experiments/robustness/results/strategy_scores_all.csv   ARI of each strategy per sample and method
     experiments/robustness/results/sensitivity_dlpfc.csv     min/median/max ARI over schema-valid configurations
@@ -11,7 +11,7 @@ stages (dlpfc155, noise155, platforms155) by experiments/robustness/scripts/expo
 
 Paper-wide style: Direction A ("Ink & Cobalt", figure_style.py). Methods take
 METHOD_COLORS (spatial methods tinted, graph clustering in greys), strategies
-STRATEGY_COLORS (schema defaults cobalt, label-free rule rust), and the
+STRATEGY_COLORS (schema defaults cobalt, publication settings grey), and the
 platform heatmap CMAP_SEQUENTIAL. Series are labelled directly on the data.
 
 Output: figures/figureA.pdf/.png and source data in source_data/.
@@ -69,7 +69,6 @@ METHOD_GROUPS = [(0, 3, "Spatial methods"), (4, 5, "Graph clustering")]
 STRATEGIES = [
     ("expert", "Publication settings", "s", True, 3.6),
     ("default", "Schema defaults", "o", True, 4.0),
-    ("rule", "Label-free rule", "D", True, 3.5),
     ("oracle", "Best configuration", "^", False, 4.3),
 ]
 # condition, tick label, group
@@ -200,18 +199,20 @@ def main() -> None:
     ax.set_ylabel("Mean ARI over six methods")
     ax.set_ylim(0.2, 0.72)
     ax.set_yticks([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
-    # Marker key in one line above the axes (strategies overlap too much for in-data labels).
+    # Marker key in two lines above the axes (strategies overlap too much for in-data labels).
     renderer = fig.canvas.get_renderer()
-    kx = ax.get_tightbbox(renderer).x0 / fig.dpi
-    ky = top_y0 + top_h + 0.17
-    for key, name, _, _, _ in STRATEGIES:
-        fig.add_artist(Line2D([(kx + 0.04) / W], [ky / H], transform=fig.transFigure, ls="none",
-                              **strategy_marker(key)))
-        t = fig.text((kx + 0.11) / W, ky / H, name, fontsize=6, va="center", ha="left",
-                     color=legible(STRATEGY_COLORS[name]) if key != "expert" else INK_SOFT)
-        kx += 0.11 + t.get_window_extent(renderer).width / fig.dpi + 0.17
+    kx0 = kx = ax.get_tightbbox(renderer).x0 / fig.dpi
+    rows = [STRATEGIES]
+    for i, row in enumerate(rows):
+        kx, ky = kx0, top_y0 + top_h + 0.17 - 0.13 * i
+        for key, name, _, _, _ in row:
+            fig.add_artist(Line2D([(kx + 0.04) / W], [ky / H], transform=fig.transFigure, ls="none",
+                                  **strategy_marker(key)))
+            t = fig.text((kx + 0.11) / W, ky / H, name, fontsize=6, va="center", ha="left",
+                         color=legible(STRATEGY_COLORS[name]) if key != "expert" else INK_SOFT)
+            kx += 0.11 + t.get_window_extent(renderer).width / fig.dpi + 0.17
     letters.append((ax, "b", 1))
-    by[["dataset", "section", "label", "expert", "default", "rule", "oracle"]].to_csv(
+    by[["dataset", "section", "label", "expert", "default", "oracle"]].to_csv(
         SOURCE_DIR / "Fig4b_strategies.csv", index=False)
 
     # ── c: retention of ARI under data degradation (paired with the clean data) ──
@@ -219,7 +220,7 @@ def main() -> None:
     xs = np.array([0.0, 1.0, 2.0, 3.75, 4.75])
     rows_c = []
     series = {}
-    for key, name in (("default", "Schema default"), ("rule", "Label-free rule")):
+    for key, name in (("default", "Schema default"),):
         vals = []
         for cond, _, _ in NOISE:
             r = noise[(noise.condition == cond) & (noise.strategy == key)].iloc[0]
@@ -229,7 +230,7 @@ def main() -> None:
                            "n_method_section_cells": int(r.n_cells)})
         series[key] = np.array(vals)
     ax.axhline(1.0, color=HAIRLINE, lw=0.6, zorder=0)
-    for key in ("rule", "default"):
+    for key in ("default",):
         sname = next(n for k, n, *_ in STRATEGIES if k == key)
         color = STRATEGY_COLORS[sname]
         v = series[key]
@@ -237,7 +238,8 @@ def main() -> None:
             ax.plot(xs[idx], v[idx], color=color, lw=1.0, zorder=2)
         ax.plot(xs, v, linestyle="none", zorder=3, **{**strategy_marker(key), "ms": 4.0 if key == "default" else 3.6})
         # Direct label at the end of the count-thinning series.
-        ax.text(xs[2] + 0.17, v[2], sname, ha="left", va="center", fontsize=6, color=color)
+        ax.text(xs[2] + 0.17, v[2], sname, ha="left", va="center", fontsize=6,
+                color=color if key == "default" else INK_SOFT)
     ax.set_xticks(xs)
     ax.set_xticklabels([n for _, n, _ in NOISE], fontsize=6)
     ax.tick_params(axis="x", length=0, pad=2.5)
@@ -255,11 +257,11 @@ def main() -> None:
     letters.append((ax, "c", 2))
     pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig4c_noise.csv", index=False)
 
-    # ── d: mean ARI of each method on each platform with the label-free rule; ranks annotated ──
+    # ── d: mean ARI of each method on each platform with the schema defaults; ranks annotated ──
     hx0, hw = right_x0 + 0.46, 2.42
     ax_d = ax = add_axes(fig, hx0, bot_y0 + 0.08, hw, bot_h - 0.08)
     cax = add_axes(fig, hx0 + hw + 0.12, bot_y0 + 0.08, 0.06, bot_h - 0.08)
-    sub = plat[plat.strategy == "rule"].pivot(index="platform", columns="method", values="ari")
+    sub = plat[plat.strategy == "default"].pivot(index="platform", columns="method", values="ari")
     sub = sub.loc[PLATFORMS, [k for k, _ in PLOT_METHODS]]
     cmap, norm = CMAP_SEQUENTIAL, Normalize(vmin=0.2, vmax=0.6)
     im = ax.pcolormesh(np.arange(sub.shape[1] + 1) - 0.5, np.arange(sub.shape[0] + 1) - 0.5, sub.values,

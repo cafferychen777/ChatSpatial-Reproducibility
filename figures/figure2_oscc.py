@@ -1,19 +1,19 @@
 """
-Figure 5 (file name figure2): OSCC spatial transcriptomics case study.
+Figure 2 (manuscript Fig. 5): OSCC spatial transcriptomics case study.
 Direction A ("Ink & Cobalt") style, authored at 180 mm width.
 
 Row 1 - Spatial discovery:
   [a] H&E + TC/LE spots (Sample 1)
   [b] H&E + TC/LE spots (Sample 9)
-  [c] Fibroblast deconvolution proportion (Sample 1)
+  [c] Fibroblast deconvolution proportion (Sample 9)
 
 Row 2 - Cellular composition:
   [d] Per-sample LE/TC enrichment heatmap (10 cell types x 12 samples)
-  [e] Consensus bar chart (rows shared with d)
+  [e] Samples enriched in TC / LE under CARD, RCTD and FlashDeconv (rows shared with d)
   [f] CellChat Fibroblast -> Cancer interactions, ECM-syndecan axis highlighted
 
 Row 3 - Molecular mechanism:
-  [g] FN1 spatial expression (Sample 1)
+  [g] FN1 spatial expression (Sample 9)
   [h] Moran's I of the TC and LE target genes, grouped by programme
 """
 
@@ -38,6 +38,7 @@ from scipy.spatial import cKDTree  # noqa: E402
 from figure_style import (  # noqa: E402
     CMAP_DIVERGING,
     CMAP_SEQUENTIAL,
+    COBALT,
     DOUBLE_COL,
     HAIRLINE,
     INK,
@@ -59,13 +60,16 @@ REPO_DIR = FIGURE_DIR.parent
 # Raw GEO files of GSE208253 (tissue_hires_image.png, tissue_positions_list.csv, scalefactors_json.json,
 # named {GSM}_{sample}_*), needed only for the H&E backgrounds and spot positions of panels a-c and g.
 GEO_DIR = Path(os.environ.get("OSCC_GEO_DIR", REPO_DIR / "raw_data" / "GSE208253"))
-CASE_DIR = REPO_DIR / "experiments" / "case_studies" / "oscc" / "results"
-# Every panel reads the ChatSpatial 1.5.7 run, in which each analysis step was an MCP tool call
-# (oscc/results/oscc157_tool_calls.jsonl): spot labels, FN1 expression, proportions, Moran's I and CellChat
-# tables written by oscc/scripts/oscc157_collect.py; Fig. 5d,e statistics and the Sample 1 Moran's I
-# summary written by experiments/case_studies/compute_case_study_stats.py.
-RUN_DIR = CASE_DIR / "tables"
-ANALYSIS_DIR = CASE_DIR / "stats"
+CASE_DIR = REPO_DIR / "experiments" / "case_studies" / "oscc"
+# Every panel reads the language-model-driven run (Claude Sonnet 5.5 calling ChatSpatial's MCP tools; run record
+# in experiments/case_studies/oscc/run2/): spot labels, FN1 expression, proportions, Moran's I and CellChat tables
+# in figure_inputs/run/ (collected by case_studies/scripts/casellm_collect.py); Fig. 5d statistics and the
+# Sample 1 Moran's I summary in figure_inputs/case/ (case_studies/scripts/compute_case_study_stats.py). Fig. 5e
+# adds the CARD and RCTD runs on the same spots (case_studies/deconvolution_concordance/), relabelled with the
+# TC/LE labels of this run and summarized with the FlashDeconv run in figure_inputs/triangulation_methods.csv
+# (case_studies/scripts/casellm_figure_inputs.py and oscc_deconv_triangulation.py).
+LLM_DIR = CASE_DIR / "figure_inputs"
+RUN_DIR = LLM_DIR / "run"
 SPOTS_DIR = RUN_DIR / "spots"
 
 # ── Constants ─────────────────────────────────────────────────────
@@ -282,19 +286,19 @@ def _region_key(ax: plt.Axes) -> None:
         x -= 0.07
 
 
-# ── Panel c: Fibroblast deconvolution map (s1) ────────────────────
+# ── Panel c: Fibroblast deconvolution map (s9, the section of b and g) ──
 
 def draw_panel_c(fig: plt.Figure, ax: plt.Axes) -> None:
-    pitch = _draw_he(ax, "s1")
-    _, pos, _ = _load_spatial_data("s1")
-    props = pd.read_csv(RUN_DIR / "proportions" / "s1.csv", index_col=0)
+    pitch = _draw_he(ax, "s9")
+    _, pos, _ = _load_spatial_data("s9")
+    props = pd.read_csv(RUN_DIR / "proportions" / "s9.csv", index_col=0)
     # Only spots analysed by the run (QC-passing) carry a proportion
     merged = pos.merge(props[["Fibroblast"]], left_on="barcode", right_index=True, how="inner")
     merged = merged.sort_values("Fibroblast")
     vals = merged["Fibroblast"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
                         cmap=CMAP_SEQUENTIAL, norm=Normalize(0, float(np.nanmax(vals))))
-    _identifier(ax, "Sample 1")
+    _identifier(ax, "Sample 9")
     _map_colorbar(fig, ax, sc, "Fibroblast proportion", [0, 0.4, 0.8])
 
 
@@ -304,7 +308,7 @@ VLIM = 5.0
 
 
 def draw_panel_d(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
-    df = pd.read_csv(ANALYSIS_DIR / "per_sample_tc_le_enrichment.csv")
+    df = pd.read_csv(LLM_DIR / "case" / "per_sample_tc_le_enrichment.csv")
     mat = (df.pivot(index="cell_type", columns="sample", values="log2fc")
            .reindex(index=CELLTYPE_ORDER, columns=SAMPLES).to_numpy(float))
     n_r, n_c = mat.shape
@@ -360,31 +364,38 @@ def draw_panel_d(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
                  ha="left", va="center", color=INK)
 
 
-# ── Panel e: consensus bars ───────────────────────────────────────
+# ── Panel e: enrichment under three deconvolution methods ───────
+
+# Methods in sub-row order (top to bottom within each cell-type row); FlashDeconv is the main analysis
+E_METHODS = ["CARD", "RCTD", "FlashDeconv"]
+E_COLORS = {"CARD": "#4D4D4D", "RCTD": "#ABABAB", "FlashDeconv": COBALT}
+E_TABLE = LLM_DIR / "triangulation_methods.csv"
+E_SOURCE = REPO_DIR / "source_data" / "Fig5e_methods.csv"
+
 
 def draw_panel_e(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
-    consensus = pd.read_csv(ANALYSIS_DIR / "consensus_tc_le_patterns.csv", index_col=0).reindex(CELLTYPE_ORDER)
-    le = consensus["le_enriched_count"].to_numpy(float)
-    tc = consensus["tc_enriched_count"].to_numpy(float)
-    n_total = 12
-    y = np.arange(len(CELLTYPE_ORDER)) + 0.5
-    bar_h = 0.62
-
-    ax.barh(y, le, height=bar_h, color=COLOR_LE, edgecolor="none", zorder=3)
-    ax.barh(y, -tc, height=bar_h, color=COLOR_TC, edgecolor="none", zorder=3)
-
-    # Clopper-Pearson 95% CI
-    ci = pd.read_csv(ANALYSIS_DIR / "consensus_binomial_ci.csv")
-    for yi, ct in zip(y, CELLTYPE_ORDER):
-        for direction, sign in (("LE", 1), ("TC", -1)):
-            row = ci[(ci["cell_type"] == ct) & (ci["direction"] == direction)]
-            if len(row) == 1 and row["k"].iloc[0] > 0:
-                lo, hi = row["ci_lower"].iloc[0] * n_total, row["ci_upper"].iloc[0] * n_total
-                ax.plot([sign * lo, sign * hi], [yi, yi], color=INK, lw=0.6, zorder=4,
-                        solid_capstyle="butt")
+    """Samples enriched in the TC (left) or the LE (right) per cell type under CARD, RCTD and FlashDeconv
+    (table written by scripts/oscc_deconv_triangulation.py)."""
+    tab = pd.read_csv(E_TABLE, dtype={"le_enriched": "Int64", "tc_enriched": "Int64"})
+    n_r = len(CELLTYPE_ORDER)
+    pitch, bar_h = 0.25, 0.21
+    offsets = {m: (i - 1) * pitch for i, m in enumerate(E_METHODS)}
+    src = []
+    for i, ct in enumerate(CELLTYPE_ORDER):
+        for m in E_METHODS:
+            r = tab[(tab["method"] == m) & (tab["cell_type"] == ct)].iloc[0]
+            yi = i + 0.5 + offsets[m]
+            src.append({"cell_type": CELLTYPE_DISPLAY.get(ct, ct), "method": m, "estimated": bool(r["estimated"]),
+                        "le_enriched": r["le_enriched"], "tc_enriched": r["tc_enriched"], "samples": 12})
+            if not r["estimated"]:
+                ax.text(-1.5, yi, "n.e.", fontsize=FS_SMALL, color=INK_SOFT, ha="right", va="center",
+                        zorder=4)
+                continue
+            ax.barh(yi, r["le_enriched"], height=bar_h, color=E_COLORS[m], edgecolor="none", zorder=3)
+            ax.barh(yi, -r["tc_enriched"], height=bar_h, color=E_COLORS[m], edgecolor="none", zorder=3)
+    pd.DataFrame(src).to_csv(E_SOURCE, index=False)
 
     # 75% threshold (>= 9 of 12 samples) in both directions
-    n_r = len(CELLTYPE_ORDER)
     for xv in (-9, 9):
         ax.plot([xv, xv], [0, n_r], color=INK_SOFT, lw=0.5, ls=(0, (2, 1.6)), zorder=2)
     ax.text(9, -0.12, "75%", fontsize=FS_SMALL, ha="center", va="bottom", color=INK_SOFT)
@@ -401,13 +412,18 @@ def draw_panel_e(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
     ax.set_xlabel("Samples enriched\n(← TC | LE →)", fontsize=FS_LABEL, labelpad=2,
                   linespacing=1.1)
 
-    # Direct TC / LE labels in the key band above each half
-    H = fig.get_size_inches()[1]
-    tr = mpl.transforms.blended_transform_factory(ax.transData, fig.transFigure)
-    ax.text(-6, 1 - key_y_in / H, "TC", transform=tr, fontsize=FS_TICK, color=COLOR_TC,
-            ha="center", va="center", fontweight="bold")
-    ax.text(6, 1 - key_y_in / H, "LE", transform=tr, fontsize=FS_TICK, color=COLOR_LE,
-            ha="center", va="center", fontweight="bold")
+    # Method key in the row's key band, in the sub-row order of the bars
+    W, H = fig.get_size_inches()
+    x = ax.get_position().x0
+    sw = 0.07
+    for m in E_METHODS:
+        fig.add_artist(mpatches.Rectangle((x, 1 - (key_y_in + sw / 2) / H), sw / W, sw / H,
+                                          transform=fig.transFigure, facecolor=E_COLORS[m],
+                                          edgecolor="none"))
+        t = fig.text(x + (sw + 0.03) / W, 1 - key_y_in / H, m, fontsize=FS_SMALL, color=INK,
+                     ha="left", va="center")
+        fig.canvas.draw()
+        x = t.get_window_extent().transformed(fig.transFigure.inverted()).x1 + 0.09 / W
 
 
 # ── Panel f: CellChat Fibroblast -> Cancer ────────────────────────
@@ -460,17 +476,17 @@ def draw_panel_f(ax: plt.Axes, key_y_in: float) -> None:
             color=INK, ha="left", va="center")
 
 
-# ── Panel g: FN1 spatial expression (s1) ──────────────────────────
+# ── Panel g: FN1 spatial expression (s9, the sample of panel b) ──
 
 def draw_panel_g(fig: plt.Figure, ax: plt.Axes) -> None:
-    pitch = _draw_he(ax, "s1")
-    _, pos, spots = _load_spatial_data("s1")
+    pitch = _draw_he(ax, "s9")
+    _, pos, spots = _load_spatial_data("s9")
     expr = spots[["FN1_lognorm"]]
     merged = pos.merge(expr, left_on="barcode", right_index=True, how="inner").sort_values("FN1_lognorm")
     vals = merged["FN1_lognorm"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
                         cmap=CMAP_SEQUENTIAL, norm=Normalize(0, float(np.nanmax(vals))))
-    _identifier(ax, "Sample 1")
+    _identifier(ax, "Sample 9")
     _map_colorbar(fig, ax, sc, ("FN1", " (log-normalized)"), [0, 2, 4])
 
 
@@ -483,9 +499,13 @@ PROGRAMMES = [
 
 
 def draw_panel_h(ax: plt.Axes) -> None:
-    df = pd.read_csv(ANALYSIS_DIR / "svg_target_genes_summary.csv")[["gene", "category", "moranI"]]
-    df = df.dropna(subset=["moranI"])
+    """Moran's I of the TC and LE target genes in each of the 12 sections (points) and the mean (bar end)."""
+    df = pd.read_csv(LLM_DIR / "case" / "svg_target_genes_summary.csv")[["gene", "category"]]
     df["category"] = df["category"].astype(str).str.upper()
+    allm = pd.read_csv(RUN_DIR / "moranI_results_all_samples.csv.gz")
+    per = allm[allm["gene"].isin(df["gene"])].pivot_table(index="gene", columns="sample", values="I")
+    df["moranI"] = df["gene"].map(per.mean(axis=1))
+    df = df.dropna(subset=["moranI"])
 
     rows, groups = [], []
     for key, name, desc in PROGRAMMES:
@@ -503,16 +523,20 @@ def draw_panel_h(ax: plt.Axes) -> None:
         yv += gap
     y_pos = np.array(y_pos)
 
+    rng = np.random.default_rng(5)
     for yp, (g, val, col) in zip(y_pos, rows):
         ax.plot([0, val], [yp, yp], color=col, lw=0.9, zorder=2, solid_capstyle="butt")
-        ax.scatter([val], [yp], s=14, color=col, linewidths=0, zorder=3)
+        pts = per.loc[g].dropna().to_numpy(float)
+        ax.scatter(pts, yp + rng.uniform(-0.18, 0.18, len(pts)), s=4, color=col, alpha=0.45,
+                   linewidths=0, zorder=3)
+        ax.scatter([val], [yp], s=16, color=col, linewidths=0, zorder=4)
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels([r[0] for r in rows], fontsize=FS_TICK, fontstyle="italic")
     ax.set_ylim(y_pos.max() + 0.6, y_pos.min() - 0.6)
-    ax.set_xlim(0, 0.6)
-    ax.set_xticks([0, 0.2, 0.4, 0.6])
-    ax.set_xlabel("Moran's $I$ (Sample 1)", fontsize=FS_LABEL, labelpad=2)
+    ax.set_xlim(0, 0.8)
+    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
+    ax.set_xlabel("Moran's $I$ (12 samples; large dot, mean)", fontsize=FS_LABEL, labelpad=2)
     ax.tick_params(axis="x", labelsize=FS_TICK, pad=1.5)
     ax.tick_params(axis="y", length=0, pad=2)
 
@@ -554,7 +578,7 @@ def main() -> None:
         asp[sid] = (x1 - x0) / (y1 - y0)
     gap = 0.22
     left, right = 0.12, 0.04
-    hmap = (W - left - right - 2 * gap) / (2 * asp["s1"] + asp["s9"])
+    hmap = (W - left - right - 2 * gap) / (asp["s1"] + 2 * asp["s9"])
     wa, wb = asp["s1"] * hmap, asp["s9"] * hmap
 
     r1 = 0.17                     # top of row-1 maps
@@ -571,13 +595,13 @@ def main() -> None:
 
     ax_a = axin(left, r1, wa, hmap)
     ax_b = axin(left + wa + gap, r1, wb, hmap)
-    ax_c = axin(left + wa + wb + 2 * gap, r1, wa, hmap)
+    ax_c = axin(left + wa + wb + 2 * gap, r1, wb, hmap)
 
     ax_d = axin(0.62, r2, 2.55, h2)
     ax_e = axin(3.27, r2, 1.02, h2)
     ax_f = axin(5.30, r2, 1.20, h2)
 
-    ax_g = axin(left, r3, asp["s1"] * g_h, g_h)
+    ax_g = axin(left, r3, asp["s9"] * g_h, g_h)
     h_top = r3 + 0.08
     ax_h = axin(3.30, h_top, 2.45, g_h - 0.40)
 

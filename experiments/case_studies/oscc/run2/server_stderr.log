@@ -1,0 +1,1689 @@
+Starting ChatSpatial server with stdio transport...
+[10/19/26 04:13:46] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/r                           
+                             ef/puram_hnscc_log.h5ad                            
+                             (type: generic)                                    
+[10/19/26 04:13:47] INFO     Loaded data does not contain     data_loader.py:397
+                             proven raw integer counts. Run                     
+                             preprocess_data() to generate a                    
+                             counts layer.                                      
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             generic data with 5902                             
+                             cells and 23686 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s1 (type:                              
+                             visium)                                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/data_loader.py:172: FutureWarning: The function read_visium is deprecated and will be removed in the future. Use :func:`squidpy.read.visium` instead.
+  return scanpy.read_visium(data_path)
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    ERROR    MCP tool load_data failed          mcp_utils.py:211
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:481 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    478 │   │   adata.uns["spat │                 
+                             │    479 │   │   for res in ["hi │                 
+                             │    480 │   │   │   try:        │                 
+                             │ ❱  481 │   │   │   │   adata.u │                 
+                             │    482 │   │   │   │   │   str │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/matp │                 
+                             │ lotlib/image.py:1594 in imread │                 
+                             │                                │                 
+                             │   1591 │   │   │   "result to  │                 
+                             │   1592 │   │   │   "``np.array │                 
+                             │   1593 │   │   │   )           │                 
+                             │ ❱ 1594 │   with img_open(fname │                 
+                             │   1595 │   │   return (_pil_pn │                 
+                             │   1596 │   │   │   │   if isin │                 
+                             │   1597 │   │   │   │   pil_to_ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/PIL/ │                 
+                             │ ImageFile.py:138 in __init__   │                 
+                             │                                │                 
+                             │   135 │   │   self._fp: IO[byt │                 
+                             │   136 │   │   if is_path(fp):  │                 
+                             │   137 │   │   │   # filename   │                 
+                             │ ❱ 138 │   │   │   self.fp = op │                 
+                             │   139 │   │   │   self.filenam │                 
+                             │   140 │   │   │   self._exclus │                 
+                             │   141 │   │   else:            │                 
+                             ╰────────────────────────────────╯                 
+                             FileNotFoundError: [Errno 2] No                    
+                             such file or directory:                            
+                             '/scratch/user/cafferychen777/case                 
+                             llm/data/oscc/input/visium/s1/spat                 
+                             ial/tissue_lowres_image.png'                       
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:263 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   260 │   """Load a Visium dat │                 
+                             │   261 │   try:                 │                 
+                             │   262 │   │   if os.path.isdir │                 
+                             │ ❱ 263 │   │   │   return _load │                 
+                             │   264 │   │   if os.path.isfil │                 
+                             │   265 │   │   │   return _load │                 
+                             │   266 │   │   if os.path.isfil │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:172 in          │                 
+                             │ _load_visium_directory         │                 
+                             │                                │                 
+                             │   169 │   h5_matrix = os.path. │                 
+                             │   170 │   matrix_dir = os.path │                 
+                             │   171 │   if os.path.exists(h5 │                 
+                             │ ❱ 172 │   │   return scanpy.re │                 
+                             │   173 │   if not os.path.isdir │                 
+                             │   174 │   │   raise DataCompat │                 
+                             │   175 │   │   │   f"Directory  │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/typi │                 
+                             │ ng_extensions.py:3140 in       │                 
+                             │ wrapper                        │                 
+                             │                                │                 
+                             │   3137 │   │   │   │   @functo │                 
+                             │   3138 │   │   │   │   def wra │                 
+                             │   3139 │   │   │   │   │   war │                 
+                             │ ❱ 3140 │   │   │   │   │   ret │                 
+                             │   3141 │   │   │   │           │                 
+                             │   3142 │   │   │   │   if insp │                 
+                             │   3143 │   │   │   │   │   # B │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:486 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │    485 │   │   │   │   msg = f │                 
+                             │ ❱  486 │   │   │   │   raise O │                 
+                             │    487 │   │                   │                 
+                             │    488 │   │   # read json sca │                 
+                             │    489 │   │   adata.uns["spat │                 
+                             ╰────────────────────────────────╯                 
+                             OSError: Could not find                            
+                             'lowres_image'                                     
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ mcp_utils.py:206 in wrapper    │                 
+                             │                                │                 
+                             │   203 │   │   @wraps(func)     │                 
+                             │   204 │   │   async def wrappe │                 
+                             │   205 │   │   │   try:         │                 
+                             │ ❱ 206 │   │   │   │   return a │                 
+                             │   207 │   │   │   except USER_ │                 
+                             │   208 │   │   │   │   # User e │                 
+                             │   209 │   │   │   │   raise    │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/server │                 
+                             │ .py:120 in load_data           │                 
+                             │                                │                 
+                             │   117 │                        │                 
+                             │   118 │   # Stage the dataset  │                 
+                             │   119 │   # result has passed  │                 
+                             │ ❱ 120 │   data_id, dataset_inf │                 
+                             │   121 │                        │                 
+                             │   122 │   # Convert column inf │                 
+                             │   123 │   obs_columns = (      │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/spatia │                 
+                             │ l_mcp_adapter.py:211 in        │                 
+                             │ stage_dataset                  │                 
+                             │                                │                 
+                             │   208 │   │   """              │                 
+                             │   209 │   │   from .utils.data │                 
+                             │   210 │   │                    │                 
+                             │ ❱ 211 │   │   dataset_info = a │                 
+                             │   212 │   │   data_id = self.r │                 
+                             │   213 │   │   prepared = dict( │                 
+                             │   214 │   │   self._materializ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:164 in          │                 
+                             │ load_spatial_data              │                 
+                             │                                │                 
+                             │   161 │   name: Optional[str]  │                 
+                             │   162 ) -> dict[str, Any]:     │                 
+                             │   163 │   """Load spatial data │                 
+                             │ ❱ 164 │   return await run_syn │                 
+                             │   165                          │                 
+                             │   166                          │                 
+                             │   167 def _load_visium_directo │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ async_utils.py:19 in run_sync  │                 
+                             │                                │                 
+                             │    16                          │                 
+                             │    17 async def run_sync(funct │                 
+                             │    18 │   """Run blocking work │                 
+                             │ ❱  19 │   return await asyncio │                 
+                             │    20                          │                 
+                             │    21                          │                 
+                             │    22 def _run_pickled_callabl │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/asyncio/threads.py │                 
+                             │ :25 in to_thread               │                 
+                             │                                │                 
+                             │   22 │   loop = events.get_run │                 
+                             │   23 │   ctx = contextvars.cop │                 
+                             │   24 │   func_call = functools │                 
+                             │ ❱ 25 │   return await loop.run │                 
+                             │   26                           │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/concurrent/futures │                 
+                             │ /thread.py:59 in run           │                 
+                             │                                │                 
+                             │    56 │   │   │   return       │                 
+                             │    57 │   │                    │                 
+                             │    58 │   │   try:             │                 
+                             │ ❱  59 │   │   │   result = sel │                 
+                             │    60 │   │   except BaseExcep │                 
+                             │    61 │   │   │   self.future. │                 
+                             │    62 │   │   │   # Break a re │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:489 in          │                 
+                             │ _load_spatial_data_sync        │                 
+                             │                                │                 
+                             │   486 │   import scanpy as sc  │                 
+                             │   487 │                        │                 
+                             │   488 │   if platform == "visi │                 
+                             │ ❱ 489 │   │   adata = _load_vi │                 
+                             │   490 │   elif platform == "xe │                 
+                             │   491 │   │   adata = _load_xe │                 
+                             │   492                          │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:283 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   280 │   except FileNotFoundE │                 
+                             │   281 │   │   raise DataNotFou │                 
+                             │   282 │   except Exception as  │                 
+                             │ ❱ 283 │   │   raise Processing │                 
+                             │   284                          │                 
+                             │   285                          │                 
+                             │   286 def _align_xenium_metada │                 
+                             ╰────────────────────────────────╯                 
+                             ProcessingError: Error loading                     
+                             Visium data from                                   
+                             /scratch/user/cafferychen777/casel                 
+                             lm/data/oscc/input/visium/s1:                      
+                             Could not find 'lowres_image'                      
+[10/19/26 04:13:48] INFO     Tool 'load_data' failed: "Error       server.py:453
+                             executing tool load_data:                          
+                             ProcessingError: Error loading Visium              
+                             data from                                          
+                             /scratch/user/cafferychen777/casellm/              
+                             data/oscc/input/visium/s1: Could not               
+                             find 'lowres_image'"                               
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s2 (type:                              
+                             visium)                                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/data_loader.py:172: FutureWarning: The function read_visium is deprecated and will be removed in the future. Use :func:`squidpy.read.visium` instead.
+  return scanpy.read_visium(data_path)
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    ERROR    MCP tool load_data failed          mcp_utils.py:211
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:481 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    478 │   │   adata.uns["spat │                 
+                             │    479 │   │   for res in ["hi │                 
+                             │    480 │   │   │   try:        │                 
+                             │ ❱  481 │   │   │   │   adata.u │                 
+                             │    482 │   │   │   │   │   str │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/matp │                 
+                             │ lotlib/image.py:1594 in imread │                 
+                             │                                │                 
+                             │   1591 │   │   │   "result to  │                 
+                             │   1592 │   │   │   "``np.array │                 
+                             │   1593 │   │   │   )           │                 
+                             │ ❱ 1594 │   with img_open(fname │                 
+                             │   1595 │   │   return (_pil_pn │                 
+                             │   1596 │   │   │   │   if isin │                 
+                             │   1597 │   │   │   │   pil_to_ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/PIL/ │                 
+                             │ ImageFile.py:138 in __init__   │                 
+                             │                                │                 
+                             │   135 │   │   self._fp: IO[byt │                 
+                             │   136 │   │   if is_path(fp):  │                 
+                             │   137 │   │   │   # filename   │                 
+                             │ ❱ 138 │   │   │   self.fp = op │                 
+                             │   139 │   │   │   self.filenam │                 
+                             │   140 │   │   │   self._exclus │                 
+                             │   141 │   │   else:            │                 
+                             ╰────────────────────────────────╯                 
+                             FileNotFoundError: [Errno 2] No                    
+                             such file or directory:                            
+                             '/scratch/user/cafferychen777/case                 
+                             llm/data/oscc/input/visium/s2/spat                 
+                             ial/tissue_lowres_image.png'                       
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:263 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   260 │   """Load a Visium dat │                 
+                             │   261 │   try:                 │                 
+                             │   262 │   │   if os.path.isdir │                 
+                             │ ❱ 263 │   │   │   return _load │                 
+                             │   264 │   │   if os.path.isfil │                 
+                             │   265 │   │   │   return _load │                 
+                             │   266 │   │   if os.path.isfil │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:172 in          │                 
+                             │ _load_visium_directory         │                 
+                             │                                │                 
+                             │   169 │   h5_matrix = os.path. │                 
+                             │   170 │   matrix_dir = os.path │                 
+                             │   171 │   if os.path.exists(h5 │                 
+                             │ ❱ 172 │   │   return scanpy.re │                 
+                             │   173 │   if not os.path.isdir │                 
+                             │   174 │   │   raise DataCompat │                 
+                             │   175 │   │   │   f"Directory  │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/typi │                 
+                             │ ng_extensions.py:3140 in       │                 
+                             │ wrapper                        │                 
+                             │                                │                 
+                             │   3137 │   │   │   │   @functo │                 
+                             │   3138 │   │   │   │   def wra │                 
+                             │   3139 │   │   │   │   │   war │                 
+                             │ ❱ 3140 │   │   │   │   │   ret │                 
+                             │   3141 │   │   │   │           │                 
+                             │   3142 │   │   │   │   if insp │                 
+                             │   3143 │   │   │   │   │   # B │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:486 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │    485 │   │   │   │   msg = f │                 
+                             │ ❱  486 │   │   │   │   raise O │                 
+                             │    487 │   │                   │                 
+                             │    488 │   │   # read json sca │                 
+                             │    489 │   │   adata.uns["spat │                 
+                             ╰────────────────────────────────╯                 
+                             OSError: Could not find                            
+                             'lowres_image'                                     
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ mcp_utils.py:206 in wrapper    │                 
+                             │                                │                 
+                             │   203 │   │   @wraps(func)     │                 
+                             │   204 │   │   async def wrappe │                 
+                             │   205 │   │   │   try:         │                 
+                             │ ❱ 206 │   │   │   │   return a │                 
+                             │   207 │   │   │   except USER_ │                 
+                             │   208 │   │   │   │   # User e │                 
+                             │   209 │   │   │   │   raise    │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/server │                 
+                             │ .py:120 in load_data           │                 
+                             │                                │                 
+                             │   117 │                        │                 
+                             │   118 │   # Stage the dataset  │                 
+                             │   119 │   # result has passed  │                 
+                             │ ❱ 120 │   data_id, dataset_inf │                 
+                             │   121 │                        │                 
+                             │   122 │   # Convert column inf │                 
+                             │   123 │   obs_columns = (      │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/spatia │                 
+                             │ l_mcp_adapter.py:211 in        │                 
+                             │ stage_dataset                  │                 
+                             │                                │                 
+                             │   208 │   │   """              │                 
+                             │   209 │   │   from .utils.data │                 
+                             │   210 │   │                    │                 
+                             │ ❱ 211 │   │   dataset_info = a │                 
+                             │   212 │   │   data_id = self.r │                 
+                             │   213 │   │   prepared = dict( │                 
+                             │   214 │   │   self._materializ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:164 in          │                 
+                             │ load_spatial_data              │                 
+                             │                                │                 
+                             │   161 │   name: Optional[str]  │                 
+                             │   162 ) -> dict[str, Any]:     │                 
+                             │   163 │   """Load spatial data │                 
+                             │ ❱ 164 │   return await run_syn │                 
+                             │   165                          │                 
+                             │   166                          │                 
+                             │   167 def _load_visium_directo │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ async_utils.py:19 in run_sync  │                 
+                             │                                │                 
+                             │    16                          │                 
+                             │    17 async def run_sync(funct │                 
+                             │    18 │   """Run blocking work │                 
+                             │ ❱  19 │   return await asyncio │                 
+                             │    20                          │                 
+                             │    21                          │                 
+                             │    22 def _run_pickled_callabl │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/asyncio/threads.py │                 
+                             │ :25 in to_thread               │                 
+                             │                                │                 
+                             │   22 │   loop = events.get_run │                 
+                             │   23 │   ctx = contextvars.cop │                 
+                             │   24 │   func_call = functools │                 
+                             │ ❱ 25 │   return await loop.run │                 
+                             │   26                           │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/concurrent/futures │                 
+                             │ /thread.py:59 in run           │                 
+                             │                                │                 
+                             │    56 │   │   │   return       │                 
+                             │    57 │   │                    │                 
+                             │    58 │   │   try:             │                 
+                             │ ❱  59 │   │   │   result = sel │                 
+                             │    60 │   │   except BaseExcep │                 
+                             │    61 │   │   │   self.future. │                 
+                             │    62 │   │   │   # Break a re │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:489 in          │                 
+                             │ _load_spatial_data_sync        │                 
+                             │                                │                 
+                             │   486 │   import scanpy as sc  │                 
+                             │   487 │                        │                 
+                             │   488 │   if platform == "visi │                 
+                             │ ❱ 489 │   │   adata = _load_vi │                 
+                             │   490 │   elif platform == "xe │                 
+                             │   491 │   │   adata = _load_xe │                 
+                             │   492                          │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:283 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   280 │   except FileNotFoundE │                 
+                             │   281 │   │   raise DataNotFou │                 
+                             │   282 │   except Exception as  │                 
+                             │ ❱ 283 │   │   raise Processing │                 
+                             │   284                          │                 
+                             │   285                          │                 
+                             │   286 def _align_xenium_metada │                 
+                             ╰────────────────────────────────╯                 
+                             ProcessingError: Error loading                     
+                             Visium data from                                   
+                             /scratch/user/cafferychen777/casel                 
+                             lm/data/oscc/input/visium/s2:                      
+                             Could not find 'lowres_image'                      
+[10/19/26 04:13:49] INFO     Tool 'load_data' failed: "Error       server.py:453
+                             executing tool load_data:                          
+                             ProcessingError: Error loading Visium              
+                             data from                                          
+                             /scratch/user/cafferychen777/casellm/              
+                             data/oscc/input/visium/s2: Could not               
+                             find 'lowres_image'"                               
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s3 (type:                              
+                             visium)                                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/data_loader.py:172: FutureWarning: The function read_visium is deprecated and will be removed in the future. Use :func:`squidpy.read.visium` instead.
+  return scanpy.read_visium(data_path)
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    ERROR    MCP tool load_data failed          mcp_utils.py:211
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:481 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    478 │   │   adata.uns["spat │                 
+                             │    479 │   │   for res in ["hi │                 
+                             │    480 │   │   │   try:        │                 
+                             │ ❱  481 │   │   │   │   adata.u │                 
+                             │    482 │   │   │   │   │   str │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/matp │                 
+                             │ lotlib/image.py:1594 in imread │                 
+                             │                                │                 
+                             │   1591 │   │   │   "result to  │                 
+                             │   1592 │   │   │   "``np.array │                 
+                             │   1593 │   │   │   )           │                 
+                             │ ❱ 1594 │   with img_open(fname │                 
+                             │   1595 │   │   return (_pil_pn │                 
+                             │   1596 │   │   │   │   if isin │                 
+                             │   1597 │   │   │   │   pil_to_ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/PIL/ │                 
+                             │ ImageFile.py:138 in __init__   │                 
+                             │                                │                 
+                             │   135 │   │   self._fp: IO[byt │                 
+                             │   136 │   │   if is_path(fp):  │                 
+                             │   137 │   │   │   # filename   │                 
+                             │ ❱ 138 │   │   │   self.fp = op │                 
+                             │   139 │   │   │   self.filenam │                 
+                             │   140 │   │   │   self._exclus │                 
+                             │   141 │   │   else:            │                 
+                             ╰────────────────────────────────╯                 
+                             FileNotFoundError: [Errno 2] No                    
+                             such file or directory:                            
+                             '/scratch/user/cafferychen777/case                 
+                             llm/data/oscc/input/visium/s3/spat                 
+                             ial/tissue_lowres_image.png'                       
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:263 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   260 │   """Load a Visium dat │                 
+                             │   261 │   try:                 │                 
+                             │   262 │   │   if os.path.isdir │                 
+                             │ ❱ 263 │   │   │   return _load │                 
+                             │   264 │   │   if os.path.isfil │                 
+                             │   265 │   │   │   return _load │                 
+                             │   266 │   │   if os.path.isfil │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:172 in          │                 
+                             │ _load_visium_directory         │                 
+                             │                                │                 
+                             │   169 │   h5_matrix = os.path. │                 
+                             │   170 │   matrix_dir = os.path │                 
+                             │   171 │   if os.path.exists(h5 │                 
+                             │ ❱ 172 │   │   return scanpy.re │                 
+                             │   173 │   if not os.path.isdir │                 
+                             │   174 │   │   raise DataCompat │                 
+                             │   175 │   │   │   f"Directory  │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/typi │                 
+                             │ ng_extensions.py:3140 in       │                 
+                             │ wrapper                        │                 
+                             │                                │                 
+                             │   3137 │   │   │   │   @functo │                 
+                             │   3138 │   │   │   │   def wra │                 
+                             │   3139 │   │   │   │   │   war │                 
+                             │ ❱ 3140 │   │   │   │   │   ret │                 
+                             │   3141 │   │   │   │           │                 
+                             │   3142 │   │   │   │   if insp │                 
+                             │   3143 │   │   │   │   │   # B │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:486 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │    485 │   │   │   │   msg = f │                 
+                             │ ❱  486 │   │   │   │   raise O │                 
+                             │    487 │   │                   │                 
+                             │    488 │   │   # read json sca │                 
+                             │    489 │   │   adata.uns["spat │                 
+                             ╰────────────────────────────────╯                 
+                             OSError: Could not find                            
+                             'lowres_image'                                     
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ mcp_utils.py:206 in wrapper    │                 
+                             │                                │                 
+                             │   203 │   │   @wraps(func)     │                 
+                             │   204 │   │   async def wrappe │                 
+                             │   205 │   │   │   try:         │                 
+                             │ ❱ 206 │   │   │   │   return a │                 
+                             │   207 │   │   │   except USER_ │                 
+                             │   208 │   │   │   │   # User e │                 
+                             │   209 │   │   │   │   raise    │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/server │                 
+                             │ .py:120 in load_data           │                 
+                             │                                │                 
+                             │   117 │                        │                 
+                             │   118 │   # Stage the dataset  │                 
+                             │   119 │   # result has passed  │                 
+                             │ ❱ 120 │   data_id, dataset_inf │                 
+                             │   121 │                        │                 
+                             │   122 │   # Convert column inf │                 
+                             │   123 │   obs_columns = (      │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/spatia │                 
+                             │ l_mcp_adapter.py:211 in        │                 
+                             │ stage_dataset                  │                 
+                             │                                │                 
+                             │   208 │   │   """              │                 
+                             │   209 │   │   from .utils.data │                 
+                             │   210 │   │                    │                 
+                             │ ❱ 211 │   │   dataset_info = a │                 
+                             │   212 │   │   data_id = self.r │                 
+                             │   213 │   │   prepared = dict( │                 
+                             │   214 │   │   self._materializ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:164 in          │                 
+                             │ load_spatial_data              │                 
+                             │                                │                 
+                             │   161 │   name: Optional[str]  │                 
+                             │   162 ) -> dict[str, Any]:     │                 
+                             │   163 │   """Load spatial data │                 
+                             │ ❱ 164 │   return await run_syn │                 
+                             │   165                          │                 
+                             │   166                          │                 
+                             │   167 def _load_visium_directo │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ async_utils.py:19 in run_sync  │                 
+                             │                                │                 
+                             │    16                          │                 
+                             │    17 async def run_sync(funct │                 
+                             │    18 │   """Run blocking work │                 
+                             │ ❱  19 │   return await asyncio │                 
+                             │    20                          │                 
+                             │    21                          │                 
+                             │    22 def _run_pickled_callabl │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/asyncio/threads.py │                 
+                             │ :25 in to_thread               │                 
+                             │                                │                 
+                             │   22 │   loop = events.get_run │                 
+                             │   23 │   ctx = contextvars.cop │                 
+                             │   24 │   func_call = functools │                 
+                             │ ❱ 25 │   return await loop.run │                 
+                             │   26                           │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/concurrent/futures │                 
+                             │ /thread.py:59 in run           │                 
+                             │                                │                 
+                             │    56 │   │   │   return       │                 
+                             │    57 │   │                    │                 
+                             │    58 │   │   try:             │                 
+                             │ ❱  59 │   │   │   result = sel │                 
+                             │    60 │   │   except BaseExcep │                 
+                             │    61 │   │   │   self.future. │                 
+                             │    62 │   │   │   # Break a re │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:489 in          │                 
+                             │ _load_spatial_data_sync        │                 
+                             │                                │                 
+                             │   486 │   import scanpy as sc  │                 
+                             │   487 │                        │                 
+                             │   488 │   if platform == "visi │                 
+                             │ ❱ 489 │   │   adata = _load_vi │                 
+                             │   490 │   elif platform == "xe │                 
+                             │   491 │   │   adata = _load_xe │                 
+                             │   492                          │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:283 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   280 │   except FileNotFoundE │                 
+                             │   281 │   │   raise DataNotFou │                 
+                             │   282 │   except Exception as  │                 
+                             │ ❱ 283 │   │   raise Processing │                 
+                             │   284                          │                 
+                             │   285                          │                 
+                             │   286 def _align_xenium_metada │                 
+                             ╰────────────────────────────────╯                 
+                             ProcessingError: Error loading                     
+                             Visium data from                                   
+                             /scratch/user/cafferychen777/casel                 
+                             lm/data/oscc/input/visium/s3:                      
+                             Could not find 'lowres_image'                      
+                    INFO     Tool 'load_data' failed: "Error       server.py:453
+                             executing tool load_data:                          
+                             ProcessingError: Error loading Visium              
+                             data from                                          
+                             /scratch/user/cafferychen777/casellm/              
+                             data/oscc/input/visium/s3: Could not               
+                             find 'lowres_image'"                               
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s4 (type:                              
+                             visium)                                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/data_loader.py:172: FutureWarning: The function read_visium is deprecated and will be removed in the future. Use :func:`squidpy.read.visium` instead.
+  return scanpy.read_visium(data_path)
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:13:50] ERROR    MCP tool load_data failed          mcp_utils.py:211
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:481 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    478 │   │   adata.uns["spat │                 
+                             │    479 │   │   for res in ["hi │                 
+                             │    480 │   │   │   try:        │                 
+                             │ ❱  481 │   │   │   │   adata.u │                 
+                             │    482 │   │   │   │   │   str │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/matp │                 
+                             │ lotlib/image.py:1594 in imread │                 
+                             │                                │                 
+                             │   1591 │   │   │   "result to  │                 
+                             │   1592 │   │   │   "``np.array │                 
+                             │   1593 │   │   │   )           │                 
+                             │ ❱ 1594 │   with img_open(fname │                 
+                             │   1595 │   │   return (_pil_pn │                 
+                             │   1596 │   │   │   │   if isin │                 
+                             │   1597 │   │   │   │   pil_to_ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/PIL/ │                 
+                             │ ImageFile.py:138 in __init__   │                 
+                             │                                │                 
+                             │   135 │   │   self._fp: IO[byt │                 
+                             │   136 │   │   if is_path(fp):  │                 
+                             │   137 │   │   │   # filename   │                 
+                             │ ❱ 138 │   │   │   self.fp = op │                 
+                             │   139 │   │   │   self.filenam │                 
+                             │   140 │   │   │   self._exclus │                 
+                             │   141 │   │   else:            │                 
+                             ╰────────────────────────────────╯                 
+                             FileNotFoundError: [Errno 2] No                    
+                             such file or directory:                            
+                             '/scratch/user/cafferychen777/case                 
+                             llm/data/oscc/input/visium/s4/spat                 
+                             ial/tissue_lowres_image.png'                       
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:263 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   260 │   """Load a Visium dat │                 
+                             │   261 │   try:                 │                 
+                             │   262 │   │   if os.path.isdir │                 
+                             │ ❱ 263 │   │   │   return _load │                 
+                             │   264 │   │   if os.path.isfil │                 
+                             │   265 │   │   │   return _load │                 
+                             │   266 │   │   if os.path.isfil │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:172 in          │                 
+                             │ _load_visium_directory         │                 
+                             │                                │                 
+                             │   169 │   h5_matrix = os.path. │                 
+                             │   170 │   matrix_dir = os.path │                 
+                             │   171 │   if os.path.exists(h5 │                 
+                             │ ❱ 172 │   │   return scanpy.re │                 
+                             │   173 │   if not os.path.isdir │                 
+                             │   174 │   │   raise DataCompat │                 
+                             │   175 │   │   │   f"Directory  │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/typi │                 
+                             │ ng_extensions.py:3140 in       │                 
+                             │ wrapper                        │                 
+                             │                                │                 
+                             │   3137 │   │   │   │   @functo │                 
+                             │   3138 │   │   │   │   def wra │                 
+                             │   3139 │   │   │   │   │   war │                 
+                             │ ❱ 3140 │   │   │   │   │   ret │                 
+                             │   3141 │   │   │   │           │                 
+                             │   3142 │   │   │   │   if insp │                 
+                             │   3143 │   │   │   │   │   # B │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/site-packages/scan │                 
+                             │ py/readwrite.py:486 in         │                 
+                             │ read_visium                    │                 
+                             │                                │                 
+                             │    483 │   │   │   │   )       │                 
+                             │    484 │   │   │   except Exce │                 
+                             │    485 │   │   │   │   msg = f │                 
+                             │ ❱  486 │   │   │   │   raise O │                 
+                             │    487 │   │                   │                 
+                             │    488 │   │   # read json sca │                 
+                             │    489 │   │   adata.uns["spat │                 
+                             ╰────────────────────────────────╯                 
+                             OSError: Could not find                            
+                             'lowres_image'                                     
+                                                                                
+                             The above exception was the direct                 
+                             cause of the following exception:                  
+                                                                                
+                             ╭─ Traceback (most recent call l─╮                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ mcp_utils.py:206 in wrapper    │                 
+                             │                                │                 
+                             │   203 │   │   @wraps(func)     │                 
+                             │   204 │   │   async def wrappe │                 
+                             │   205 │   │   │   try:         │                 
+                             │ ❱ 206 │   │   │   │   return a │                 
+                             │   207 │   │   │   except USER_ │                 
+                             │   208 │   │   │   │   # User e │                 
+                             │   209 │   │   │   │   raise    │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/server │                 
+                             │ .py:120 in load_data           │                 
+                             │                                │                 
+                             │   117 │                        │                 
+                             │   118 │   # Stage the dataset  │                 
+                             │   119 │   # result has passed  │                 
+                             │ ❱ 120 │   data_id, dataset_inf │                 
+                             │   121 │                        │                 
+                             │   122 │   # Convert column inf │                 
+                             │   123 │   obs_columns = (      │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/spatia │                 
+                             │ l_mcp_adapter.py:211 in        │                 
+                             │ stage_dataset                  │                 
+                             │                                │                 
+                             │   208 │   │   """              │                 
+                             │   209 │   │   from .utils.data │                 
+                             │   210 │   │                    │                 
+                             │ ❱ 211 │   │   dataset_info = a │                 
+                             │   212 │   │   data_id = self.r │                 
+                             │   213 │   │   prepared = dict( │                 
+                             │   214 │   │   self._materializ │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:164 in          │                 
+                             │ load_spatial_data              │                 
+                             │                                │                 
+                             │   161 │   name: Optional[str]  │                 
+                             │   162 ) -> dict[str, Any]:     │                 
+                             │   163 │   """Load spatial data │                 
+                             │ ❱ 164 │   return await run_syn │                 
+                             │   165                          │                 
+                             │   166                          │                 
+                             │   167 def _load_visium_directo │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ async_utils.py:19 in run_sync  │                 
+                             │                                │                 
+                             │    16                          │                 
+                             │    17 async def run_sync(funct │                 
+                             │    18 │   """Run blocking work │                 
+                             │ ❱  19 │   return await asyncio │                 
+                             │    20                          │                 
+                             │    21                          │                 
+                             │    22 def _run_pickled_callabl │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/asyncio/threads.py │                 
+                             │ :25 in to_thread               │                 
+                             │                                │                 
+                             │   22 │   loop = events.get_run │                 
+                             │   23 │   ctx = contextvars.cop │                 
+                             │   24 │   func_call = functools │                 
+                             │ ❱ 25 │   return await loop.run │                 
+                             │   26                           │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ onda_envs/chatspatial_v157/lib │                 
+                             │ /python3.12/concurrent/futures │                 
+                             │ /thread.py:59 in run           │                 
+                             │                                │                 
+                             │    56 │   │   │   return       │                 
+                             │    57 │   │                    │                 
+                             │    58 │   │   try:             │                 
+                             │ ❱  59 │   │   │   result = sel │                 
+                             │    60 │   │   except BaseExcep │                 
+                             │    61 │   │   │   self.future. │                 
+                             │    62 │   │   │   # Break a re │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:489 in          │                 
+                             │ _load_spatial_data_sync        │                 
+                             │                                │                 
+                             │   486 │   import scanpy as sc  │                 
+                             │   487 │                        │                 
+                             │   488 │   if platform == "visi │                 
+                             │ ❱ 489 │   │   adata = _load_vi │                 
+                             │   490 │   elif platform == "xe │                 
+                             │   491 │   │   adata = _load_xe │                 
+                             │   492                          │                 
+                             │                                │                 
+                             │ /scratch/user/cafferychen777/c │                 
+                             │ asellm/code/chatspatial/utils/ │                 
+                             │ data_loader.py:283 in          │                 
+                             │ _load_visium_data              │                 
+                             │                                │                 
+                             │   280 │   except FileNotFoundE │                 
+                             │   281 │   │   raise DataNotFou │                 
+                             │   282 │   except Exception as  │                 
+                             │ ❱ 283 │   │   raise Processing │                 
+                             │   284                          │                 
+                             │   285                          │                 
+                             │   286 def _align_xenium_metada │                 
+                             ╰────────────────────────────────╯                 
+                             ProcessingError: Error loading                     
+                             Visium data from                                   
+                             /scratch/user/cafferychen777/casel                 
+                             lm/data/oscc/input/visium/s4:                      
+                             Could not find 'lowres_image'                      
+                    INFO     Tool 'load_data' failed: "Error       server.py:453
+                             executing tool load_data:                          
+                             ProcessingError: Error loading Visium              
+                             data from                                          
+                             /scratch/user/cafferychen777/casellm/              
+                             data/oscc/input/visium/s4: Could not               
+                             find 'lowres_image'"                               
+[10/19/26 04:13:54] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s1/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1185                              
+                             cells and 36601 genes                              
+[10/19/26 04:13:57] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s2/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:13:58] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1836                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s3/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 969                               
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s4/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:13:59] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2046                              
+                             cells and 36601 genes                              
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:16:19] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:17:08] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:18:14] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:18:53] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+[10/19/26 04:20:33] INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_2'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:20:36] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s1.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_3'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:20:38] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s2.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_4'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:20:41] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s3.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_5'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:20:46] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s4.h5                           
+                             ad                                                 
+[10/19/26 04:21:04] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s5/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1678                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s6/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:21:05] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 3311                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s7/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2860                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s8/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:21:06] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2475                              
+                             cells and 36601 genes                              
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:22:26] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:23:36] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:25:20] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:26:26] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+[10/19/26 04:27:38] INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_6'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:27:41] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s5.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_7'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:27:44] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s6.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_8'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:27:48] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s7.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_9'...                                        
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:27:51] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s8.h5                           
+                             ad                                                 
+[10/19/26 04:28:06] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s9/filtered_                           
+                             feature_bc_matrix.h5                               
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:28:07] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 3591                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s10/filtered                           
+                             _feature_bc_matrix.h5                              
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2731                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s11/filtered                           
+                             _feature_bc_matrix.h5                              
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[10/19/26 04:28:08] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2130                              
+                             cells and 36601 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/oscc/i                           
+                             nput/visium/s12/filtered                           
+                             _feature_bc_matrix.h5                              
+                             (type: visium)                                     
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/anndata/_core/anndata.py:1884: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1559                              
+                             cells and 36601 genes                              
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:608: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/spatial_domains.py:639: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(adata, resolution=params.resolution, key_added=key_added)
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:29:30] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:31:30] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:33:08] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:448: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/26 04:34:13] WARNING  Replaced the stored      spatial_mcp_adapter.py:506
+                             spatial graph with a                               
+                             generic                                            
+                             6-nearest-neighbor graph                           
+                             as requested by                                    
+                             n_neighbors.                                       
+[10/19/26 04:34:58] INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_10'...                                       
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:35:01] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s9.h5                           
+                             ad                                                 
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_11'...                                       
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:35:05] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s10.h                           
+                             5ad                                                
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_12'...                                       
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:35:08] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s11.h                           
+                             5ad                                                
+                    INFO     Exporting dataset        spatial_mcp_adapter.py:498
+                             'data_13'...                                       
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/26 04:35:11] INFO     Dataset exported to:     spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/runs/oscc_s                           
+                             onnet_run2/exports/s12.h                           
+                             5ad                                                
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'integrated_14'...                            
+... storing '_chatspatial_original_obs_name' as categorical
+... storing 'batch' as categorical
+[10/19/2026 04:42:57 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/cc                           
+                                  c_seq125_integrated                           
+                                  _14.h5ad                                      
+[10/19/2026 04:43:10 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'integrated_14'...                            
+... storing '_chatspatial_original_obs_name' as categorical
+... storing 'batch' as categorical
+[10/19/2026 04:43:32 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/exports/pooled_TC                           
+                                  _LE_cellchat.h5ad                             
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'integrated_14'...                            
+... storing '_chatspatial_original_obs_name' as categorical
+... storing 'batch' as categorical
+[10/19/2026 04:46:51 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/cc                           
+                                  c_seq129_integrated                           
+                                  _14.h5ad                                      
+[10/19/2026 04:46:55 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'integrated_14'...                            
+... storing '_chatspatial_original_obs_name' as categorical
+... storing 'batch' as categorical
+[10/19/2026 04:47:17 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/exports/pooled_LE                           
+                                  _cellchat.h5ad                                
+[10/19/2026 04:47:32 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_1'...                                   
+[10/19/2026 04:47:39 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_1.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_10'...                                  
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:42 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_10.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_11'...                                  
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:46 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_11.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_12'...                                  
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:49 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_12.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_13'...                                  
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:52 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_13.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_2'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:54 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_2.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_3'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:57 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_3.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_4'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:47:59 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_4.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_5'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:48:04 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_5.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_6'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:48:07 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_6.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_7'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:48:10 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_7.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_8'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:48:13 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_8.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_9'...                                   
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+... storing 'feature_types' as categorical
+... storing 'genome' as categorical
+[10/19/2026 04:48:17 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/da                           
+                                  ta_9.h5ad                                     
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'integrated_14'...                            
+... storing '_chatspatial_original_obs_name' as categorical
+... storing 'batch' as categorical
+[10/19/2026 04:48:40 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/oscc_sonnet_run                           
+                                  2/harness_export/in                           
+                                  tegrated_14.h5ad                              
+                         INFO     Embedded R ended.              embedded.py:352
+                         INFO     Embedded R already ended.      embedded.py:337

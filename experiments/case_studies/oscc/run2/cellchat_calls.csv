@@ -1,0 +1,65 @@
+seq,data_id,is_error,params,result,label,n_spots,n_genes,cell_types,n_sig,n_fib_cancer
+125,integrated_14,False,"{""cell_type_key"": ""dominant_celltype_flashdeconv"", ""cellchat_db_category"": ""All"", ""cellchat_distance_use"": false, ""cellchat_min_cells"": 10, ""cellchat_population_size"": false, ""cellchat_type"": ""triMean"", ""method"": ""cellchat_r"", ""perform_spatial_analysis"": false, ""species"": ""human"", ""subset_categories"": [""TC"", ""LE""], ""subset_key"": ""oscc_region""}","{
+  ""data_id"": ""integrated_14"",
+  ""method"": ""cellchat_r"",
+  ""species"": ""human"",
+  ""database"": ""CellChatDB.human"",
+  ""analysis_type"": ""cluster"",
+  ""n_lr_pairs"": 671,
+  ""n_significant_pairs"": 2026,
+  ""top_lr_pairs"": [
+    ""TGFB1_TGFBR1_TGFBR2"",
+    ""TGFB3_TGFBR1_TGFBR2"",
+    ""TGFB1_ACVR1B_TGFBR2"",
+    ""TGFB3_ACVR1B_TGFBR2"",
+    ""TGFB1_ACVR1_TGFBR1"",
+    ""TGFB3_ACVR1_TGFBR1"",
+    ""BMP2_BMPR1A_ACVR2A"",
+    ""BMP2_BMPR1A_BMPR2"",
+    ""BMP2_BMPR1B_ACVR2A"",
+    ""BMP2_BMPR1B_BMPR2""
+  ],
+  ""n_autocrine_loops"": 288,
+  ""top_autocrine_loops"": [
+    ""TGFB1_TGFBR1_TGFBR2"",
+    ""TGFB3_TGFBR1_TGFBR2"",
+    ""TGFA^EGFR"",
+    ""TGFA_EGFR_ERBB2"",
+    ""AREG^EGFR"",
+    ""AREG_EGFR_ERBB2""
+  ],
+  ""results_key"": ""ccc_cellchat_r"",
+  ""n_obs_analyzed"": 12753
+}",tc_le,25089,13045,"[""-Fibroblast"", ""Cancer"", ""Endothelial"", ""Fibroblast"", ""Macrophage"", ""myocyte"", ""T cell""]",1024,157
+129,integrated_14,False,"{""cell_type_key"": ""dominant_celltype_flashdeconv"", ""cellchat_db_category"": ""All"", ""cellchat_distance_use"": false, ""cellchat_min_cells"": 10, ""cellchat_population_size"": false, ""cellchat_type"": ""triMean"", ""method"": ""cellchat_r"", ""perform_spatial_analysis"": false, ""species"": ""human"", ""subset_categories"": [""LE""], ""subset_key"": ""oscc_region""}","{
+  ""data_id"": ""integrated_14"",
+  ""method"": ""cellchat_r"",
+  ""species"": ""human"",
+  ""database"": ""CellChatDB.human"",
+  ""analysis_type"": ""cluster"",
+  ""n_lr_pairs"": 586,
+  ""n_significant_pairs"": 1684,
+  ""top_lr_pairs"": [
+    ""TGFB1_TGFBR1_TGFBR2"",
+    ""TGFB3_TGFBR1_TGFBR2"",
+    ""TGFB1_ACVR1B_TGFBR2"",
+    ""TGFB3_ACVR1B_TGFBR2"",
+    ""TGFB1_ACVR1_TGFBR1"",
+    ""TGFB3_ACVR1_TGFBR1"",
+    ""BMP2_BMPR1A_ACVR2A"",
+    ""BMP2_BMPR1A_ACVR2B"",
+    ""BMP2_BMPR1A_BMPR2"",
+    ""BMP2_BMPR1B_ACVR2A""
+  ],
+  ""n_autocrine_loops"": 219,
+  ""top_autocrine_loops"": [
+    ""TGFB1_TGFBR1_TGFBR2"",
+    ""TGFB3_TGFBR1_TGFBR2"",
+    ""WNT5A^MCAM"",
+    ""AREG^EGFR"",
+    ""CCL5^CCR1"",
+    ""CCL13^CCR1""
+  ],
+  ""results_key"": ""ccc_cellchat_r"",
+  ""n_obs_analyzed"": 4483
+}",le_only,25089,13045,"[""-Fibroblast"", ""Cancer"", ""Endothelial"", ""Fibroblast"", ""Macrophage"", ""myocyte"", ""T cell""]",801,98

@@ -1,14 +1,16 @@
 """
-Fig. 6 of the manuscript (file figure3): ChatSpatial reanalysis of the HGSOC subclone study.
+Fig. 6 of the manuscript (file figure3): ChatSpatial reanalysis of the HGSOC copy-number study.
 Direction A ("Ink & Cobalt") style, authored at 180 mm width.
 
 Panels:
   a  Tumor-cell proportion maps (RCTD) of the 8 patients, one physical scale (um) and a scale bar
-  b  CNV clusters of each sample (infercnvpy Leiden clusters, numbered by size within each sample)
+  b  CNV clusters of the tumor-enriched spots of each sample (infercnvpy profiles without immunoglobulin, ribosomal,
+     mitochondrial and HLA genes; Leiden clusters numbered by size within each sample; low-tumor reference spots
+     in light grey)
   c  Cell type composition per patient (mean RCTD proportion)
   d  Tumor burden (top) and CNV score, mean +/- s.d. (bottom), per patient
   e  Moran's I of all 19,180 genes of P3 against gene rank (log scale)
-  f  Moran's I of the 95 CNV-cluster marker genes versus the other 19,085 genes of P3
+  f  Moran's I of the CNV-cluster marker genes versus the other genes of P3
 """
 
 from pathlib import Path
@@ -42,15 +44,13 @@ plt.rcParams["savefig.bbox"] = "standard"  # keep the authored 180 mm page size
 
 FIGURE_DIR = Path(__file__).resolve().parent
 REPO_DIR = FIGURE_DIR.parent
-# Every panel reads the ChatSpatial 1.5.7 run, in which each analysis step was an MCP tool call
-# (hgsoc/results/hgsoc157_tool_calls.jsonl): per-spot RCTD proportions, low-tumor labels, CNV scores and CNV
-# clusters, the P3 CNV-cluster marker genes and the P3 Moran's I table, written by
-# hgsoc/scripts/hgsoc157_collect.py; statistics written by hgsoc/scripts/hgsoc157_stats.py.
-HGSOC_DIR = REPO_DIR / "experiments" / "case_studies" / "hgsoc" / "results"
-DATA_DIR = HGSOC_DIR / "tables"
+# Every panel reads the language-model-driven run (Claude Sonnet 5.5 calling ChatSpatial's MCP tools;
+# run record in experiments/case_studies/hgsoc/run1/). The per-figure tables in hgsoc/figure_inputs/ are
+# written from that run by experiments/case_studies/scripts/casellm_figure_inputs.py.
+DATA_DIR = REPO_DIR / "experiments" / "case_studies" / "hgsoc" / "figure_inputs"
 SPOTS_DIR = DATA_DIR / "spots"
-STATS_DIR = HGSOC_DIR / "stats"
-SOURCE_DIR = REPO_DIR / "source_data"  # source data of panel f (Fig6f_cnv_vs_background.csv)
+STATS_DIR = DATA_DIR / "stats"
+SOURCE_DIR = REPO_DIR / "source_data"  # source data of Fig. 6 (Fig6*.csv, written by write_source_data and panel f)
 
 PATIENTS = ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"]
 VISIUM_SPOT_PITCH_UM = 100.0  # centre-to-centre distance of neighbouring Visium spots
@@ -87,6 +87,7 @@ CNV_CLUSTER_COLORS = [
 ]
 
 BG_GREY = "#C9C9C9"      # points of the other genes (e, f)
+REF_SPOT_GREY = "#E4E4E4"  # low-tumor reference spots in b (not clustered)
 TOP_GREY = "#3D3D3D"     # highlighted patients in d
 REST_GREY = "#ABABAB"    # other patients in d
 
@@ -127,7 +128,8 @@ def p_value_text(ax, x, y, pval, fontsize=6.5, exp_size=5.5):
 
 # ── data ─────────────────────────────────────────────────────────
 def load_patient_data(patient: str) -> dict:
-    """Spot table of the ChatSpatial run: coordinates, RCTD proportions, CNV score and CNV cluster."""
+    """Spot table of the ChatSpatial run: coordinates, RCTD proportions, CNV score and CNV cluster
+    (-1 for the low-tumor reference spots, which are not clustered)."""
     obs = pd.read_csv(SPOTS_DIR / f"{patient}.csv", index_col=0)
     xy = obs[["spatial_x", "spatial_y"]].to_numpy(dtype=float)
     # Full-resolution pixel coordinates differ in scale between sections (129 vs 207 px per spot pitch);
@@ -138,7 +140,7 @@ def load_patient_data(patient: str) -> dict:
     data = {
         "xy_um": um,
         "tumour_weight": obs["RCTD_Tumour_cells"].to_numpy(dtype=float),
-        "cnv_cluster": obs["cnv_clusters"].astype(int).to_numpy(),
+        "cnv_cluster": obs["cnv_clusters"].fillna(-1).astype(int).to_numpy(),
         "n_spots": len(obs),
     }
     for col, _, _ in CELLTYPES:
@@ -309,6 +311,31 @@ def plot_morans_comparison(ax, svg_df, cnv_markers):
     return pval
 
 
+def write_source_data(svg_df, cnv_markers):
+    """Source data of Fig. 6a-b (per-spot maps), c-d (per-patient summary), e (Moran's I of all genes of P3)
+    and f (effect size); panel f's per-gene table is written by plot_morans_comparison."""
+    SOURCE_DIR.mkdir(exist_ok=True)
+    maps = []
+    for p in PATIENTS:
+        obs = pd.read_csv(SPOTS_DIR / f"{p}.csv", index_col=0, dtype={"cnv_clusters": str})
+        maps.append(pd.DataFrame({
+            "patient": p, "barcode": obs.index, "spatial_x": obs["spatial_x"].values,
+            "spatial_y": obs["spatial_y"].values, "tumor_fraction": obs["RCTD_Tumour_cells"].values,
+            "rctd_tumor_class": obs["rctd_tumor_class"].values, "cnv_score": obs["cnv_score"].values,
+            "cnv_cluster": obs["cnv_clusters"].values}))  # empty for low-tumor reference spots (not clustered)
+    pd.concat(maps, ignore_index=True).to_csv(SOURCE_DIR / "Fig6_spatial_maps.csv", index=False)
+    qc = pd.read_csv(DATA_DIR / "qc_statistics.csv")[["patient", "spots_before", "genes_before", "spots_after",
+                                                       "genes_after"]]
+    summ = pd.read_csv(STATS_DIR / "hgsoc_patient_summary.csv")
+    qc.merge(summ, on="patient").to_csv(SOURCE_DIR / "Fig6cd_summary.csv", index=False)
+    ef = svg_df.sort_values("rank").copy()
+    ef["cnv_cluster_marker"] = ef.index.isin(cnv_markers)
+    ef["cell_type_marker"] = ef.index.isin(CELLTYPE_MARKER_GENES)
+    ef.to_csv(SOURCE_DIR / "Fig6ef_svg_results.csv")
+    pd.read_csv(STATS_DIR / "cliffs_delta_cnv_vs_background.csv").to_csv(SOURCE_DIR / "Fig6f_effect_size.csv",
+                                                                        index=False)
+
+
 def main():
     print("Loading patient data...")
     data = {p: load_patient_data(p) for p in PATIENTS}
@@ -354,10 +381,10 @@ def main():
     for i, p in enumerate(PATIENTS):
         d = data[p]
         ax = ax_mm(fig, xs[i], yb, map_w, map_w)
-        k = len(np.unique(d["cnv_cluster"]))
+        k = len(np.unique(d["cnv_cluster"][d["cnv_cluster"] >= 0]))
         max_k = max(max_k, k)
         ax.scatter(d["xy_um"][:, 0], d["xy_um"][:, 1],
-                   c=[CNV_CLUSTER_COLORS[c] for c in d["cnv_cluster"]],
+                   c=[CNV_CLUSTER_COLORS[c] if c >= 0 else REF_SPOT_GREY for c in d["cnv_cluster"]],
                    s=ss, marker="h", edgecolors="none", rasterized=True)
         style_map(ax, lim)
         fig_text(fig, xs[i] + map_w / 2, yb + map_w + 2.6, f"{k} clusters", fontsize=5.5, color=INK_SOFT,
@@ -365,14 +392,19 @@ def main():
 
     # swatch legend for b, below the maps
     ly = yb + map_w + 6.6
-    fig_text(fig, x0, ly, "CNV cluster within each sample, numbered by size (not matched across samples):",
+    fig_text(fig, x0, ly, "CNV cluster of tumor-enriched spots (numbered by size; not matched across samples):",
              fontsize=5.5, color=INK, ha="left", va="center")
-    sx = x0 + 89.5
+    sx, dx = x0 + 80.0, 6.2
     for j in range(max_k):
-        fig.patches.append(plt.Rectangle(((sx + j * 7.2) / W_MM, 1 - (ly + 1.1) / H_MM),
+        fig.patches.append(plt.Rectangle(((sx + j * dx) / W_MM, 1 - (ly + 1.1) / H_MM),
                                          2.2 / W_MM, 2.2 / H_MM, transform=fig.transFigure,
                                          facecolor=CNV_CLUSTER_COLORS[j], edgecolor="none"))
-        fig_text(fig, sx + j * 7.2 + 2.9, ly, str(j + 1), fontsize=5.5, color=INK, ha="left", va="center")
+        fig_text(fig, sx + j * dx + 2.9, ly, str(j + 1), fontsize=5.5, color=INK, ha="left", va="center")
+    rx = sx + max_k * dx + 2.0
+    fig.patches.append(plt.Rectangle((rx / W_MM, 1 - (ly + 1.1) / H_MM), 2.2 / W_MM, 2.2 / H_MM,
+                                     transform=fig.transFigure, facecolor=REF_SPOT_GREY, edgecolor="none"))
+    fig_text(fig, rx + 2.9, ly, "low-tumor reference", fontsize=5.5, color=INK, ha="left",
+             va="center")
 
     # ── row c, d ─────────────────────────────────────────────────
     yr3 = 68.0
@@ -457,6 +489,7 @@ def main():
     panel_letter(fig, 109.0, yr4 - 3.4, "f")
     ax_f = ax_mm(fig, 122.0, yr4, 55.0, h4)
     plot_morans_comparison(ax_f, svg_df, cnv_markers)
+    write_source_data(svg_df, cnv_markers)
 
     # align y labels of the left column and of the right column
     fig.align_ylabels([ax_c, ax_e])

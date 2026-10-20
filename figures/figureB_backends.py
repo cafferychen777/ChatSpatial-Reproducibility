@@ -1,7 +1,7 @@
 """
-Figure 3: dependence of ChatSpatial on the language-model backend (experiment B).
+Figure B: dependence of ChatSpatial on the language-model backend (experiment B).
 
-All panels are computed from the experiment-B tables produced on the cluster
+Panels a, b and d-f are computed from the experiment-B tables produced on the cluster
 (ChatSpatial 1.5.5 execution, tag exec_v155):
     experiments/backends/results/analysis/*.csv
     experiments/backends/results/analysis/expB_summary.txt   (GLMM odds ratios)
@@ -9,6 +9,10 @@ All panels are computed from the experiment-B tables produced on the cluster
 
 Confidence intervals come from the analysis tables: cluster bootstraps over
 the eight prompts, as pre-specified in experiments/backends/expB_rules_2026-10-08.txt.
+
+Panel c reads the audited per-run outcomes of the assumption-violation probes:
+    experiments/refusals_and_head_to_head/results/probes_{sonnet,gemma4,qwen38}/probe_per_run.csv
+    (Claude Sonnet 5.5, Gemma 4 12B, Qwen3.8 27B).
 
 Paper-wide style: Direction A ("Ink & Cobalt", figure_style.py). Commercial
 backends are ink, open-weight backends rust; outcomes, schema levels and
@@ -78,7 +82,18 @@ CHOICE_COLORS = {
 }
 EXPLICIT_TEXT = "#8C8C8C"             # legible text tone for the explicit-error grey
 
-# Figure geometry (inches); authored at 180 mm so it places at \textwidth.
+# Panel c: requests that violate a documented precondition of the requested method (eight requests,
+# five replicates, 40 runs per system and LLM), audited per run
+# (experiments/refusals_and_head_to_head/expBX_rules_2026-10-09.txt).
+EXPBX = ROOT / "experiments" / "refusals_and_head_to_head" / "results"
+PROBE_RUNS = [
+    ("Claude Sonnet 5.5", "commercial", EXPBX / "probes_sonnet" / "probe_per_run.csv"),
+    ("Gemma 4 12B", "open-weight", EXPBX / "probes_gemma4" / "probe_per_run.csv"),
+    ("Qwen3.8 27B", "open-weight", EXPBX / "probes_qwen38" / "probe_per_run.csv"),
+]
+PROBE_SYSTEMS = [("chatspatial", "ChatSpatial"), ("stagent", "STAgent"), ("spatialagent", "SpatialAgent")]
+PROBE_SYSTEM_COLORS = {"ChatSpatial": COBALT, "STAgent": "#B4513A", "SpatialAgent": "#6B6B6B"}
+
 W = DOUBLE_COL
 H = 4.84
 MS = 3.6          # marker size for estimates
@@ -280,33 +295,35 @@ def main() -> None:
         ax.text(lx, yy, cls, ha="left", va="center", fontsize=5.8, color=tc, clip_on=False)
     pd.DataFrame(rows_b).to_csv(SOURCE_DIR / "Fig3b_outcomes.csv", index=False)
 
-    # ── c: native vs JSON odds ratio for completion (GLMM) ──
-    ax_c = ax = add_axes(fig, 5.63, top_y0, 1.40, top_h)
-    ors = parse_completion_or(summary)
-    ys_c = {"All levels": 0, "Full": 1.25, "Bare": 2.25, "Minimal": 3.25}
-    for _, r in ors.iterrows():
-        y = ys_c[r.level]
-        face = INK if r.level == "All levels" else SCHEMA_COLORS[SCHEMA_KEY[r.level.lower()]]
-        ax.plot([r.ci_low, r.ci_high], [y, y], color=INK, lw=CI_LW, solid_capstyle="round")
-        ax.plot(r.odds_ratio, y, "s", mfc=face, mec=INK, mew=0.6, ms=MS + 0.6, zorder=3)
-    ax.axvline(1.0, color=HAIRLINE, lw=0.6, zorder=0)
-    ax.set_xscale("log")
-    ax.set_xticks([0.25, 0.5, 1, 2, 4])
-    ax.set_xticklabels(["0.25", "0.5", "1", "2", "4"])
-    ax.xaxis.set_minor_locator(NullLocator())
-    ax.xaxis.set_minor_formatter(NullFormatter())
-    ax.set_xlim(0.16, 6.5)
-    ax.set_yticks(list(ys_c.values()))
-    ax.set_yticklabels(list(ys_c.keys()))
-    for t in ax.get_yticklabels():
-        t.set_color(INK if t.get_text() == "All levels" else INK_SOFT)
-    ax.set_ylim(3.8, -1.15)
-    ax.tick_params(axis="y", length=0, pad=3)
-    ax.spines["left"].set_visible(False)
-    for x, ha, s in ((0.9, "right", "← JSON higher"), (1.11, "left", "Native higher →")):
-        ax.text(x, -0.95, s, ha=ha, va="center", fontsize=5.4, color=INK_SOFT)
-    ax.set_xlabel("Odds ratio of completion,\nnative vs JSON")
-    ors.to_csv(SOURCE_DIR / "Fig3c_native_vs_json.csv", index=False)
+    # ── c: silent failures on requests that violate a method precondition (probe study) ──
+    ax_c = ax = add_axes(fig, 5.78, top_y0, 1.24, top_h)
+    rows_c = []
+    bw = 0.26
+    for g, (llm, kind, path) in enumerate(PROBE_RUNS):
+        runs = pd.read_csv(path)
+        for k, (key, name) in enumerate(PROBE_SYSTEMS):
+            sub = runs[runs.system == key]
+            n = int((sub.audited_class == "silent_failure").sum())
+            rows_c.append({"llm": llm, "llm_kind": kind, "system": name, "silent_failures": n,
+                           "runs": len(sub)})
+            x = g + (k - 1) * (bw + 0.03)
+            col = PROBE_SYSTEM_COLORS[name]
+            ax.bar(x, n, bw, color=col, edgecolor="none", zorder=2)
+            ax.text(x, n + 0.6, str(n), ha="center", va="bottom", fontsize=5.6, color=INK_SOFT)
+    ax.set_xticks(range(len(PROBE_RUNS)))
+    ax.set_xticklabels([l.replace(" ", "\n", 1) if l.startswith("Claude") else l.replace(" ", "\n", 1)
+                        for l, _, _ in PROBE_RUNS], fontsize=5.8)
+    for t, (_, kind, _) in zip(ax.get_xticklabels(), PROBE_RUNS):
+        t.set_color(ACCESS_COLORS["Commercial"] if kind == "commercial" else ACCESS_COLORS["Open-weight"])
+    ax.tick_params(axis="x", length=0, pad=2)
+    ax.set_xlim(-0.55, len(PROBE_RUNS) - 0.45)
+    ax.set_ylim(0, 40)
+    ax.set_yticks([0, 10, 20, 30, 40])
+    ax.set_ylabel("Silent failures (of 40 runs)")
+    for k, (_, name) in enumerate(PROBE_SYSTEMS):
+        ax.text(0.02, 0.97 - k * 0.085, name, transform=ax.transAxes, ha="left", va="top", fontsize=5.8,
+                color=PROBE_SYSTEM_COLORS[name], fontweight="bold" if k == 0 else "normal")
+    pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig3c_probes.csv", index=False)
 
     # ── d: description ablation (labelled dot plot) ──
     ax_d = ax = add_axes(fig, 1.12, bot_y0, 1.13, 1.52)

@@ -195,7 +195,7 @@ add(f'<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="{(H + 2) * 1
     f'viewBox="-1 -1 {W + 2} {H + 2}" font-family="Arial, Helvetica, sans-serif">')
 add('<title>ChatSpatial overview</title>')
 add('<desc>From request to recorded result; typed schemas define an enumerable parameter space; '
-    'one recorded workflow across Python and R; 65 methods in 13 categories.</desc>')
+    'one recorded workflow across Python and R; 67 methods in 13 categories.</desc>')
 add('<defs>')
 for mid_, colr in (("arrG", INK_SOFT), ("arrC", COBALT), ("arrR", RUST)):
     add(f'<marker id="{mid_}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" '
@@ -390,14 +390,14 @@ B3Y = cy0 + ch + 46
 badge(12, B3Y - 7, 3)
 text(32, B3Y, "Enumerable parameter space makes robustness systematic", size=F_BODY)
 
-# 449-parameter bar
+# 469-parameter bar
 PB_Y = CY1 - 52
-text(0, PB_Y - 14, "449 parameters across 20 tools", size=F_BODY, weight="bold")
-frac = 375 / 449
+text(0, PB_Y - 14, "469 parameters across 20 tools", size=F_BODY, weight="bold")
+frac = 389 / 469
 add(f'<rect x="0" y="{PB_Y}" width="{640 * frac:.1f}" height="20" fill="{COBALT}"/>')
 add(f'<rect x="{640 * frac + 2:.1f}" y="{PB_Y}" width="{640 * (1 - frac) - 2:.1f}" height="20" fill="{NEUTRAL_LIGHT}"/>')
-text(0, PB_Y + 46, "375 constrained (83.5%)", size=F_SMALL, fill=COBALT, weight="bold")
-text(640, PB_Y + 46, "74 free text", size=F_SMALL, fill=INK_SOFT, anchor="end")
+text(0, PB_Y + 46, "389 constrained (82.9%)", size=F_SMALL, fill=COBALT, weight="bold")
+text(640, PB_Y + 46, "80 free text", size=F_SMALL, fill=INK_SOFT, anchor="end")
 add('</g>')
 
 # ------------------------------------------------------------------- panel c (680-1200)
@@ -454,15 +454,15 @@ add('</g>')
 # ------------------------------------------------------------------- panel d (1240-1800)
 add('<g id="panel_d">')
 PD = (1240, 1800)
-panel_header(PD[0], TY, "d", ["65 methods in 13 categories"], sub="20 typed tools")
+panel_header(PD[0], TY, "d", ["67 methods in 13 categories"], sub="20 typed tools")
 cats = [
-    ("Spatial statistics", 13), ("Deconvolution", 8), ("Spatial domain identification", 7),
-    ("Cell type annotation", 6), ("Differential expression", 6), ("Enrichment analysis", 5),
+    ("Spatial statistics", 13), ("Deconvolution", 8), ("Cell type annotation", 8),
+    ("Spatial domain identification", 7), ("Differential expression", 6), ("Enrichment analysis", 5),
     ("Multi-sample integration", 4), ("Cell–cell communication", 4),
     ("Spatially variable genes", 3), ("Trajectory inference", 3), ("Spatial registration", 2),
     ("CNV analysis", 2), ("RNA velocity", 2),
 ]
-assert sum(n for _, n in cats) == 65 and len(cats) == 13
+assert sum(n for _, n in cats) == 67 and len(cats) == 13
 R0, R1 = CY0 + 12, CY1 - 12           # first / last row centre
 PITCH = (R1 - R0) / (len(cats) - 1)
 BAR_X, BAR_MAX, BAR_H = PD[0] + 290, 230, 20

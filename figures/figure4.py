@@ -7,22 +7,21 @@ Row 1 — DLPFC ground-truth benchmark (Claude Sonnet 5.5):
   [a] Per-section ARI and system mean with bootstrap 95% CI
   [b] Mean ground-truth ARI versus cross-replicate ARI
 Row 2 — Schema-enforcement ablation (Full / Bare / No schema, cobalt ramp):
-  [c] Pydantic validation rate per schema level (mean bar, model points)
-  [d] End-to-end execution success (3 tasks x 3 schema levels)
-  [e] Cross-model output concordance (survivor-bias condition hatched)
+  [c] Cross-model output concordance (survivor-bias condition hatched)
 Row 3 — Tool selection and end-to-end comparison:
-  [f] Tool selection accuracy across paraphrases and system contexts
-  [g] End-to-end runs completed, human lymph node (3 systems x 3 tasks)
-  [h] Pairwise output concordance among completed replicates
+  [d] Tool selection accuracy across paraphrases and system contexts
+  [e] End-to-end runs completed, human lymph node (3 systems x 3 tasks)
+  [f] Pairwise output concordance among completed replicates
+
 
 Also writes Supplementary Figure (supp_fig_prompt_consistency.pdf/png):
   [a] Constrained parameter concordance, within vs across paraphrases
   [b] Cross-replicate tool consistency across system contexts
 
 Source data: panels a and b in experiments/refusals_and_head_to_head/results/h2h_v159/ (fig2ab_trials.csv,
-fig2ab_sections.csv, fig2b_summary.csv); panels f-h and the Supplementary
-Figure in source_data/ (Fig2f_tool_selection.csv, Fig2g_runs_completed.csv,
-Fig2h_pairwise_concordance.csv, SuppFig1a_param_concordance.csv,
+fig2ab_sections.csv, fig2b_summary.csv); panels d-f and the Supplementary
+Figure in source_data/ (Fig2d_tool_selection.csv, Fig2e_runs_completed.csv,
+Fig2f_pairwise_concordance.csv, SuppFig1a_param_concordance.csv,
 SuppFig1b_tool_consistency.csv).
 """
 
@@ -275,7 +274,8 @@ for sys in E2E_SYSTEMS:
 
 
 # Pairwise replicate concordance (panel h), written by experiments/round1/scripts/e2e_pairwise_concordance.py
-# from the benchmark outputs (not included: 5.7 GB); one row per pair of completed replicates.
+# (ChatSpatial-Reproducibility) from the benchmark outputs (archived in archive/data/e2e_benchmark/outputs);
+# one row per pair of completed replicates.
 METRIC_OF_TASK = {"spatial_domains": "ARI", "svg_detection": "Jaccard@100",
                   "cell_communication": "Jaccard@50"}
 # Readable outputs where no pair exists: STAgent completed one spatially variable gene run and returned no
@@ -607,8 +607,10 @@ h2h_runs[h2h_runs["system"].isin(H2H_SYSTEMS)][
 pd.DataFrame(b_rows).to_csv(H2H_DIR / "fig2b_summary.csv", index=False)
 
 # ── Row 2: schema-enforcement ablation ──────────────────────────
-R2_W = 45.0
-R2_X = [14.0, 74.0, 133.0]
+# The validation rate (manipulation check) is drawn on its own Supplementary Figure;
+# execution success and concordance share row 2 of Figure 2.
+R2_W = 104.0
+R2_X = [None, None, 14.0]
 BW = 0.25
 OFF3 = np.array([-(BW + 0.02), 0.0, BW + 0.02])
 
@@ -621,58 +623,7 @@ def schema_bars(ax, x, heights, cond, hatches=None):
                hatch="//////" if ht else None, zorder=3)
 
 
-# Panel c: validation rate per schema level; bar = mean over models,
-# markers = individual models
-ax_c = ax_mm(fig, R2_X[0], R2_Y, R2_W, R2_H)
-m_off = np.array([-0.17, 0.0, 0.17])
-for i, cond in enumerate(ABL_CONDITIONS):
-    ax_c.bar(i, pydantic_means[cond], 0.62, color=ABL_COND_COLORS[cond],
-             edgecolor="none", zorder=2)
-    vals = [pydantic_data[(cond, m)] for m in ABL_MODELS]
-    for v, m, dx in zip(vals, ABL_MODELS, m_off):
-        ax_c.plot([i + dx], [v], marker=MODEL_MARKERS[m], ms=3.0, ls="none",
-                  mfc=MODEL_COLORS[m], mec="white" if cond != "no_schema" else MODEL_EDGES[m],
-                  mew=0.35, zorder=4)
-    top = max(max(vals), pydantic_means[cond])
-    ax_c.text(i, top + 3.0, f"{pydantic_means[cond]:.1f}", ha="center", va="bottom",
-              fontsize=FS_ANNOT, color=INK)
-ax_c.set_xticks(range(3))
-ax_c.set_xticklabels(["Full\nschema", "Bare\nschema", "No\nschema"])
-ax_c.set_xlim(-0.55, 2.55)
-ax_c.set_ylim(0, 112)
-ax_c.set_yticks([0, 25, 50, 75, 100])
-ax_c.set_ylabel("Calls passing validation (%)")
-finish_axis(ax_c)
-ax_c.tick_params(axis="x", length=0)
-# model key in the empty upper right of c
-for k, m in enumerate(ABL_MODELS):
-    yy = 0.86 - k * 0.105
-    ax_c.plot([0.735], [yy], marker=MODEL_MARKERS[m], ms=3.0, ls="none",
-              mfc=MODEL_COLORS[m], mec=MODEL_EDGES[m], mew=0.35,
-              transform=ax_c.transAxes, clip_on=False)
-    ax_c.text(0.775, yy, MODEL_LABELS[m].replace(" ", " "), fontsize=FS_SMALL,
-              color=INK, va="center", ha="left", transform=ax_c.transAxes)
-ax_c.text(0.715, 0.97, "Model", fontsize=FS_SMALL, color=INK_SOFT, va="center",
-          ha="left", transform=ax_c.transAxes)
-
-# Panel d: execution success (numbers = successful trials of 30)
-ax_d = ax_mm(fig, R2_X[1], R2_Y, R2_W, R2_H)
 x3 = np.arange(len(ABL_TASKS))
-for i, cond in enumerate(ABL_CONDITIONS):
-    vals = [abl_exec_data[(cond, t)] for t in ABL_TASKS]
-    schema_bars(ax_d, x3 + OFF3[i], vals, cond)
-    for j, t in enumerate(ABL_TASKS):
-        n_s, n_t = abl_exec_n[(cond, t)]
-        ax_d.text(x3[j] + OFF3[i], vals[j] + 2.0, f"{n_s}", ha="center", va="bottom",
-                  fontsize=FS_SMALL, color=INK_SOFT)
-ax_d.set_xticks(x3)
-ax_d.set_xticklabels([ABL_TASK_DISPLAY[t] for t in ABL_TASKS])
-ax_d.set_xlim(-0.55, len(ABL_TASKS) - 0.45)
-ax_d.set_ylim(0, 112)
-ax_d.set_yticks([0, 25, 50, 75, 100])
-ax_d.set_ylabel("Execution success (%)")
-finish_axis(ax_d)
-ax_d.tick_params(axis="x", length=0)
 
 # Panel e: cross-model output concordance (hatched: execution < 50%)
 ax_e = ax_mm(fig, R2_X[2], R2_Y, R2_W, R2_H)
@@ -699,22 +650,26 @@ ax_e.set_ylabel("Cross-model concordance")
 finish_axis(ax_e)
 ax_e.tick_params(axis="x", length=0)
 
-# Schema key above d and e (c carries its levels on the x axis)
-key_y = R2_Y - 4.2
-kx = R2_X[1] - 2.0
-for cond in ABL_CONDITIONS:
-    fig.add_artist(Rectangle(((kx) / W_MM, 1 - (key_y + 1.1) / H_MM), 2.6 / W_MM,
-                             2.2 / H_MM, transform=fig.transFigure,
-                             fc=ABL_COND_COLORS[cond], ec="none"))
-    t = text_mm(fig, kx + 3.4, key_y, ABL_COND_LABELS[cond], fontsize=6.0,
-                color=INK, va="center", ha="left")
-    fig.canvas.draw()
-    kx += 3.4 + t.get_window_extent().width / fig.dpi * 25.4 + 4.0
-fig.add_artist(Rectangle((kx / W_MM, 1 - (key_y + 1.1) / H_MM), 2.6 / W_MM, 2.2 / H_MM,
-                         transform=fig.transFigure, fc=COBALT_LIGHT, ec=COBALT_MID,
-                         lw=0.4, hatch="//////"))
-text_mm(fig, kx + 3.4, key_y, "Execution < 50% (survivor bias)",
-        fontsize=6.0, color=INK, va="center", ha="left")
+# Schema key: vertical, right of the concordance panel (Figure 2c)
+def schema_key(f, x_mm, y_mm, dy_mm, vertical=True, hatch_entry=True):
+    fw, fh = f.get_size_inches() * 25.4
+    entries = [(ABL_COND_COLORS[c], "none", None, ABL_COND_LABELS[c]) for c in ABL_CONDITIONS]
+    if hatch_entry:
+        entries.append((COBALT_LIGHT, COBALT_MID, "//////", "Execution < 50% (survivor bias)"))
+    kx, ky = x_mm, y_mm
+    for fc, ec, ht, label in entries:
+        f.add_artist(Rectangle((kx / fw, 1 - (ky + 1.1) / fh), 2.6 / fw, 2.2 / fh,
+                               transform=f.transFigure, fc=fc, ec=ec, lw=0.4 if ht else 0,
+                               hatch=ht))
+        t = text_mm(f, kx + 3.4, ky, label, fontsize=6.0, color=INK, va="center", ha="left")
+        if vertical:
+            ky += dy_mm
+        else:
+            f.canvas.draw()
+            kx += 3.4 + t.get_window_extent().width / f.dpi * 25.4 + 4.0
+
+
+schema_key(fig, R2_X[2] + R2_W + 12.0, R2_Y + 6.0, 5.0)
 
 # ── Row 3 ────────────────────────────────────────────────────────
 # Panel f: tool selection accuracy across paraphrases and system contexts
@@ -843,8 +798,8 @@ for sy in sep_ys:
 
 # ── Panel letters ───────────────────────────────────────────────
 panel_letters(fig, [(ax_a, "a", 0), (ax_b, "b", 0)], 4.0)
-panel_letters(fig, [(ax_c, "c", 0), (ax_d, "d", 0), (ax_e, "e", 0)], R2_Y - 7.5)
-panel_letters(fig, [(ax_f, "f", 0), (ax_g, "g", 0), (ax_h, "h", -2.0)], R3_Y - 7.0)
+panel_letters(fig, [(ax_e, "c", 0)], R2_Y - 4.5)
+panel_letters(fig, [(ax_f, "d", 0), (ax_g, "e", 0), (ax_h, "f", -2.0)], R3_Y - 7.0)
 
 
 def report_min_font(f, name):
@@ -925,7 +880,7 @@ plt.close(sfig)
 
 
 # ═════════════════════════════════════════════════════════════════
-# Source data of panels f-h and of the Supplementary Figure (values plotted above)
+# Source data of panels d-f and of Supplementary Figure 1 (values plotted above)
 # ═════════════════════════════════════════════════════════════════
 SOURCE_DIR = REPO_DIR / "source_data"
 SOURCE_DIR.mkdir(exist_ok=True)
@@ -946,15 +901,15 @@ for cond in CS_CONDITIONS:
                        "key": cond, "model": model, "accuracy_pct": m, "ci_lo_pct": lo,
                        "ci_hi_pct": hi, "n_trials": sum(r["n_trials"] for r in rows),
                        "bootstrap_unit": "prompt"})
-pd.DataFrame(rows_f).to_csv(SOURCE_DIR / "Fig2f_tool_selection.csv", index=False)
+pd.DataFrame(rows_f).to_csv(SOURCE_DIR / "Fig2d_tool_selection.csv", index=False)
 
 pd.DataFrame([{"system": sys, "task": task, "n_runs": e2e_counts[(sys, task)]["total"],
                "n_completed": e2e_counts[(sys, task)]["ok"]}
               for task in E2E_TASKS for sys in E2E_SYSTEMS]).to_csv(
-    SOURCE_DIR / "Fig2g_runs_completed.csv", index=False)
+    SOURCE_DIR / "Fig2e_runs_completed.csv", index=False)
 
 pd.DataFrame(e2e_pair_rows, columns=["system", "task", "metric", "rep_a", "rep_b", "concordance"]).to_csv(
-    SOURCE_DIR / "Fig2h_pairwise_concordance.csv", index=False)
+    SOURCE_DIR / "Fig2f_pairwise_concordance.csv", index=False)
 
 pd.DataFrame([{"prompt_group": gid, "series": s, "concordance_pct": sens_concordance[gid][s][0],
                "ci_lo_pct": sens_concordance[gid][s][1], "ci_hi_pct": sens_concordance[gid][s][2]}
@@ -965,4 +920,4 @@ pd.DataFrame([{"condition": cond, "model": model, "consistency_pct": cs_consiste
                "ci_lo_pct": cs_consistency[(cond, model)][1], "ci_hi_pct": cs_consistency[(cond, model)][2]}
               for cond in CS_CONDITIONS for model in MODELS]).to_csv(
     SOURCE_DIR / "SuppFig1b_tool_consistency.csv", index=False)
-print("Saved: source data of panels f-h and Supplementary Figure 1")
+print("Saved: source data of panels d-f and Supplementary Figure 1")

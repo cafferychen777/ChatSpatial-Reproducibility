@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="117.070mm" viewBox="-1 -1 1802 1172" font-family="Arial, Helvetica, sans-serif">
 <title>ChatSpatial overview</title>
-<desc>From request to recorded result; typed schemas define an enumerable parameter space; one recorded workflow across Python and R; 65 methods in 13 categories.</desc>
+<desc>From request to recorded result; typed schemas define an enumerable parameter space; one recorded workflow across Python and R; 67 methods in 13 categories.</desc>
 <defs>
 <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8 10 5 0 9.2Z" fill="#5C5C5C"/></marker>
 <marker id="arrC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.8 10 5 0 9.2Z" fill="#1F5A96"/></marker>
@@ -272,11 +272,11 @@
 <circle cx="12.0" cy="1034.0" r="11.5" fill="#1F5A96" stroke="#1F5A96" stroke-width="0.80"/>
 <text x="12.0" y="1040.8" font-size="19.42" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="32.0" y="1041.0" font-size="21.19" fill="#1A1A1A" text-anchor="start">Enumerable parameter space makes robustness systematic</text>
-<text x="0.0" y="1104.0" font-size="21.19" font-weight="bold" fill="#1A1A1A" text-anchor="start">449 parameters across 20 tools</text>
-<rect x="0" y="1118" width="534.5" height="20" fill="#1F5A96"/>
-<rect x="536.5" y="1118" width="103.5" height="20" fill="#E4E4E4"/>
-<text x="0.0" y="1164.0" font-size="19.42" font-weight="bold" fill="#1F5A96" text-anchor="start">375 constrained (83.5%)</text>
-<text x="640.0" y="1164.0" font-size="19.42" fill="#5C5C5C" text-anchor="end">74 free text</text>
+<text x="0.0" y="1104.0" font-size="21.19" font-weight="bold" fill="#1A1A1A" text-anchor="start">469 parameters across 20 tools</text>
+<rect x="0" y="1118" width="530.8" height="20" fill="#1F5A96"/>
+<rect x="532.8" y="1118" width="107.2" height="20" fill="#E4E4E4"/>
+<text x="0.0" y="1164.0" font-size="19.42" font-weight="bold" fill="#1F5A96" text-anchor="start">389 constrained (82.9%)</text>
+<text x="640.0" y="1164.0" font-size="19.42" fill="#5C5C5C" text-anchor="end">80 free text</text>
 </g>
 <g id="panel_c">
 <text x="680.0" y="558.0" font-size="28.25" font-weight="bold" fill="#1A1A1A" text-anchor="start">c</text>
@@ -321,7 +321,7 @@
 </g>
 <g id="panel_d">
 <text x="1240.0" y="558.0" font-size="28.25" font-weight="bold" fill="#1A1A1A" text-anchor="start">d</text>
-<text x="1270.0" y="558.0" font-size="24.72" font-weight="bold" fill="#1A1A1A" text-anchor="start">65 methods in 13 categories</text>
+<text x="1270.0" y="558.0" font-size="24.72" font-weight="bold" fill="#1A1A1A" text-anchor="start">67 methods in 13 categories</text>
 <text x="1270.0" y="588.0" font-size="21.19" font-weight="bold" fill="#1F5A96" text-anchor="start">20 typed tools</text>
 <path d="M1530 604.9V1170.0" stroke="#5C5C5C" stroke-width="1.2"/>
 <text x="1518.0" y="634.3" font-size="21.19" fill="#1A1A1A" text-anchor="end">Spatial statistics</text>
@@ -330,12 +330,12 @@
 <text x="1518.0" y="678.5" font-size="21.19" fill="#1A1A1A" text-anchor="end">Deconvolution</text>
 <rect x="1530" y="661.2" width="141.5" height="20" fill="#1F5A96"/>
 <text x="1679.5" y="678.5" font-size="21.19" fill="#1A1A1A" text-anchor="start">8</text>
-<text x="1518.0" y="722.8" font-size="21.19" fill="#1A1A1A" text-anchor="end">Spatial domain identification</text>
-<rect x="1530" y="705.5" width="123.8" height="20" fill="#1F5A96"/>
-<text x="1661.8" y="722.8" font-size="21.19" fill="#1A1A1A" text-anchor="start">7</text>
-<text x="1518.0" y="767.0" font-size="21.19" fill="#1A1A1A" text-anchor="end">Cell type annotation</text>
-<rect x="1530" y="749.8" width="106.2" height="20" fill="#1F5A96"/>
-<text x="1644.2" y="767.0" font-size="21.19" fill="#1A1A1A" text-anchor="start">6</text>
+<text x="1518.0" y="722.8" font-size="21.19" fill="#1A1A1A" text-anchor="end">Cell type annotation</text>
+<rect x="1530" y="705.5" width="141.5" height="20" fill="#1F5A96"/>
+<text x="1679.5" y="722.8" font-size="21.19" fill="#1A1A1A" text-anchor="start">8</text>
+<text x="1518.0" y="767.0" font-size="21.19" fill="#1A1A1A" text-anchor="end">Spatial domain identification</text>
+<rect x="1530" y="749.8" width="123.8" height="20" fill="#1F5A96"/>
+<text x="1661.8" y="767.0" font-size="21.19" fill="#1A1A1A" text-anchor="start">7</text>
 <text x="1518.0" y="811.3" font-size="21.19" fill="#1A1A1A" text-anchor="end">Differential expression</text>
 <rect x="1530" y="794.0" width="106.2" height="20" fill="#1F5A96"/>
 <text x="1644.2" y="811.3" font-size="21.19" fill="#1A1A1A" text-anchor="start">6</text>

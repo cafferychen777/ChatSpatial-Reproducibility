@@ -1,0 +1,76 @@
+Computing OSCC per-sample TC/LE enrichment...
+             le_enriched_count  tc_enriched_count  total_samples  le_percentage  tc_percentage
+-Fibroblast               10.0                1.0           12.0      83.333333       8.333333
+Fibroblast                10.0                1.0           12.0      83.333333       8.333333
+Macrophage                 8.0                0.0           12.0      66.666667       0.000000
+Endothelial                8.0                0.0           12.0      66.666667       0.000000
+myocyte                    7.0                0.0           12.0      58.333333       0.000000
+B cell                     1.0                0.0           12.0       8.333333       0.000000
+T cell                     1.0                0.0           12.0       8.333333       0.000000
+Dendritic                  0.0                0.0           12.0       0.000000       0.000000
+Cancer                     0.0                8.0           12.0       0.000000      66.666667
+Mast                       0.0                0.0           12.0       0.000000       0.000000
+Computing OSCC enrichment effect sizes...
+  s1: 423 TC, 229 LE spots
+  s10: 1353 TC, 446 LE spots
+  s11: 770 TC, 730 LE spots
+  s12: 451 TC, 353 LE spots
+  s2: 491 TC, 341 LE spots
+  s3: 326 TC, 323 LE spots
+  s4: 369 TC, 314 LE spots
+  s5: 486 TC, 517 LE spots
+  s7: 205 TC, 598 LE spots
+  s8: 1392 TC, 413 LE spots
+  s9: 1102 TC, 219 LE spots
+Computing OSCC consensus binomial CIs...
+Computing OSCC sample-level tests (Wilcoxon signed-rank)...
+  cell_type  n_samples  n_nonzero  median_log2fc  median_ci_lower  median_ci_upper  wilcoxon_stat  wilcoxon_p  sign_n_pos  sign_n_neg   sign_p direction  wilcoxon_p_fdr
+-Fibroblast         11         11         3.1792           1.5777           5.2413            5.0    0.009766          10           1 0.011719        LE        0.024414
+     B cell         11          3         0.0000           0.0000           7.2932            0.0    0.250000           3           0 0.250000        --        0.277778
+     Cancer         11         11        -0.4254          -0.6727          -0.1545            0.0    0.000977           0          11 0.000977        TC        0.009766
+  Dendritic         11          4         0.0000           0.0000           2.6483            0.0    0.125000           4           0 0.125000        --        0.156250
+Endothelial         11         11         3.5873           2.2545           9.4289            6.0    0.013672          10           1 0.011719        LE        0.026042
+ Fibroblast         11         11         3.1738           2.3992           5.5422            2.0    0.002930          10           1 0.011719        LE        0.009766
+ Macrophage         11         11         1.1444           0.5664           3.4857            1.0    0.001953          10           1 0.011719        LE        0.009766
+       Mast         11          4         0.0000           0.0000           2.8739            0.0    0.125000           4           0 0.125000        --        0.156250
+     T cell         11          6         0.0000           0.0000           6.4725            6.0    0.437500           4           2 0.687500        --        0.437500
+    myocyte         11          7         3.7469           0.0000           9.3959            0.0    0.015625           7           0 0.015625        LE        0.026042
+Computing OSCC effect size summary...
+  cell_type direction  n_all  mean_abs_r_all  n_significant  mean_abs_r_sig  consensus_pct
+-Fibroblast        LE     11          0.3332             11          0.3332           83.3
+     B cell        LE      3          0.0226              1          0.0603            8.3
+     Cancer        TC     11          0.7290             11          0.7290           66.7
+  Dendritic        --      4          0.0053              0             NaN            0.0
+Endothelial        LE     11          0.0383              8          0.0490           66.7
+ Fibroblast        LE     11          0.5198             11          0.5198           83.3
+ Macrophage        LE     11          0.2337              8          0.3101           66.7
+       Mast        --      4          0.0035              0             NaN            0.0
+     T cell        LE      6          0.0255              1          0.1335            8.3
+    myocyte        LE      7          0.3441              7          0.3441           58.3
+Computing OSCC Moran's I statistics...
+  gene  n_samples  mean_I   sd_I  ci_lower  ci_upper
+   FN1         12  0.2670 0.1458    0.1743    0.3597
+COL1A1         12  0.3070 0.1468    0.2137    0.4003
+SPRR1B         12  0.4322 0.1269    0.3515    0.5128
+ KRT6C         12  0.3794 0.1465    0.2863    0.4725
+SPRR2E         12  0.3929 0.1056    0.3258    0.4600
+ LAMC2         12  0.1918 0.0685    0.1483    0.2353
+ ITGA5         12  0.0749 0.0438    0.0471    0.1027
+ CLDN4         12  0.1939 0.0814    0.1422    0.2456
+  gene category   moranI  pval_norm  qval_fdr_bh  rank  total_genes  percentile_top
+   FN1       LE 0.492948        0.0          0.0    25        15215            0.16
+ LAMC2       LE 0.326240        0.0          0.0   161        15215            1.06
+ ITGA5       LE 0.171127        0.0          0.0   585        15215            3.84
+COL1A1       LE 0.498084        0.0          0.0    21        15215            0.14
+SPRR1B       TC 0.540468        0.0          0.0     7        15215            0.05
+ CLDN4       TC 0.282042        0.0          0.0   235        15215            1.54
+SPRR2E       TC 0.478095        0.0          0.0    30        15215            0.20
+ KRT6C       TC 0.472744        0.0          0.0    34        15215            0.22
+  consensus LE-up genes (>= 9 sections): 11
+  consensus TC-up genes (>= 9 sections): 44
+                                subset  n_interactions  n_pathways                                                                                                                                                                                                                                                                                                                                                                                          pathways
+                                   all            1024          65 COLLAGEN;LAMININ;THBS;FN1;CXCL;CCL;MK;TENASCIN;MHC-II;SPP1;MHC-I;CD99;ADGRE;PECAM1;ANGPTL;SEMA3;APP;MIF;GALECTIN;PERIOSTIN;TGFb;ANNEXIN;ADGRG;COMPLEMENT;CD45;EGF;TNF;NECTIN;JAM;ApoE;KLK;DESMOSOME;EPHB;CSF;PECAM2;TWEAK;THY1;GRN;HSPG;CDH1;GAP;NOTCH;CDH;VCAM;AGRN;VISFATIN;CysLTs;EPHA;CypA;FLRT;CEACAM;CLDN;12oxoLTB4;CD46;Desmosterol;LAIR1;SEMA7;IL16;CD86;SELL;SELPLG;CD6;BAFF;ADGRL;CSPG4
+                    Fibroblast->Cancer             105          17                                                                                                                                                                                                                                                                                            COLLAGEN;LAMININ;THBS;FN1;TENASCIN;MK;APP;ADGRG;CD99;CXCL;ADGRE;GAP;PERIOSTIN;ANGPTL;PECAM1;SEMA3;TGFb
+        Fibroblast|-Fibroblast->Cancer             105          17                                                                                                                                                                                                                                                                                            COLLAGEN;LAMININ;THBS;FN1;TENASCIN;MK;APP;ADGRG;CD99;CXCL;ADGRE;GAP;PERIOSTIN;ANGPTL;PECAM1;SEMA3;TGFb
+fibroblast<->cancer (case-study regex)             157          21                                                                                                                                                                                                                                                                      COLLAGEN;LAMININ;THBS;FN1;MK;TENASCIN;APP;SPP1;CD99;CXCL;MIF;KLK;GAP;SEMA3;GALECTIN;PERIOSTIN;PECAM1;ADGRG;ADGRE;ANGPTL;TGFb
+STATS_DONE

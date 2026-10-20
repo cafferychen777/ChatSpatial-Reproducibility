@@ -1,0 +1,9 @@
+P1 ok data_2 2925 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 2535, 'n_cnv_clusters': 7}
+P2 ok data_3 1932 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 709, 'n_cnv_clusters': 6}
+P3 ok data_4 1501 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 768, 'n_cnv_clusters': 3}
+P4 ok data_5 3000 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 2836, 'n_cnv_clusters': 7}
+P5 ok data_6 2089 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 589, 'n_cnv_clusters': 3}
+P6 ok data_7 1791 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 310, 'n_cnv_clusters': 5}
+P7 ok data_8 3584 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 3473, 'n_cnv_clusters': 6}
+P8 ok data_9 3168 {'n_TC': None, 'n_LE': None, 'n_tumor_enriched': 1187, 'n_cnv_clusters': 5}
+COLLECT_DONE

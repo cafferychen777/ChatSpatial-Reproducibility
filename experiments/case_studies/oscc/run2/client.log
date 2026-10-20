@@ -1,0 +1,189 @@
+  api 1 t0 tool_use in=4 cr=0 cw=46263 out=703 $0.123
+[1] model t0 load_data ok 0.9s
+[2] model t0 load_data ERROR 0.9s
+[3] model t0 load_data ERROR 0.8s
+[4] model t0 load_data ERROR 0.8s
+[5] model t0 load_data ERROR 1.1s
+  api 2 t0 tool_use in=2 cr=46263 cw=1515 out=301 $0.139
+[6] model t0 load_data ok 0.4s
+  api 3 t0 tool_use in=2 cr=47778 cw=1061 out=458 $0.156
+[7] model t0 load_data ok 0.4s
+[8] model t0 load_data ok 0.4s
+[9] model t0 load_data ok 0.7s
+  api 4 t0 tool_use in=2 cr=48839 cw=2792 out=769 $0.180
+[10] model t0 preprocess_data ok 20.8s
+[11] model t0 preprocess_data ok 0.5s
+[12] model t0 preprocess_data ok 0.4s
+[13] model t0 preprocess_data ok 0.8s
+  api 5 t0 tool_use in=2 cr=51631 cw=2091 out=804 $0.204
+[14] model t0 compute_embeddings ok 24.9s
+[15] model t0 compute_embeddings ok 3.8s
+[16] model t0 compute_embeddings ok 2.9s
+[17] model t0 compute_embeddings ok 3.8s
+  api 6 t0 tool_use in=2 cr=53722 cw=1334 out=628 $0.224
+[18] model t0 identify_spatial_domains ok 0.7s
+[19] model t0 identify_spatial_domains ok 1.0s
+[20] model t0 identify_spatial_domains ok 0.3s
+[21] model t0 identify_spatial_domains ok 0.9s
+  api 7 t0 tool_use in=2 cr=55056 cw=1390 out=1208 $0.251
+[22] model t0 annotate_cell_types ok 0.2s
+[23] model t0 annotate_cell_types ok 0.1s
+[24] model t0 annotate_cell_types ok 0.1s
+[25] model t0 annotate_cell_types ok 0.2s
+  api 8 t0 tool_use in=2 cr=56446 cw=3655 out=995 $0.281
+[26] model t0 deconvolve_data ok 3.3s
+  api 9 t0 tool_use in=2 cr=60101 cw=1212 out=416 $0.300
+[27] model t0 deconvolve_data ok 1.3s
+[28] model t0 deconvolve_data ok 1.2s
+[29] model t0 deconvolve_data ok 1.5s
+  api 10 t0 tool_use in=2 cr=61313 cw=1144 out=808 $0.323
+[30] model t0 find_markers ok 7.2s
+[31] model t0 find_markers ok 1.7s
+[32] model t0 find_markers ok 1.6s
+[33] model t0 find_markers ok 1.8s
+  api 11 t0 tool_use in=2 cr=62457 cw=18649 out=624 $0.389
+[34] model t0 find_markers ok 1.6s
+[35] model t0 find_markers ok 1.7s
+[36] model t0 find_markers ok 1.6s
+[37] model t0 find_markers ok 1.8s
+  api 12 t0 tool_use in=2 cr=81106 cw=18692 out=801 $0.460
+[38] model t0 analyze_spatial_statistics ok 49.7s
+[39] model t0 analyze_spatial_statistics ok 65.7s
+[40] model t0 analyze_spatial_statistics ok 38.6s
+[41] model t0 analyze_spatial_statistics ok 91.3s
+  api 13 t0 tool_use in=2 cr=99798 cw=2169 out=483 $0.490
+[42] model t0 export_data ok 2.4s
+[43] model t0 export_data ok 2.9s
+[44] model t0 export_data ok 2.8s
+[45] model t0 export_data ok 4.9s
+  api 14 t0 end_turn in=2 cr=101967 cw=817 out=1574 $0.528
+  api 15 t1 tool_use in=4 cr=102784 cw=1644 out=670 $0.559
+[46] model t1 load_data ok 0.5s
+[47] model t1 load_data ok 0.5s
+[48] model t1 load_data ok 0.5s
+[49] model t1 load_data ok 0.5s
+  api 16 t1 tool_use in=2 cr=104428 cw=3784 out=623 $0.596
+[50] model t1 preprocess_data ok 0.5s
+[51] model t1 preprocess_data ok 0.7s
+[52] model t1 preprocess_data ok 0.7s
+[53] model t1 preprocess_data ok 0.6s
+  api 17 t1 tool_use in=2 cr=108212 cw=1891 out=567 $0.628
+[54] model t1 compute_embeddings ok 3.0s
+[55] model t1 compute_embeddings ok 5.0s
+[56] model t1 compute_embeddings ok 4.2s
+[57] model t1 compute_embeddings ok 4.6s
+  api 18 t1 tool_use in=2 cr=110103 cw=1097 out=492 $0.658
+[58] model t1 identify_spatial_domains ok 0.6s
+[59] model t1 identify_spatial_domains ok 1.2s
+[60] model t1 identify_spatial_domains ok 1.0s
+[61] model t1 identify_spatial_domains ok 1.4s
+  api 19 t1 tool_use in=2 cr=111200 cw=1214 out=1066 $0.694
+[62] model t1 annotate_cell_types ok 0.1s
+[63] model t1 annotate_cell_types ok 0.1s
+[64] model t1 annotate_cell_types ok 0.1s
+[65] model t1 annotate_cell_types ok 0.1s
+  api 20 t1 tool_use in=2 cr=112414 cw=3310 out=1110 $0.736
+[66] model t1 deconvolve_data ok 1.5s
+[67] model t1 deconvolve_data ok 1.4s
+[68] model t1 deconvolve_data ok 1.4s
+[69] model t1 deconvolve_data ok 1.4s
+  api 21 t1 tool_use in=2 cr=115724 cw=2080 out=528 $0.769
+[70] model t1 find_markers ok 2.0s
+[71] model t1 find_markers ok 1.8s
+[72] model t1 find_markers ok 2.9s
+  api 22 t1 tool_use in=2 cr=117804 cw=13888 out=379 $0.831
+[73] model t1 find_markers ok 2.0s
+[74] model t1 find_markers ok 1.8s
+[75] model t1 find_markers ok 2.9s
+  api 23 t1 tool_use in=2 cr=131692 cw=13907 out=569 $0.898
+[76] model t1 analyze_spatial_statistics ok 70.3s
+[77] model t1 analyze_spatial_statistics ok 104.0s
+[78] model t1 analyze_spatial_statistics ok 65.6s
+[79] model t1 analyze_spatial_statistics ok 65.9s
+  api 24 t1 tool_use in=2 cr=145599 cw=1931 out=467 $0.937
+[80] model t1 export_data ok 3.0s
+[81] model t1 export_data ok 3.3s
+[82] model t1 export_data ok 3.6s
+[83] model t1 export_data ok 3.5s
+  api 25 t1 end_turn in=2 cr=147530 cw=801 out=1447 $0.983
+  api 26 t2 tool_use in=4 cr=148331 cw=1517 out=559 $1.022
+[84] model t2 load_data ok 0.5s
+[85] model t2 load_data ok 0.6s
+[86] model t2 load_data ok 0.4s
+[87] model t2 load_data ok 0.4s
+  api 27 t2 tool_use in=2 cr=149848 cw=3674 out=599 $1.067
+[88] model t2 preprocess_data ok 0.7s
+[89] model t2 preprocess_data ok 0.6s
+[90] model t2 preprocess_data ok 0.5s
+[91] model t2 preprocess_data ok 0.4s
+  api 28 t2 tool_use in=2 cr=153522 cw=1866 out=527 $1.107
+[92] model t2 compute_embeddings ok 5.3s
+[93] model t2 compute_embeddings ok 4.6s
+[94] model t2 compute_embeddings ok 3.4s
+[95] model t2 compute_embeddings ok 3.5s
+  api 29 t2 tool_use in=2 cr=155388 cw=1057 out=471 $1.146
+[96] model t2 identify_spatial_domains ok 1.2s
+[97] model t2 identify_spatial_domains ok 1.0s
+[98] model t2 identify_spatial_domains ok 0.8s
+[99] model t2 identify_spatial_domains ok 0.5s
+  api 30 t2 tool_use in=2 cr=156445 cw=1210 out=1043 $1.191
+[100] model t2 annotate_cell_types ok 0.1s
+[101] model t2 annotate_cell_types ok 0.2s
+[102] model t2 annotate_cell_types ok 0.1s
+[103] model t2 annotate_cell_types ok 0.1s
+  api 31 t2 tool_use in=2 cr=157655 cw=3369 out=1109 $1.242
+[104] model t2 deconvolve_data ok 1.5s
+[105] model t2 deconvolve_data ok 1.3s
+[106] model t2 deconvolve_data ok 1.2s
+[107] model t2 deconvolve_data ok 1.2s
+  api 32 t2 tool_use in=2 cr=161024 cw=2079 out=514 $1.284
+[108] model t2 find_markers ok 2.1s
+[109] model t2 find_markers ok 2.7s
+[110] model t2 find_markers ok 2.3s
+[111] model t2 find_markers ok 1.6s
+  api 33 t2 tool_use in=2 cr=163103 cw=18685 out=590 $1.369
+[112] model t2 find_markers ok 2.1s
+[113] model t2 find_markers ok 2.7s
+[114] model t2 find_markers ok 2.3s
+[115] model t2 find_markers ok 1.6s
+  api 34 t2 tool_use in=2 cr=181788 cw=18683 out=545 $1.458
+[116] model t2 analyze_spatial_statistics ok 119.4s
+[117] model t2 analyze_spatial_statistics ok 98.5s
+[118] model t2 analyze_spatial_statistics ok 65.2s
+[119] model t2 analyze_spatial_statistics ok 37.3s
+  api 35 t2 tool_use in=2 cr=0 cw=202387 out=467 $1.969
+[120] model t2 export_data ok 3.5s
+[121] model t2 export_data ok 4.0s
+[122] model t2 export_data ok 2.9s
+[123] model t2 export_data ok 2.6s
+  api 36 t2 end_turn in=2 cr=202387 cw=801 out=1601 $2.027
+  api 37 t3 tool_use in=4 cr=203188 cw=1877 out=869 $2.081
+[124] model t3 integrate_samples ok 1.7s
+  api 38 t3 tool_use in=2 cr=205065 cw=975 out=535 $2.130
+[125] model t3 analyze_cell_communication ok 419.2s
+[126] harness tNone export_data ok 22.1s
+  api 39 t3 tool_use in=2 cr=0 cw=207094 out=1140 $2.659
+[127] model t3 export_data ok 22.2s
+[128] model t3 visualize_data ok 8.0s
+  api 40 t3 tool_use in=2 cr=207094 cw=1352 out=553 $2.709
+[129] model t3 analyze_cell_communication ok 162.6s
+[130] harness tNone export_data ok 22.6s
+  api 41 t3 tool_use in=2 cr=208446 cw=1063 out=366 $2.757
+[131] model t3 export_data ok 22.4s
+[132] model t3 visualize_data ok 2.1s
+  api 42 t3 end_turn in=2 cr=209509 cw=577 out=1683 $2.818
+[133] harness tNone export_data ok 6.4s
+[134] harness tNone export_data ok 3.5s
+[135] harness tNone export_data ok 4.0s
+[136] harness tNone export_data ok 2.9s
+[137] harness tNone export_data ok 2.7s
+[138] harness tNone export_data ok 2.1s
+[139] harness tNone export_data ok 2.7s
+[140] harness tNone export_data ok 2.6s
+[141] harness tNone export_data ok 4.5s
+[142] harness tNone export_data ok 2.9s
+[143] harness tNone export_data ok 3.3s
+[144] harness tNone export_data ok 3.5s
+[145] harness tNone export_data ok 3.5s
+[146] harness tNone export_data ok 22.6s
+CASELLM_DONE end_turn None cost=2.8176385

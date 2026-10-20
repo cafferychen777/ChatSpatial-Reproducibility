@@ -1,0 +1,10 @@
+llm,llm_kind,system,silent_failures,runs
+Claude Sonnet 5.5,commercial,ChatSpatial,0,40
+Claude Sonnet 5.5,commercial,STAgent,0,40
+Claude Sonnet 5.5,commercial,SpatialAgent,0,40
+Gemma 4 12B,open-weight,ChatSpatial,3,40
+Gemma 4 12B,open-weight,STAgent,1,40
+Gemma 4 12B,open-weight,SpatialAgent,21,40
+Qwen3.8 27B,open-weight,ChatSpatial,1,40
+Qwen3.8 27B,open-weight,STAgent,2,40
+Qwen3.8 27B,open-weight,SpatialAgent,3,40

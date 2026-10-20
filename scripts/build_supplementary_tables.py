@@ -7,8 +7,8 @@ S2: Integrated method library
 S3: Test scenarios
 S4: AI agent comparison
 
-Requires: experiments/case_studies/compute_case_study_stats.py must be run first to generate
-  experiments/case_studies/oscc/results/stats/sample_level_tests.csv and effect_size_summary.csv
+Requires: experiments/case_studies/scripts/compute_case_study_stats.py must be run first to generate
+  experiments/case_studies/oscc/figure_inputs/case/sample_level_tests.csv and effect_size_summary.csv
 """
 
 import csv
@@ -20,17 +20,17 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_DIR = SCRIPT_DIR.parent
 OUT_DIR = REPO_DIR / "supplementary_tables"
 OUT_DIR.mkdir(exist_ok=True)
-CASE_DIR = REPO_DIR / "experiments" / "case_studies" / "oscc" / "results" / "stats"
+CASE_DIR = REPO_DIR / "experiments" / "case_studies" / "oscc" / "figure_inputs" / "case"
 
 
 # ═══════════════════════════════════════════════════════════════════
 # S2: Integrated method library
 # ═══════════════════════════════════════════════════════════════════
 
-# One row per selectable method of the analysis tools in ChatSpatial 1.5.9:
+# One row per selectable method of the analysis tools in ChatSpatial:
 # each value of the `method` (or, for analyze_spatial_statistics, the
-# `analysis_type`) Literal of the 14 analysis tools. 65 rows, 13 categories.
-# Versions are those installed in the ChatSpatial 1.5.9 environment; rows that
+# `analysis_type`) Literal of the 14 analysis tools. 67 rows, 13 categories.
+# Versions are those installed in the ChatSpatial environment; rows that
 # a library provides give the library name with its version.
 METHODS = [
     # (Category, Method, Version, Citation)
@@ -49,6 +49,8 @@ METHODS = [
     ("Cell Type Annotation", "mLLMCellType", "2.0.8", "Yang et al., 2025*"),
     ("Cell Type Annotation", "scType", "via R", "Ianevski et al., 2022"),
     ("Cell Type Annotation", "SingleR", "singler 0.5.0", "Aran et al., 2019"),
+    ("Cell Type Annotation", "Marker gene-set scoring", "ChatSpatial (built in)", "This work"),
+    ("Cell Type Annotation", "Threshold labeling", "ChatSpatial (built in)", "This work"),
     # find_markers: method; compare_conditions: method
     ("Differential Expression", "Wilcoxon", "scanpy 1.12.4", "Wolf et al., 2018"),
     ("Differential Expression", "t-test", "scanpy 1.12.4", "Wolf et al., 2018"),
@@ -181,7 +183,7 @@ AI_COMPARISON = [
     ),
     (
         "Tool Scope",
-        "Cross-Ecosystem (Python & R). 65 methods via 20 MCP tools.",
+        "Cross-Ecosystem (Python & R). 67 methods via 20 MCP tools.",
         "Python-only. ~19 tools (Scanpy/Squidpy core; STAligner, Tangram extensions).",
         "Primarily Python. 72 tools spanning spatial analysis, deconvolution, CCC, trajectory, and literature search; R scripts callable via bash.",
     ),

@@ -1,0 +1,1674 @@
+diff --git a/chatspatial/__init__.py b/chatspatial/__init__.py
+index 43657fa..37fbd75 100644
+--- a/chatspatial/__init__.py
++++ b/chatspatial/__init__.py
+@@ -2,7 +2,7 @@
+ ChatSpatial
+ 
+ Schema-enforced orchestration framework for spatial transcriptomics analysis.
+-Integrates 65 methods across 13 analytical categories via Model Context Protocol.
++Integrates 67 methods across 13 analytical categories via Model Context Protocol.
+ """
+ 
+ import tomllib
+diff --git a/chatspatial/models/analysis.py b/chatspatial/models/analysis.py
+index 0ceac46..ac1ea5f 100644
+--- a/chatspatial/models/analysis.py
++++ b/chatspatial/models/analysis.py
+@@ -81,6 +81,10 @@ class DifferentialExpressionResult(BaseAnalysisResult):
+     comparison: str
+     n_genes: int
+     top_genes_by_group: dict[str, list[str]] = Field(default_factory=dict)
++    n_genes_excluded: Optional[dict[str, int]] = Field(
++        default=None,
++        description="Genes removed before testing by each excluded gene class or pattern.",
++    )
+ 
+     # Detailed statistics - excluded from MCP response
+     statistics: SkipJsonSchema[dict[str, Any]] = Field(
+@@ -115,6 +119,18 @@ class AnnotationResult(BaseAnalysisResult):
+     counts: dict[str, int]
+     confidence_scores: Optional[dict[str, float]] = None
+     tangram_mapping_score: Optional[float] = None  # For Tangram method - mapping score
++    group_labels: Optional[dict[str, str]] = Field(
++        default=None,
++        description="marker_score: label given to each group of cluster_label.",
++    )
++    group_scores: Optional[dict[str, dict[str, float]]] = Field(
++        default=None,
++        description="marker_score: score of each group for each label.",
++    )
++    markers_used: Optional[dict[str, list[str]]] = Field(
++        default=None,
++        description="marker_score: marker genes found in the data for each label.",
++    )
+ 
+ 
+ class SpatialStatisticsResult(BaseAnalysisResult):
+@@ -192,6 +208,7 @@ class IntegrationResult(BaseAnalysisResult):
+     # Representation downstream tools should use. None for bbknn, which
+     # corrects the neighbor graph instead of producing an embedding.
+     embedding_key: Optional[str] = None
++    n_genes: Optional[int] = Field(default=None, ge=0)
+ 
+ 
+ class SpatialRegistrationResult(BaseAnalysisResult):
+@@ -366,6 +383,9 @@ class CellCommunicationResult(BaseAnalysisResult):
+     # Storage key (unified location)
+     results_key: str = "ccc"  # adata.uns["ccc"]
+ 
++    # Observations analyzed when subset_key/subset_categories restrict the run
++    n_obs_analyzed: Optional[int] = None
++
+     # Detailed statistics - excluded from MCP response
+     statistics: SkipJsonSchema[dict[str, Any]] = Field(
+         default_factory=dict,
+@@ -470,6 +490,21 @@ class CNVResult(BaseAnalysisResult):
+     n_genes_analyzed: int  # Number of genes analyzed
+     cnv_score_key: Optional[str] = None  # Key in adata.obsm (e.g., "X_cnv")
+     visualization_available: bool = False  # Whether visualization is available
++    gene_positions: Optional[dict[str, Any]] = Field(
++        default=None,
++        description=(
++            "Source of gene positions: 'adata.var', or the bundled table with the "
++            "number of genes matched by Ensembl ID and by symbol."
++        ),
++    )
++    n_genes_excluded: Optional[dict[str, int]] = Field(
++        default=None,
++        description="Genes matched by each excluded gene class or name pattern.",
++    )
++    n_query_cells: Optional[int] = Field(
++        default=None,
++        description="Observations clustered when query_categories restricts clustering.",
++    )
+ 
+     # Detailed statistics - excluded from MCP response
+     statistics: SkipJsonSchema[Optional[dict[str, Any]]] = Field(
+diff --git a/chatspatial/models/data.py b/chatspatial/models/data.py
+index 56f2a48..bc926c7 100644
+--- a/chatspatial/models/data.py
++++ b/chatspatial/models/data.py
+@@ -16,6 +16,9 @@ IntPair = Annotated[list[PositiveInt], Field(min_length=2, max_length=2)]
+ FloatPair = Annotated[list[float], Field(min_length=2, max_length=2)]
+ StringPair = Annotated[list[str], Field(min_length=2, max_length=2)]
+ 
++# Gene classes excluded by name (rules in chatspatial/utils/gene_classes.py).
++GeneClass = Literal["immunoglobulin", "ribosomal", "mitochondrial", "hla"]
++
+ # =============================================================================
+ # Spatial Data Type Definitions (Single Source of Truth)
+ # =============================================================================
+@@ -277,6 +280,23 @@ class DifferentialExpressionParameters(StrictParameters):
+         description="Minimum cells per group. Increase to 10-30 for more robust results.",
+     )
+ 
++    exclude_gene_classes: list[GeneClass] = Field(
++        default_factory=list,
++        description=(
++            "Gene classes removed before testing, so they are never reported as markers: "
++            "immunoglobulin (IGH/IGK/IGL V, D, J and constant genes, JCHAIN, IGLL1, IGLL5), "
++            "ribosomal (RPL*/RPS* except RPS6K* and RPS19BP1), mitochondrial (MT-*), "
++            "hla (HLA-*, mouse H2-*). Same rules as analyze_cnv; case-insensitive."
++        ),
++    )
++    exclude_gene_patterns: list[str] = Field(
++        default_factory=list,
++        description=(
++            "Gene-name wildcard patterns removed before testing "
++            "(case-sensitive, e.g. ['IGH*', 'MALAT1'])."
++        ),
++    )
++
+ 
+ class VisualizationParameters(StrictParameters):
+     """Visualization parameters model"""
+@@ -638,12 +658,30 @@ class AnnotationParameters(StrictParameters):
+     """Cell type annotation parameters model"""
+ 
+     method: Literal[
+-        "tangram", "scanvi", "cellassign", "mllmcelltype", "sctype", "singler"
++        "tangram",
++        "scanvi",
++        "cellassign",
++        "mllmcelltype",
++        "sctype",
++        "singler",
++        "marker_score",
++        "threshold",
+     ] = Field(
+         default="tangram",
+-        description="tangram/scanvi: require reference_data_id. cellassign: requires marker_genes. singler: uses celldex reference.",
++        description=(
++            "tangram/scanvi: require reference_data_id. cellassign: requires marker_genes. "
++            "singler: uses celldex reference. marker_score: labels the groups of cluster_label "
++            "(e.g. spatial domains) by marker_genes scores. threshold: labels observations by "
++            "a cutoff on a numeric obs column (e.g. a deconvolved proportion)."
++        ),
++    )
++    marker_genes: Optional[dict[str, list[str]]] = Field(
++        default=None,
++        description=(
++            "Label -> marker genes. Required for cellassign and marker_score. "
++            "For marker_score the order matters: labels are assigned in the given order."
++        ),
+     )
+-    marker_genes: Optional[dict[str, list[str]]] = None
+     reference_data_id: Optional[str] = (
+         None  # For Tangram method - ID of reference single-cell dataset
+     )
+@@ -656,8 +694,12 @@ class AnnotationParameters(StrictParameters):
+     tangram_mode: Literal["cells", "clusters"] = (
+         "cells"  # Tangram mapping mode: 'cells' (cell-level) or 'clusters' (cluster-level)
+     )
+-    cluster_label: Optional[str] = (
+-        None  # For mLLMCellType method - cluster label in spatial data. Only required when method='mllmcelltype'
++    cluster_label: Optional[str] = Field(
++        default=None,
++        description=(
++            "Categorical obs column with cluster or domain labels (e.g. 'spatial_domains_leiden'). "
++            "Required for mllmcelltype and marker_score."
++        ),
+     )
+     cell_type_key: Optional[str] = Field(
+         default=None,
+@@ -814,6 +856,90 @@ class AnnotationParameters(StrictParameters):
+     )
+     n_threads: int = 4  # Number of threads for parallel processing
+ 
++    # marker_score parameters (labels groups of cluster_label by marker scores).
++    # A group's score for a label is the mean log-normalized expression
++    # (log1p of counts scaled to 10,000 per observation) of the label's marker
++    # genes over the group's observations.
++    marker_score_n_top: Annotated[int, Field(ge=1, le=50)] = Field(
++        default=2,
++        description="marker_score: number of top-scoring groups assigned to each label.",
++    )
++    marker_score_exclusion: Literal["rank_then_drop", "drop_then_rank"] = Field(
++        default="rank_then_drop",
++        description=(
++            "marker_score: handling of groups already given an earlier label. "
++            "'rank_then_drop': take the top marker_score_n_top groups by this label's score, "
++            "then drop those already labeled (the label may get fewer groups). "
++            "'drop_then_rank': remove labeled groups first, then take the top groups of the rest."
++        ),
++    )
++    marker_score_unassigned_label: str = Field(
++        default="Other",
++        min_length=1,
++        description="marker_score: label for groups that no label claims.",
++    )
++
++    # threshold parameters (labels observations by a cutoff on a numeric obs column)
++    threshold_key: Optional[str] = Field(
++        default=None,
++        description=(
++            "threshold: numeric obs column to compare with threshold_value. deconvolve_data "
++            "writes one proportion column per cell type, named deconvolution_<method>_<cell type>."
++        ),
++    )
++    threshold_value: Optional[float] = Field(
++        default=None,
++        description="threshold: cutoff compared with threshold_key. Required for threshold.",
++    )
++    threshold_comparison: Literal[">=", ">", "<=", "<"] = Field(
++        default=">=",
++        description="threshold: an observation passes when <value> <comparison> threshold_value.",
++    )
++    threshold_pass_label: str = Field(
++        default="pass",
++        min_length=1,
++        description="threshold: label for observations that pass the comparison.",
++    )
++    threshold_fail_label: str = Field(
++        default="fail",
++        min_length=1,
++        description="threshold: label for observations that fail the comparison.",
++    )
++    output_key: Optional[str] = Field(
++        default=None,
++        description=(
++            "marker_score/threshold: obs column that receives the labels. "
++            "Default: cell_type_marker_score or cell_type_threshold."
++        ),
++    )
++
++    @model_validator(mode="after")
++    def _validate_rule_based_methods(self) -> Self:
++        if self.method == "marker_score":
++            if not self.cluster_label:
++                raise ValueError("method='marker_score' requires cluster_label.")
++            if not self.marker_genes:
++                raise ValueError(
++                    "method='marker_score' requires marker_genes (label -> genes)."
++                )
++            empty = [label for label, genes in self.marker_genes.items() if not genes]
++            if empty:
++                raise ValueError(f"marker_genes has labels without genes: {empty}.")
++            if self.marker_score_unassigned_label in self.marker_genes:
++                raise ValueError(
++                    "marker_score_unassigned_label must differ from the marker_genes labels."
++                )
++        elif self.method == "threshold":
++            if not self.threshold_key:
++                raise ValueError("method='threshold' requires threshold_key.")
++            if self.threshold_value is None:
++                raise ValueError("method='threshold' requires threshold_value.")
++            if self.threshold_pass_label == self.threshold_fail_label:
++                raise ValueError(
++                    "threshold_pass_label and threshold_fail_label must differ."
++                )
++        return self
++
+ 
+ class SpatialStatisticsParameters(StrictParameters):
+     """Spatial statistics parameters model"""
+@@ -858,6 +984,15 @@ class SpatialStatisticsParameters(StrictParameters):
+         20,
+         description="Number of top HVGs to analyze (default 20, up to 500 for comprehensive analysis)",
+     )
++    gene_selection: Literal["hvg", "all"] = Field(
++        "hvg",
++        description=(
++            "Genes analyzed when genes is None. 'hvg': top n_top_genes highly variable genes. "
++            "'all': every gene of the expression matrix (moran and geary only); the per-gene "
++            "table (rank, statistic, p, FDR q) is stored in adata.uns[results_key], and only "
++            "the top genes are returned."
++        ),
++    )
+ 
+     # Parallel processing parameters
+     n_jobs: Optional[int] = Field(
+@@ -921,6 +1056,18 @@ class SpatialStatisticsParameters(StrictParameters):
+         None, description="Gene pairs for bivariate analysis"
+     )
+ 
++    @model_validator(mode="after")
++    def _validate_gene_selection(self) -> Self:
++        if self.gene_selection == "all":
++            if self.analysis_type not in ("moran", "geary"):
++                raise ValueError(
++                    "gene_selection='all' applies to moran and geary; per-spot "
++                    "analyses write columns per gene and need an explicit genes list."
++                )
++            if self.genes is not None:
++                raise ValueError("Use either genes or gene_selection='all', not both.")
++        return self
++
+ 
+ class RNAVelocityParameters(StrictParameters):
+     """RNA velocity analysis parameters model"""
+@@ -1037,6 +1184,17 @@ class IntegrationParameters(StrictParameters):
+         description="Integration method. 'scvi' requires scvi-tools and supports GPU.",
+     )
+     batch_key: str = "batch"
++    batch_correction: bool = Field(
++        default=True,
++        description=(
++            "False: concatenate the samples without batch correction (method and n_pcs "
++            "are ignored; inputs need not be preprocessed). Keeps the genes shared by all "
++            "samples, their counts (layers['counts'], else X, else adata.raw) in "
++            "layers['counts'], X = log1p of counts scaled to 10,000 "
++            "per observation, every obs column and the spatial coordinates; batch_key "
++            "holds the source dataset ID. Use it to pool sections, e.g. for cell communication."
++        ),
++    )
+     n_pcs: int = Field(
+         default=30, gt=0, le=100, description="Principal components for integration."
+     )
+@@ -1753,6 +1911,19 @@ class CellCommunicationParameters(StrictParameters):
+     # Cell type key (unified naming with other tools)
+     cell_type_key: str  # REQUIRED: Which column to use for cell types. LLM will infer from metadata. Common values: 'cell_type', 'celltype', 'leiden', 'louvain', 'seurat_clusters'
+ 
++    # ========== Observation Subset ==========
++    subset_key: Optional[str] = Field(
++        default=None,
++        description=(
++            "obs column that restricts the analysis to observations whose value is in "
++            "subset_categories (e.g. 'tc_le_region'). Set both or neither."
++        ),
++    )
++    subset_categories: Optional[list[str]] = Field(
++        default=None,
++        description="Values of subset_key to keep, e.g. ['TC', 'LE'].",
++    )
++
+     # ========== LIANA Specific Parameters ==========
+     liana_local_metric: Literal["cosine", "pearson", "spearman", "jaccard"] = "cosine"
+     liana_global_metric: Literal["morans", "lee"] = "morans"
+@@ -1939,6 +2110,14 @@ class CellCommunicationParameters(StrictParameters):
+         description="Filter to DEGs only. FastCCC only.",
+     )
+ 
++    @model_validator(mode="after")
++    def _validate_subset(self) -> Self:
++        if (self.subset_key is None) != (self.subset_categories is None):
++            raise ValueError("Set both subset_key and subset_categories, or neither.")
++        if self.subset_categories is not None and not self.subset_categories:
++            raise ValueError("subset_categories must name at least one value.")
++        return self
++
+ 
+ class EnrichmentParameters(StrictParameters):
+     """Parameters for gene set enrichment analysis"""
+@@ -2036,6 +2215,43 @@ class CNVParameters(StrictParameters):
+         None,
+         description="Chromosomes to exclude (e.g., ['chrX', 'chrY']).",
+     )
++    gene_positions: Literal["auto", "provided", "annotate"] = Field(
++        "auto",
++        description=(
++            "Source of gene chromosome/start/end. 'provided': adata.var columns. "
++            "'annotate': bundled Ensembl 110 table for species (GRCh38 or GRCm39), matched "
++            "on Ensembl gene ID when var has one, otherwise on gene symbol. "
++            "'auto': provided if all three columns exist, otherwise annotate. infercnvpy only."
++        ),
++    )
++    species: Literal["human", "mouse"] = Field(
++        "human",
++        description="Species of the bundled gene-position table used by gene_positions.",
++    )
++    exclude_gene_classes: list[GeneClass] = Field(
++        default_factory=list,
++        description=(
++            "Gene classes removed from the CNV input before inference: immunoglobulin "
++            "(IGH/IGK/IGL V, D, J and constant genes, JCHAIN, IGLL1, IGLL5), ribosomal "
++            "(RPL*/RPS* except RPS6K* and RPS19BP1), mitochondrial (MT-*), hla (HLA-*, "
++            "mouse H2-*). Names match case-insensitively. infercnvpy only."
++        ),
++    )
++    exclude_gene_patterns: list[str] = Field(
++        default_factory=list,
++        description=(
++            "Gene-name wildcard patterns removed from the CNV input before inference "
++            "(case-sensitive, e.g. ['IGH*', 'MALAT1']). infercnvpy only."
++        ),
++    )
++    query_categories: Optional[list[str]] = Field(
++        None,
++        description=(
++            "Categories of reference_key whose observations are clustered by CNV profile "
++            "(cluster_cells=True), e.g. ['tumor_enriched']. Inference still uses every "
++            "observation; others get no cnv_clusters label. None clusters all observations."
++        ),
++    )
+     dynamic_threshold: Optional[float] = Field(
+         1.5,
+         gt=0.0,
+@@ -2067,6 +2283,29 @@ class CNVParameters(StrictParameters):
+         False, description="Skip neighbor-joining tree reconstruction (default: False)"
+     )
+ 
++    @model_validator(mode="after")
++    def _validate_infercnvpy_options(self) -> Self:
++        if self.method == "numbat" and (
++            self.exclude_gene_classes or self.exclude_gene_patterns
++        ):
++            raise ValueError(
++                "exclude_gene_classes and exclude_gene_patterns apply to infercnvpy only."
++            )
++        if self.query_categories is None:
++            return self
++        if not self.query_categories:
++            raise ValueError("query_categories must name at least one category.")
++        if not self.cluster_cells:
++            raise ValueError(
++                "query_categories applies to CNV clustering; set cluster_cells=True."
++            )
++        overlap = set(self.query_categories) & set(self.reference_categories)
++        if overlap:
++            raise ValueError(
++                f"query_categories and reference_categories overlap: {sorted(overlap)}."
++            )
++        return self
++
+ 
+ class RegistrationParameters(StrictParameters):
+     """Spatial registration parameters for aligning multiple tissue slices."""
+diff --git a/chatspatial/server.py b/chatspatial/server.py
+index 6bb7daa..f1ee830 100644
+--- a/chatspatial/server.py
++++ b/chatspatial/server.py
+@@ -283,6 +283,10 @@ async def annotate_cell_types(
+         params: Annotation parameters (method, reference_data_id, cell_type_key, etc.)
+ 
+     Note: Reference methods (tangram, scanvi) require reference_data_id to be preprocessed first.
++    Rule-based methods: marker_score labels the groups of cluster_label (e.g. spatial
++    domains) by mean log-normalized marker expression; threshold labels observations
++    by a cutoff on a numeric obs column (e.g. deconvolution_rctd_<cell type>).
++    Both write to output_key.
+     """
+     # Create ToolContext for clean data access (no redundant dict wrapping)
+     ctx = ToolContext(_data_manager=data_manager, _mcp_context=context)
+@@ -319,6 +323,9 @@ async def analyze_spatial_statistics(
+     Args:
+         data_id: Dataset ID
+         params: Analysis parameters (analysis_type, cluster_key, genes). See SpatialStatisticsParameters for all types.
++
++    gene_selection='all' computes moran/geary for every gene; the full per-gene
++    table (rank, statistic, p, FDR) is stored at results_key, only top genes are returned.
+     """
+     # Create ToolContext for clean data access (no redundant dict wrapping)
+     ctx = ToolContext(_data_manager=data_manager, _mcp_context=context)
+@@ -414,6 +421,11 @@ async def analyze_cnv(
+     Args:
+         data_id: Dataset identifier
+         params: Required - reference_key, reference_categories, and optional method/thresholds.
++
++    Gene positions missing from adata.var are annotated from bundled Ensembl 110
++    tables (species: human GRCh38 or mouse GRCm39). exclude_gene_classes removes
++    immunoglobulin, ribosomal, mitochondrial or HLA genes from the CNV input;
++    query_categories restricts CNV clustering to those reference_key categories.
+     """
+     ctx = ToolContext(_data_manager=data_manager, _mcp_context=context)
+ 
+@@ -517,6 +529,10 @@ async def integrate_samples(
+     Args:
+         data_ids: List of dataset IDs to integrate
+         params: Integration parameters (method, batch_key, n_pcs, etc.)
++
++    batch_correction=False pools the samples without correction (shared genes,
++    counts in layers['counts'], obs and coordinates kept), e.g. to pool sections
++    for analyze_cell_communication.
+     """
+     # Create ToolContext for clean data access
+     ctx = ToolContext(_data_manager=data_manager, _mcp_context=context)
+@@ -621,6 +637,9 @@ async def analyze_cell_communication(
+     Args:
+         data_id: Dataset ID
+         params: Required - species, cell_type_key, and method. For mouse with liana, set liana_resource='mouseconsensus'.
++
++    subset_key + subset_categories restrict the analysis to those observations
++    (e.g. tc_le_region in ['TC', 'LE']).
+     """
+     # Create ToolContext for clean data access
+     ctx = ToolContext(_data_manager=data_manager, _mcp_context=context)
+diff --git a/chatspatial/spatial_mcp_adapter.py b/chatspatial/spatial_mcp_adapter.py
+index 6d12d0b..93c81ba 100644
+--- a/chatspatial/spatial_mcp_adapter.py
++++ b/chatspatial/spatial_mcp_adapter.py
+@@ -626,7 +626,7 @@ def create_spatial_mcp_server(
+         Tuple of (MCPServer instance, SpatialMCPAdapter instance)
+     """
+     # Server instructions for LLM guidance on tool usage
+-    instructions = """ChatSpatial provides spatial transcriptomics analysis through 65 methods across 13 analytical categories.
++    instructions = """ChatSpatial provides spatial transcriptomics analysis through 67 methods across 13 analytical categories.
+ 
+ CORE WORKFLOW PATTERN:
+ 1. Always start with load_data() to import spatial transcriptomics data
+@@ -651,6 +651,8 @@ TOOL RELATIONSHIPS:
+ - Spatial domain identification → Enables spatial statistics (neighborhood enrichment, co-occurrence)
+ - Cell type annotation → Required for cell communication analysis
+ - Deconvolution results → Can be used for downstream spatial statistics
++- Spatial domains → annotate_cell_types(method="marker_score") labels domains by marker-gene scores
++- Deconvolved proportions → annotate_cell_types(method="threshold") labels spots, e.g. the low-tumor reference for analyze_cnv
+ - Integration → Recommended before cross-sample comparative analyses
+ 
+ PARAMETER GUIDANCE:
+@@ -665,7 +667,7 @@ For multi-step analyses, preserve data_id across operations to maintain analysis
+         title="ChatSpatial",
+         description=(
+             "Schema-enforced spatial transcriptomics analysis with 20 tools "
+-            "covering 65 methods across 13 analytical categories."
++            "covering 67 methods across 13 analytical categories."
+         ),
+         instructions=instructions,
+         website_url="https://github.com/cafferychen777/ChatSpatial",
+diff --git a/chatspatial/tools/annotation.py b/chatspatial/tools/annotation.py
+index 3707ea3..8017222 100644
+--- a/chatspatial/tools/annotation.py
++++ b/chatspatial/tools/annotation.py
+@@ -86,6 +86,9 @@ class AnnotationMethodOutput(NamedTuple):
+     counts: dict[str, int]
+     confidence: dict[str, float]
+     tangram_mapping_score: Optional[float] = None
++    group_labels: Optional[dict[str, str]] = None
++    group_scores: Optional[dict[str, dict[str, float]]] = None
++    markers_used: Optional[dict[str, list[str]]] = None
+ 
+ 
+ # Supported annotation methods
+@@ -93,6 +96,7 @@ class AnnotationMethodOutput(NamedTuple):
+ #   - singler/tangram/sctype: Real confidence scores (correlation/probability/scoring)
+ #   - scanvi/cellassign: Partial confidence (when soft prediction available)
+ #   - mllmcelltype: No numeric confidence (LLM-based)
++#   - marker_score/threshold: Deterministic rules, no confidence
+ SUPPORTED_METHODS = {
+     "tangram",
+     "scanvi",
+@@ -100,8 +104,14 @@ SUPPORTED_METHODS = {
+     "mllmcelltype",
+     "sctype",
+     "singler",
++    "marker_score",
++    "threshold",
+ }
+ 
++# Rule-based methods write to a caller-chosen obs column and need neither a
++# reference nor a model.
++_RULE_BASED_METHODS = frozenset({"marker_score", "threshold"})
++
+ 
+ def _extract_singler_reference_labels(ref_obj: Any, ref_id: str) -> Any:
+     """Extract the first supported label column from a celldex reference."""
+@@ -1507,6 +1517,198 @@ async def _annotate_with_cellassign(
+     )
+ 
+ 
++def _log_normalized_columns(
++    adata: "ad.AnnData", genes: list[str]
++) -> tuple[np.ndarray, str]:
++    """Return log-normalized expression of ``genes`` as a dense obs x gene array.
++
++    Integer counts (adata.raw, else layers["counts"], else X) are scaled to
++    10,000 per observation over all genes and log1p-transformed, which is what
++    preprocess_data writes to X with normalization='log' and
++    normalize_target_sum=1e4. Data that is not integer counts is used as is.
++    """
++    source = get_raw_data_source(adata, prefer_complete_genes=True)
++    columns = source.var_names.get_indexer(genes)
++    selected = to_dense(source.X[:, columns]).astype(np.float64)
++    if not source.is_integer_counts:
++        return selected, source.source
++    totals = np.asarray(source.X.sum(axis=1), dtype=np.float64).ravel()
++    scale = np.divide(1e4, totals, out=np.zeros_like(totals), where=totals > 0)
++    return np.log1p(selected * scale[:, None]), f"log1p-normalized {source.source}"
++
++
++async def _annotate_with_marker_score(
++    adata: "ad.AnnData",
++    params: AnnotationParameters,
++    ctx: "ToolContext",
++    output_key: str,
++) -> AnnotationMethodOutput:
++    """Label the groups of an obs column by mean marker expression.
++
++    For each label (in the order of ``marker_genes``) the score of a group is
++    the mean log-normalized expression of the label's marker genes over the
++    group's observations. The ``marker_score_n_top`` highest-scoring groups
++    receive the label; groups labeled earlier are handled according to
++    ``marker_score_exclusion``. Remaining groups receive the unassigned label.
++    """
++    cluster_key = params.cluster_label
++    marker_genes = params.marker_genes
++    if cluster_key is None or not marker_genes:
++        raise ParameterError("marker_score requires cluster_label and marker_genes.")
++    validate_obs_column(adata, cluster_key, "Cluster column")
++    if output_key == cluster_key:
++        raise ParameterError("output_key must differ from cluster_label.")
++
++    available = set(get_raw_data_source(adata, prefer_complete_genes=True).var_names)
++    markers_used: dict[str, list[str]] = {}
++    for label, genes in marker_genes.items():
++        present = [g for g in dict.fromkeys(genes) if g in available]
++        missing = [g for g in dict.fromkeys(genes) if g not in available]
++        if not present:
++            raise DataError(
++                f"None of the marker genes for '{label}' are in the dataset: {genes}."
++            )
++        if missing:
++            await ctx.warning(
++                f"marker_score '{label}': {len(missing)} of {len(genes)} marker genes "
++                f"are absent and skipped: {missing}."
++            )
++        markers_used[label] = present
++
++    all_genes = list(dict.fromkeys(g for genes in markers_used.values() for g in genes))
++    expression, expression_source = _log_normalized_columns(adata, all_genes)
++    gene_column = {gene: i for i, gene in enumerate(all_genes)}
++
++    group_series = adata.obs[cluster_key]
++    if isinstance(group_series.dtype, pd.CategoricalDtype):
++        group_order = [str(g) for g in group_series.cat.categories]
++    else:
++        group_order = sorted(group_series.dropna().astype(str).unique())
++    groups = group_series.astype(str).astype(object).where(group_series.notna(), None)
++
++    scores = pd.DataFrame(index=pd.Index(group_order, dtype=object), dtype=float)
++    for label, genes in markers_used.items():
++        per_obs = expression[:, [gene_column[g] for g in genes]].mean(axis=1)
++        scores[label] = (
++            pd.Series(per_obs, index=adata.obs_names)
++            .groupby(groups.to_numpy())
++            .mean()
++            .reindex(scores.index)
++        )
++    # Groups without observations (unused categories) cannot be scored.
++    scores = scores.dropna(how="all")
++
++    group_labels: dict[str, str] = {}
++    for label in markers_used:
++        label_scores = scores[label]
++        if params.marker_score_exclusion == "drop_then_rank":
++            label_scores = label_scores.drop(list(group_labels))
++            top = label_scores.nlargest(params.marker_score_n_top).index
++        else:
++            top = label_scores.nlargest(params.marker_score_n_top).index
++            top = [g for g in top if g not in group_labels]
++        for group in top:
++            group_labels[group] = label
++    unassigned = params.marker_score_unassigned_label
++    group_labels = {
++        group: group_labels.get(group, unassigned) for group in scores.index
++    }
++
++    categories = [*markers_used, unassigned]
++    adata.obs[output_key] = pd.Categorical(
++        groups.map(group_labels).to_numpy(), categories=categories
++    )
++
++    table = scores.copy()
++    table["assigned_label"] = [group_labels[g] for g in table.index]
++    table["n_obs"] = groups.value_counts().reindex(table.index).astype(int)
++    table.index = table.index.astype(str)
++    adata.uns[f"{output_key}_group_scores"] = table
++    adata.uns[f"{output_key}_rule"] = {
++        "cluster_label": cluster_key,
++        "expression_source": expression_source,
++        "n_top": params.marker_score_n_top,
++        "exclusion": params.marker_score_exclusion,
++        "unassigned_label": unassigned,
++    }
++
++    counts = {
++        str(k): int(v)
++        for k, v in adata.obs[output_key].value_counts(sort=False).items()
++    }
++    return AnnotationMethodOutput(
++        cell_types=categories,
++        counts=counts,
++        confidence={},
++        group_labels=group_labels,
++        group_scores={
++            group: {label: round(float(v), 6) for label, v in row.items()}
++            for group, row in scores.iterrows()
++        },
++        markers_used=markers_used,
++    )
++
++
++_THRESHOLD_COMPARISONS = {
++    ">=": np.greater_equal,
++    ">": np.greater,
++    "<=": np.less_equal,
++    "<": np.less,
++}
++
++
++async def _annotate_with_threshold(
++    adata: "ad.AnnData",
++    params: AnnotationParameters,
++    ctx: "ToolContext",
++    output_key: str,
++) -> AnnotationMethodOutput:
++    """Label observations by comparing a numeric obs column with a cutoff."""
++    key = params.threshold_key
++    if key is None or params.threshold_value is None:
++        raise ParameterError("threshold requires threshold_key and threshold_value.")
++    if key not in adata.obs.columns:
++        deconvolution_columns = [
++            c for c in adata.obs.columns if str(c).startswith("deconvolution_")
++        ]
++        hint = (
++            f" Deconvolved proportion columns: {deconvolution_columns[:20]}."
++            if deconvolution_columns
++            else ""
++        )
++        raise DataNotFoundError(f"threshold_key '{key}' not found in adata.obs.{hint}")
++    if output_key == key:
++        raise ParameterError("output_key must differ from threshold_key.")
++    column = adata.obs[key]
++    if not pd.api.types.is_numeric_dtype(column) or pd.api.types.is_bool_dtype(column):
++        raise ParameterError(
++            f"threshold_key '{key}' must be a numeric obs column, found {column.dtype}."
++        )
++
++    values = column.to_numpy(dtype=float)
++    missing = np.isnan(values)
++    passed = _THRESHOLD_COMPARISONS[params.threshold_comparison](
++        np.where(missing, 0.0, values), params.threshold_value
++    )
++    labels = np.where(
++        passed, params.threshold_pass_label, params.threshold_fail_label
++    ).astype(object)
++    labels[missing] = None
++    categories = [params.threshold_pass_label, params.threshold_fail_label]
++    adata.obs[output_key] = pd.Categorical(labels, categories=categories)
++
++    n_missing = int(missing.sum())
++    if n_missing:
++        await ctx.warning(
++            f"{n_missing} observations have no value in '{key}' and are left unlabeled."
++        )
++    counts = {
++        str(k): int(v)
++        for k, v in adata.obs[output_key].value_counts(sort=False).items()
++    }
++    return AnnotationMethodOutput(cell_types=categories, counts=counts, confidence={})
++
++
+ def _build_annotation_suffix(
+     method: str,
+     reference_data_id: str | None,
+@@ -1568,6 +1770,10 @@ async def annotate_cell_types(
+     suffix = _build_annotation_suffix(params.method, params.reference_data_id)
+     output_key = f"cell_type_{suffix}"
+     confidence_key = f"confidence_{suffix}"
++    analysis_key = f"annotation_{suffix}"
++    if params.method in _RULE_BASED_METHODS and params.output_key:
++        output_key = params.output_key
++        analysis_key = f"annotation_{suffix}_{params.output_key}"
+ 
+     # Tangram-specific obsm key (parametrized by suffix)
+     tangram_ct_pred_key = f"tangram_ct_pred_{suffix}"
+@@ -1611,6 +1817,10 @@ async def annotate_cell_types(
+             result = await _annotate_with_singler(
+                 adata, params, ctx, output_key, confidence_key, reference_adata
+             )
++        elif params.method == "marker_score":
++            result = await _annotate_with_marker_score(adata, params, ctx, output_key)
++        elif params.method == "threshold":
++            result = await _annotate_with_threshold(adata, params, ctx, output_key)
+         else:  # sctype
+             result = await _annotate_with_sctype(
+                 adata, params, ctx, output_key, confidence_key
+@@ -1657,6 +1867,10 @@ async def annotate_cell_types(
+     # Only export tangram_ct_pred (n_cells × n_cell_types) which is reasonably sized
+     if params.method == "tangram":
+         results_keys_dict["obsm"].append(tangram_ct_pred_key)
++    if params.method == "marker_score":
++        results_keys_dict["uns"].extend(
++            [f"{output_key}_group_scores", f"{output_key}_rule"]
++        )
+ 
+     # Prepare parameters dict (only scientifically important ones)
+     parameters_dict: dict[str, object] = {}
+@@ -1700,6 +1914,22 @@ async def annotate_cell_types(
+         parameters_dict = {
+             "fine_tune": params.singler_fine_tune,
+         }
++    elif params.method == "marker_score":
++        parameters_dict = {
++            "cluster_label": params.cluster_label,
++            "marker_genes": dict(params.marker_genes or {}),
++            "n_top": params.marker_score_n_top,
++            "exclusion": params.marker_score_exclusion,
++            "unassigned_label": params.marker_score_unassigned_label,
++        }
++    elif params.method == "threshold":
++        parameters_dict = {
++            "threshold_key": params.threshold_key,
++            "threshold_value": params.threshold_value,
++            "comparison": params.threshold_comparison,
++            "pass_label": params.threshold_pass_label,
++            "fail_label": params.threshold_fail_label,
++        }
+ 
+     # Prepare statistics dict (heterogeneous value types)
+     statistics_dict: dict[str, int | float] = {"n_cell_types": len(cell_types)}
+@@ -1712,7 +1942,6 @@ async def annotate_cell_types(
+         reference_info_dict = {"reference_data_id": params.reference_data_id}
+ 
+     # Store metadata (keyed by suffix to allow coexistence of different references)
+-    analysis_key = f"annotation_{suffix}"
+     store_analysis_metadata(
+         adata,
+         analysis_name=analysis_key,
+@@ -1735,6 +1964,9 @@ async def annotate_cell_types(
+         counts=counts,
+         confidence_scores=confidence_scores,
+         tangram_mapping_score=tangram_mapping_score,
++        group_labels=result.group_labels,
++        group_scores=result.group_scores,
++        markers_used=result.markers_used,
+     )
+     await ctx.set_adata(data_id, adata)
+     return tool_result
+diff --git a/chatspatial/tools/cell_communication.py b/chatspatial/tools/cell_communication.py
+index 64f2b5a..ff6d838 100644
+--- a/chatspatial/tools/cell_communication.py
++++ b/chatspatial/tools/cell_communication.py
+@@ -401,16 +401,43 @@ async def analyze_cell_communication(
+     source_adata = await ctx.get_adata(data_id)
+ 
+     try:
++        # Restrict the analysis to a subset of observations when requested.
++        # The backends run on an isolated copy of the subset; results are
++        # published on the full dataset.
++        subset_mask = _subset_mask(source_adata, params)
++        analysis_source = (
++            source_adata
++            if subset_mask is None
++            else _subset_for_analysis(source_adata, subset_mask, params)
++        )
++
+         # === Method-specific validation ===
+-        await _validate_ccc_params(source_adata, params, ctx)
++        await _validate_ccc_params(analysis_source, params, ctx)
+ 
+         # CCC backends and result publication both write incrementally. Keep
+         # those mutations on a candidate until analysis, metadata, and export
+         # have all completed successfully.
+         adata = source_adata.copy()
++        analysis_adata = adata if subset_mask is None else analysis_source
+ 
+         # === Run analysis (returns CCCStorage) ===
+-        storage = await _run_ccc_analysis(adata, params, ctx)
++        storage = await _run_ccc_analysis(analysis_adata, params, ctx)
++        if subset_mask is not None:
++            storage.statistics["subset_key"] = params.subset_key
++            storage.statistics["subset_categories"] = list(
++                params.subset_categories or []
++            )
++            storage.statistics["n_obs_analyzed"] = int(subset_mask.sum())
++            # Per-observation scores cover the subset only; place them in the
++            # full observation axis with missing values elsewhere.
++            for key in ("spatial_scores", "spatial_pvals"):
++                values = storage.method_data.get(key)
++                if values is not None:
++                    expanded = np.full(
++                        (adata.n_obs, values.shape[1]), np.nan, dtype=float
++                    )
++                    expanded[subset_mask] = values
++                    storage.method_data[key] = expanded
+ 
+         # === Extract autocrine loops and integrate into storage ===
+         _integrate_autocrine_detection(storage, params.plot_top_pairs)
+@@ -464,6 +491,12 @@ async def analyze_cell_communication(
+             parameters={
+                 "cell_type_key": params.cell_type_key,
+                 "min_cells": params.min_cells,
++                "subset_key": params.subset_key,
++                "subset_categories": (
++                    list(params.subset_categories)
++                    if params.subset_categories is not None
++                    else None
++                ),
+             },
+             results_keys=results_keys,
+             statistics={
+@@ -491,6 +524,7 @@ async def analyze_cell_communication(
+             top_autocrine_loops=storage.autocrine.top_pairs,
+             results_key=method_ccc_key,
+             statistics=storage.statistics,
++            n_obs_analyzed=int(subset_mask.sum()) if subset_mask is not None else None,
+         )
+         await ctx.set_adata(data_id, adata)
+         return result
+@@ -501,6 +535,38 @@ async def analyze_cell_communication(
+         raise ProcessingError(f"Error in cell communication analysis: {e}") from e
+ 
+ 
++def _subset_mask(
++    adata: Any, params: CellCommunicationParameters
++) -> Optional[np.ndarray]:
++    """Return the observations selected by subset_key/subset_categories."""
++    if params.subset_key is None or params.subset_categories is None:
++        return None
++    validate_obs_column(adata, params.subset_key, "Subset column")
++    values = adata.obs[params.subset_key]
++    present = values.notna().to_numpy()
++    labels = values.astype(str).to_numpy()
++    available = set(labels[present])
++    missing = sorted(set(params.subset_categories) - available)
++    if missing:
++        raise ParameterError(
++            f"subset_categories {missing} not found in adata.obs['{params.subset_key}']. "
++            f"Available: {sorted(available)[:20]}"
++        )
++    mask = present & np.isin(labels, list(params.subset_categories))
++    return mask
++
++
++def _subset_for_analysis(
++    adata: Any, mask: np.ndarray, params: CellCommunicationParameters
++) -> Any:
++    """Copy the selected observations, dropping cell types absent from them."""
++    subset = adata[mask].copy()
++    key = params.cell_type_key
++    if key in subset.obs and isinstance(subset.obs[key].dtype, pd.CategoricalDtype):
++        subset.obs[key] = subset.obs[key].cat.remove_unused_categories()
++    return subset
++
++
+ async def _validate_ccc_params(
+     adata: Any, params: CellCommunicationParameters, ctx: "ToolContext"
+ ) -> None:
+diff --git a/chatspatial/tools/cnv_analysis.py b/chatspatial/tools/cnv_analysis.py
+index b80c4e0..54b9c5c 100644
+--- a/chatspatial/tools/cnv_analysis.py
++++ b/chatspatial/tools/cnv_analysis.py
+@@ -3,7 +3,10 @@ Copy Number Variation (CNV) analysis tools for spatial transcriptomics data.
+ """
+ 
+ import glob
++import gzip
+ import logging
++from functools import lru_cache
++from importlib.resources import files
+ from pathlib import Path
+ from typing import TYPE_CHECKING, Any
+ 
+@@ -23,6 +26,7 @@ from ..utils.exceptions import (
+     ParameterError,
+     ProcessingError,
+ )
++from ..utils.gene_classes import excluded_gene_mask
+ from ..utils.results_export import export_analysis_result
+ 
+ if TYPE_CHECKING:
+@@ -88,17 +92,142 @@ def _copy_matrix_data(data):
+     return np.array(data, copy=True)
+ 
+ 
+-def _validate_gene_positions(adata: "ad.AnnData") -> None:
+-    required_position_columns = {"chromosome", "start", "end"}
+-    missing_position_columns = sorted(
+-        required_position_columns - set(adata.var.columns)
++_POSITION_COLUMNS = ("chromosome", "start", "end")
++
++# Bundled Ensembl 110 gene positions (primary chromosomes), built by
++# scripts/data/build_gene_position_tables.py.
++_GENE_POSITION_TABLES = {
++    "human": ("human_grch38_ensembl110.tsv.gz", "Ensembl 110 GRCh38"),
++    "mouse": ("mouse_grcm39_ensembl110.tsv.gz", "Ensembl 110 GRCm39"),
++}
++
++# var columns that may hold Ensembl gene IDs (10x loaders write "gene_ids").
++_GENE_ID_COLUMNS = ("gene_ids", "gene_id", "ensembl_id", "ensembl_gene_id")
++
++
++@lru_cache(maxsize=2)
++def _load_gene_position_table(species: str) -> pd.DataFrame:
++    """Read the bundled gene-position table of a species."""
++    filename = _GENE_POSITION_TABLES[species][0]
++    resource = files("chatspatial").joinpath("resources", "gene_positions", filename)
++    try:
++        with resource.open("rb") as raw, gzip.open(raw, "rt") as handle:
++            table = pd.read_csv(
++                handle,
++                sep="\t",
++                dtype={"gene_id": str, "gene_name": str, "chromosome": str},
++                keep_default_na=False,
++            )
++    except FileNotFoundError as exc:
++        raise DataNotFoundError(
++            f"Bundled gene-position table {filename} is missing from the "
++            "installation. Provide chromosome/start/end in adata.var and use "
++            "gene_positions='provided'."
++        ) from exc
++    return table
++
++
++def _looks_like_ensembl_ids(values: pd.Index) -> bool:
++    sample = pd.Index(values[:200]).astype(str)
++    return len(sample) > 0 and bool(sample.str.match(r"^ENS[A-Z]*G\d").mean() > 0.9)
++
++
++def _annotate_gene_positions(
++    adata: "ad.AnnData", species: str
++) -> tuple[pd.DataFrame, dict[str, Any]]:
++    """Look up chromosome/start/end of each var gene in the bundled table.
++
++    Genes are matched on the Ensembl gene ID (version suffix removed) when
++    adata.var or var_names holds IDs, and the remaining genes on the gene
++    symbol. Symbols that Ensembl assigns to several genes resolve to the first
++    by genomic position.
++    """
++    table = _load_gene_position_table(species)
++    positions = pd.DataFrame(
++        index=adata.var_names, columns=list(_POSITION_COLUMNS), dtype=object
+     )
++
++    id_source = None
++    ids = None
++    for column in _GENE_ID_COLUMNS:
++        if column in adata.var.columns and _looks_like_ensembl_ids(
++            pd.Index(adata.var[column])
++        ):
++            id_source, ids = f"var['{column}']", pd.Index(adata.var[column])
++            break
++    if ids is None and _looks_like_ensembl_ids(adata.var_names):
++        id_source, ids = "var_names", adata.var_names
++
++    by_id = table.set_index("gene_id")[list(_POSITION_COLUMNS)]
++    matched = np.zeros(adata.n_vars, dtype=bool)
++    n_matched_id = 0
++    if ids is not None:
++        stripped = ids.astype(str).str.replace(r"\.\d+$", "", regex=True)
++        found = by_id.reindex(stripped)
++        matched = found["chromosome"].notna().to_numpy()
++        positions.loc[matched, :] = found.to_numpy()[matched]
++        n_matched_id = int(matched.sum())
++
++    named = table[table["gene_name"] != ""].drop_duplicates("gene_name")
++    by_symbol = named.set_index("gene_name")[list(_POSITION_COLUMNS)]
++    found = by_symbol.reindex(adata.var_names.astype(str))
++    symbol_hit = found["chromosome"].notna().to_numpy() & ~matched
++    positions.loc[symbol_hit, :] = found.to_numpy()[symbol_hit]
++
++    positions["start"] = pd.to_numeric(positions["start"])
++    positions["end"] = pd.to_numeric(positions["end"])
++    summary = {
++        "source": _GENE_POSITION_TABLES[species][1],
++        "id_source": id_source,
++        "n_matched_by_id": n_matched_id,
++        "n_matched_by_symbol": int(symbol_hit.sum()),
++        "n_unmatched": int(adata.n_vars - n_matched_id - symbol_hit.sum()),
++    }
++    return positions, summary
++
++
++def _resolve_gene_positions(
++    adata: "ad.AnnData", params: "CNVParameters"
++) -> dict[str, Any]:
++    """Ensure adata.var holds chromosome/start/end according to gene_positions.
++
++    Annotated positions are written to adata.var so that later runs and the
++    CNV visualizations read the same coordinates.
++    """
++    if not adata.var_names.is_unique:
++        raise DataCompatibilityError(
++            "CNV inference requires unique gene names for position-aligned results."
++        )
++    has_columns = set(_POSITION_COLUMNS) <= set(adata.var.columns)
++    if params.gene_positions == "provided" or (
++        params.gene_positions == "auto" and has_columns
++    ):
++        _validate_gene_positions(adata)
++        return {"source": "adata.var"}
++
++    positions, summary = _annotate_gene_positions(adata, params.species)
++    if summary["n_unmatched"] == adata.n_vars:
++        raise DataCompatibilityError(
++            f"No gene of the dataset matched the bundled {summary['source']} "
++            "gene-position table by Ensembl gene ID or symbol. Check the species "
++            f"parameter (now '{params.species}'), or provide chromosome/start/end "
++            "in adata.var and use gene_positions='provided'."
++        )
++    adata.var["chromosome"] = pd.Categorical(positions["chromosome"].to_numpy())
++    adata.var["start"] = positions["start"].to_numpy(dtype=float)
++    adata.var["end"] = positions["end"].to_numpy(dtype=float)
++    return summary
++
++
++def _validate_gene_positions(adata: "ad.AnnData") -> None:
++    missing_position_columns = sorted(set(_POSITION_COLUMNS) - set(adata.var.columns))
+     if missing_position_columns:
+         raise DataCompatibilityError(
+             "CNV inference requires genomic positions in adata.var. Missing "
+             f"columns: {missing_position_columns} (expected chromosome, start, "
+-            "end). ChatSpatial does not annotate gene positions; add them from "
+-            "a GTF for your genome build, e.g. "
++            "end). Use gene_positions='annotate' (or 'auto') with species to "
++            "annotate them from the bundled Ensembl table, or add them from a "
++            "GTF for your genome build, e.g. "
+             "infercnvpy.io.genomic_position_from_gtf(gtf_path, adata), then "
+             "rerun."
+         )
+@@ -348,6 +477,14 @@ async def infer_cnv(
+             f"adata.obs['{params.reference_key}'].\n"
+             f"Available categories: {sorted(available_categories)}"
+         )
++    if params.query_categories is not None:
++        missing_query = set(params.query_categories) - available_categories
++        if missing_query:
++            raise ParameterError(
++                f"Query categories {missing_query} not found in "
++                f"adata.obs['{params.reference_key}'].\n"
++                f"Available categories: {sorted(available_categories, key=str)}"
++            )
+ 
+     if params.method not in ("infercnvpy", "numbat"):
+         raise ParameterError(
+@@ -388,7 +525,7 @@ async def _infer_cnv_infercnvpy(
+     Returns:
+         CNVResult containing CNV analysis results and statistics
+     """
+-    _validate_gene_positions(adata)
++    position_summary = _resolve_gene_positions(adata, params)
+ 
+     cnv = require("infercnvpy", ctx, feature="CNV analysis")
+ 
+@@ -406,11 +543,18 @@ async def _infer_cnv_infercnvpy(
+         )
+ 
+     genes_to_keep = has_complete_position
++    excluded_genes, n_excluded_by_rule = excluded_gene_mask(
++        adata_cnv.var_names, params.exclude_gene_classes, params.exclude_gene_patterns
++    )
++    # Count only genes the exclusion actually removes from the CNV input.
++    n_genes_excluded = int((excluded_genes & genes_to_keep.to_numpy()).sum())
++    genes_to_keep &= ~excluded_genes
+     if params.exclude_chromosomes is not None:
+         genes_to_keep &= ~adata_cnv.var["chromosome"].isin(params.exclude_chromosomes)
+     if not genes_to_keep.any():
+         raise DataCompatibilityError(
+-            "No genes with usable genomic positions remain after chromosome filtering."
++            "No genes with usable genomic positions remain after chromosome "
++            "and gene-class filtering."
+         )
+     if not genes_to_keep.all():
+         adata_cnv = adata_cnv[:, genes_to_keep].copy()
+@@ -427,20 +571,38 @@ async def _infer_cnv_infercnvpy(
+         exclude_chromosomes=None,
+     )
+ 
+-    # Optional: Cluster cells by CNV pattern
++    # Optional: Cluster cells by CNV pattern, within the query categories when
++    # given. Observations outside them keep a missing cnv_clusters label.
++    is_query = (
++        adata_cnv.obs[params.reference_key].isin(params.query_categories).to_numpy()
++        if params.query_categories is not None
++        else np.ones(adata_cnv.n_obs, dtype=bool)
++    )
+     if params.cluster_cells:
++        clustering = adata_cnv if is_query.all() else adata_cnv[is_query].copy()
+         try:
+-            sc.pp.neighbors(adata_cnv, use_rep="X_cnv", n_neighbors=15)
+-            sc.tl.leiden(adata_cnv, key_added="cnv_clusters")
++            sc.pp.neighbors(clustering, use_rep="X_cnv", n_neighbors=15)
++            sc.tl.leiden(clustering, key_added="cnv_clusters")
+         except Exception as e:
+             await ctx.warning(f"Failed to cluster cells by CNV: {e}")
+ 
+-    # Optional: Compute dendrogram
+-    if params.dendrogram and params.cluster_cells:
+-        try:
+-            sc.tl.dendrogram(adata_cnv, groupby="cnv_clusters")
+-        except Exception as e:
+-            await ctx.warning(f"Failed to compute dendrogram: {e}")
++        # Optional: Compute dendrogram
++        if params.dendrogram:
++            try:
++                sc.tl.dendrogram(clustering, groupby="cnv_clusters")
++            except Exception as e:
++                await ctx.warning(f"Failed to compute dendrogram: {e}")
++
++        if clustering is not adata_cnv and "cnv_clusters" in clustering.obs:
++            labels = clustering.obs["cnv_clusters"]
++            adata_cnv.obs["cnv_clusters"] = pd.Categorical(
++                labels.reindex(adata_cnv.obs_names),
++                categories=labels.cat.categories,
++            )
++            if "dendrogram_cnv_clusters" in clustering.uns:
++                adata_cnv.uns["dendrogram_cnv_clusters"] = clustering.uns[
++                    "dendrogram_cnv_clusters"
++                ]
+ 
+     # Extract CNV statistics
+ 
+@@ -537,6 +699,7 @@ async def _infer_cnv_infercnvpy(
+     is_reference = adata_cnv.obs[params.reference_key].isin(params.reference_categories)
+     statistics["n_reference_cells"] = int(is_reference.sum())
+     statistics["n_non_reference_cells"] = int((~is_reference).sum())
++    statistics["n_genes_excluded"] = n_genes_excluded
+ 
+     # Get chromosome information
+     if "chromosome" in adata_cnv.var.columns:
+@@ -582,13 +745,20 @@ async def _infer_cnv_infercnvpy(
+     # Store CNV analysis parameters in adata.uns for reference
+     analysis_key = _build_cnv_key(params)
+     cnv_summary_key = f"cnv_analysis_{analysis_key.removeprefix('cnv_')}"
++    n_query_cells = int(is_query.sum()) if params.query_categories is not None else None
+     adata.uns[cnv_summary_key] = {
+         "reference_key": params.reference_key,
+         "reference_categories": list(params.reference_categories),  # Convert to list
+         "window_size": params.window_size,
+         "step": params.step,
+         "cnv_score_key": cnv_score_key,
++        "gene_positions": position_summary["source"],
++        "exclude_gene_classes": list(params.exclude_gene_classes),
++        "exclude_gene_patterns": list(params.exclude_gene_patterns),
++        "n_genes_excluded": n_genes_excluded,
+     }
++    if params.query_categories is not None:
++        adata.uns[cnv_summary_key]["query_categories"] = list(params.query_categories)
+ 
+     # Build results keys for metadata
+     results_keys: dict = {"uns": ["cnv", cnv_summary_key]}
+@@ -611,6 +781,14 @@ async def _infer_cnv_infercnvpy(
+             "reference_categories": list(params.reference_categories),
+             "window_size": params.window_size,
+             "step": params.step,
++            "gene_positions": position_summary["source"],
++            "exclude_gene_classes": list(params.exclude_gene_classes),
++            "exclude_gene_patterns": list(params.exclude_gene_patterns),
++            "query_categories": (
++                list(params.query_categories)
++                if params.query_categories is not None
++                else None
++            ),
+         },
+         results_keys=results_keys,
+         statistics=statistics,
+@@ -629,6 +807,9 @@ async def _infer_cnv_infercnvpy(
+         cnv_score_key=cnv_score_key,
+         statistics=statistics,
+         visualization_available=cnv_score_key is not None,
++        gene_positions=position_summary,
++        n_genes_excluded=n_excluded_by_rule or None,
++        n_query_cells=n_query_cells,
+     )
+ 
+ 
+diff --git a/chatspatial/tools/differential.py b/chatspatial/tools/differential.py
+index f605d15..10b959b 100644
+--- a/chatspatial/tools/differential.py
++++ b/chatspatial/tools/differential.py
+@@ -24,6 +24,7 @@ from ..utils.exceptions import (
+     ParameterError,
+     ProcessingError,
+ )
++from ..utils.gene_classes import excluded_gene_mask
+ from ..utils.results_export import export_analysis_result
+ 
+ 
+@@ -43,6 +44,28 @@ def _build_de_key(
+     return f"de_{method}_{group1}_vs_{g2}"
+ 
+ 
++def _excluded_genes(
++    gene_names: pd.Index, params: DifferentialExpressionParameters
++) -> tuple[np.ndarray | None, dict[str, int] | None]:
++    """Mask of genes removed before testing, and the count per class/pattern."""
++    if not params.exclude_gene_classes and not params.exclude_gene_patterns:
++        return None, None
++    mask, counts = excluded_gene_mask(
++        gene_names, params.exclude_gene_classes, params.exclude_gene_patterns
++    )
++    if mask.all():
++        raise DataError("Every gene matches the excluded gene classes or patterns.")
++    return mask, counts
++
++
++def _drop_excluded_genes(view, params: DifferentialExpressionParameters):
++    """Remove excluded genes from the expression view before ranking."""
++    mask, counts = _excluded_genes(view.var_names, params)
++    if mask is None:
++        return view, None
++    return view[:, ~mask].copy(), counts
++
++
+ async def differential_expression(
+     data_id: str,
+     ctx: ToolContext,
+@@ -121,6 +144,7 @@ async def differential_expression(
+ 
+         # Scanpy would otherwise read adata.raw, which holds counts here.
+         adata_filtered, de_source = build_log_normalized_view(adata_filtered)
++        adata_filtered, n_excluded = _drop_excluded_genes(adata_filtered, params)
+ 
+         # Run rank_genes_groups on filtered data
+         sc.tl.rank_genes_groups(
+@@ -170,6 +194,8 @@ async def differential_expression(
+                 "group_key": group_key,
+                 "comparison_type": "all_groups",
+                 "n_top_genes": n_top_genes,
++                "exclude_gene_classes": list(params.exclude_gene_classes),
++                "exclude_gene_patterns": list(params.exclude_gene_patterns),
+             },
+             results_keys={"uns": [per_run_key]},
+             statistics={
+@@ -190,6 +216,7 @@ async def differential_expression(
+             comparison=f"All groups in {group_key}",
+             n_genes=n_distinct_genes,
+             top_genes_by_group=top_genes_by_group,
++            n_genes_excluded=n_excluded,
+             statistics={
+                 "method": method,
+                 "n_groups": len(groups),
+@@ -230,6 +257,7 @@ async def differential_expression(
+ 
+     # Scanpy would otherwise read adata.raw, which holds counts here.
+     temp_adata, de_source = build_log_normalized_view(temp_adata)
++    temp_adata, n_excluded = _drop_excluded_genes(temp_adata, params)
+ 
+     # Run rank_genes_groups
+     sc.tl.rank_genes_groups(
+@@ -422,6 +450,8 @@ async def differential_expression(
+             "comparison_type": "specific_groups",
+             "n_top_genes": n_top_genes,
+             "pseudocount": pseudocount,  # Track for reproducibility
++            "exclude_gene_classes": list(params.exclude_gene_classes),
++            "exclude_gene_patterns": list(params.exclude_gene_patterns),
+         },
+         results_keys={"uns": [per_run_key]},
+         statistics={
+@@ -449,6 +479,7 @@ async def differential_expression(
+         n_genes=len(top_genes),
+         top_genes_by_group={str(group1): top_genes},
+         statistics=statistics,
++        n_genes_excluded=n_excluded,
+     )
+     await ctx.set_adata(data_id, result_adata)
+     return result
+@@ -631,6 +662,9 @@ async def _run_pydeseq2(
+ 
+     # Create count DataFrame
+     counts_df = pd.DataFrame(pseudobulk_counts, index=pseudobulk_ids, columns=var_names)
++    excluded, n_excluded = _excluded_genes(pd.Index(var_names), params)
++    if excluded is not None:
++        counts_df = counts_df.loc[:, ~excluded]
+ 
+     # Check sample counts per condition
+     condition_counts = metadata_df["condition"].value_counts()
+@@ -707,6 +741,8 @@ async def _run_pydeseq2(
+             "group2": group2,
+             "comparison_type": "pseudobulk",
+             "n_top_genes": params.n_top_genes,
++            "exclude_gene_classes": list(params.exclude_gene_classes),
++            "exclude_gene_patterns": list(params.exclude_gene_patterns),
+         },
+         results_keys={"uns": [uns_results_key]},
+         statistics={
+@@ -730,6 +766,7 @@ async def _run_pydeseq2(
+         comparison=f"{group1} vs {group2}",
+         n_genes=len(top_genes),
+         top_genes_by_group={str(group1): top_genes},
++        n_genes_excluded=n_excluded,
+         statistics={
+             "method": "pydeseq2",
+             "n_pseudobulk_samples": n_samples,
+diff --git a/chatspatial/tools/integration.py b/chatspatial/tools/integration.py
+index c3f1f9e..556c25d 100644
+--- a/chatspatial/tools/integration.py
++++ b/chatspatial/tools/integration.py
+@@ -30,6 +30,8 @@ if TYPE_CHECKING:
+     from ..spatial_mcp_adapter import ToolContext
+ 
+ from ..utils.adata_utils import (
++    ALTERNATIVE_SPATIAL_KEYS,
++    get_raw_data_source,
+     get_spatial_key,
+     require_spatial_coords,
+     store_analysis_metadata,
+@@ -94,6 +96,7 @@ def _concatenate_samples(
+     *,
+     batch_key: str,
+     sample_keys: Sequence[str] | None,
++    join: str = "outer",
+ ) -> ad.AnnData:
+     """Concatenate inputs without mutation and create globally unique cell IDs."""
+     keys = _normalize_sample_keys(adatas, sample_keys)
+@@ -114,7 +117,7 @@ def _concatenate_samples(
+     combined = ad.concat(
+         adatas,
+         keys=keys,
+-        join="outer",
++        join=join,
+         merge="first",
+         uns_merge="first",
+         index_unique=":",
+@@ -673,6 +676,94 @@ def integrate_multiple_samples(
+     return combined
+ 
+ 
++def concatenate_samples_without_correction(
++    adatas: Sequence[ad.AnnData],
++    *,
++    batch_key: str,
++    sample_keys: Sequence[str],
++) -> ad.AnnData:
++    """Pool samples into one dataset without batch correction.
++
++    Each sample contributes the counts of its current genes (layers["counts"],
++    else X; adata.raw only when neither holds counts), its obs columns and its
++    spatial coordinates. Genes are restricted to those present in every
++    sample, so no gene is zero-filled where it was not measured. Counts go to
++    layers["counts"] and X holds log1p of the counts scaled to 10,000 per
++    observation. Inputs that are not integer counts are pooled as they are,
++    without a counts layer.
++    """
++    parts = []
++    has_counts = True
++    for adata in adatas:
++        source = get_raw_data_source(adata, prefer_complete_genes=False)
++        if not source.is_integer_counts:
++            complete = get_raw_data_source(adata, prefer_complete_genes=True)
++            if complete.is_integer_counts:
++                source = complete
++        has_counts &= bool(source.is_integer_counts)
++        matrix = source.X
++        matrix = (
++            sparse.csr_matrix(matrix, dtype=np.float32)
++            if sparse.issparse(matrix)
++            else sparse.csr_matrix(np.asarray(matrix, dtype=np.float32))
++        )
++        part = ad.AnnData(
++            X=matrix,
++            obs=adata.obs.copy(),
++            var=pd.DataFrame(index=pd.Index(source.var_names.astype(str))),
++        )
++        if not part.var_names.is_unique:
++            raise DataError(
++                "Concatenation requires unique gene names within each sample."
++            )
++        for key in ALTERNATIVE_SPATIAL_KEYS:
++            if key in adata.obsm:
++                part.obsm[key] = np.asarray(adata.obsm[key])
++        parts.append(part)
++
++    combined = _concatenate_samples(
++        parts, batch_key=batch_key, sample_keys=sample_keys, join="inner"
++    )
++    if combined.n_vars == 0:
++        raise DataError("The samples share no genes; nothing to concatenate.")
++
++    # Keep each sample's image and scale factors so per-sample plots still work.
++    spatial_uns: dict = {}
++    for key, adata in zip(sample_keys, adatas, strict=True):
++        for library_id, library in dict(adata.uns.get("spatial", {}) or {}).items():
++            name = (
++                library_id if library_id not in spatial_uns else f"{key}_{library_id}"
++            )
++            spatial_uns[name] = library
++    if spatial_uns:
++        combined.uns["spatial"] = spatial_uns
++
++    if has_counts:
++        combined.layers["counts"] = combined.X.copy()
++        sc.pp.normalize_total(combined, target_sum=1e4)
++        sc.pp.log1p(combined)
++    combined.uns[INTEGRATION_HAS_COUNTS_KEY] = has_counts
++
++    _store_integration_metadata(
++        combined,
++        method="concatenate",
++        batch_key=batch_key,
++        parameters={
++            "batch_key": batch_key,
++            "batch_correction": False,
++            "gene_join": "inner",
++            "expression": (
++                "X = log1p(counts scaled to 1e4); layers['counts'] = counts"
++                if has_counts
++                else "input expression, not integer counts"
++            ),
++            "genes_per_sample": [int(part.n_vars) for part in parts],
++        },
++        results_keys={"layers": ["counts"]} if has_counts else {},
++    )
++    return combined
++
++
+ def rescale_spatial_coordinates(
+     combined_adata: ad.AnnData,
+     batch_key: str = "batch",
+@@ -945,15 +1036,26 @@ async def integrate_samples(
+         adatas.append(adata)
+ 
+     # Integrate samples (pass full params for method-specific settings like scVI)
+-    combined_adata = await run_sync(
+-        integrate_multiple_samples,
+-        adatas,
+-        batch_key=params.batch_key,
+-        method=params.method,
+-        n_pcs=params.n_pcs,
+-        params=params,
+-        sample_keys=data_ids,
+-    )
++    analysis_method: str
++    if params.batch_correction:
++        combined_adata = await run_sync(
++            integrate_multiple_samples,
++            adatas,
++            batch_key=params.batch_key,
++            method=params.method,
++            n_pcs=params.n_pcs,
++            params=params,
++            sample_keys=data_ids,
++        )
++        analysis_method = params.method
++    else:
++        combined_adata = await run_sync(
++            concatenate_samples_without_correction,
++            adatas,
++            batch_key=params.batch_key,
++            sample_keys=data_ids,
++        )
++        analysis_method = "concatenate"
+ 
+     if not combined_adata.uns.get(INTEGRATION_HAS_COUNTS_KEY, True):
+         await ctx.warning(
+@@ -982,20 +1084,12 @@ async def integrate_samples(
+ 
+     # Export results for reproducibility
+     # Note: Metadata was stored in helper functions; export uses the appropriate analysis names
+-    if params.method == "scvi":
+-        await run_sync(
+-            export_analysis_result,
+-            combined_adata,
+-            integrated_id,
+-            "integration_scvi",
+-        )
+-    else:
+-        await run_sync(
+-            export_analysis_result,
+-            combined_adata,
+-            integrated_id,
+-            f"integration_{params.method}",
+-        )
++    await run_sync(
++        export_analysis_result,
++        combined_adata,
++        integrated_id,
++        f"integration_{analysis_method}",
++    )
+ 
+     if params.align_spatial and "spatial_aligned" in combined_adata.obsm:
+         await run_sync(
+@@ -1007,16 +1101,19 @@ async def integrate_samples(
+ 
+     # The embedding key is what downstream tools need to consume the result,
+     # so report it instead of leaving the caller to guess the method's naming.
+-    embedding_keys = _integration_results_keys(combined_adata, params.method).get(
+-        "obsm", []
++    embedding_keys = (
++        _integration_results_keys(combined_adata, params.method).get("obsm", [])
++        if params.batch_correction
++        else []
+     )
+     result = IntegrationResult(
+         data_id=integrated_id,
+         n_samples=len(data_ids),
+-        integration_method=params.method,
++        integration_method=analysis_method,
+         n_cells=int(combined_adata.n_obs),
+         batch_key=params.batch_key,
+         embedding_key=embedding_keys[0] if embedding_keys else None,
++        n_genes=int(combined_adata.n_vars),
+     )
+     await ctx.add_dataset(
+         combined_adata,
+diff --git a/chatspatial/tools/spatial_statistics.py b/chatspatial/tools/spatial_statistics.py
+index b87650b..1df703d 100644
+--- a/chatspatial/tools/spatial_statistics.py
++++ b/chatspatial/tools/spatial_statistics.py
+@@ -353,6 +353,8 @@ async def analyze_spatial_statistics(
+             parameters_dict["cluster_key"] = params.cluster_key
+         if params.genes:
+             parameters_dict["genes"] = params.genes
++        if params.gene_selection == "all":
++            parameters_dict["gene_selection"] = "all"
+         # Add n_perms based on analysis type
+         if params.analysis_type == "neighborhood":
+             parameters_dict["n_perms"] = params.neighborhood_n_perms
+@@ -941,6 +943,29 @@ def _rank_extremes(
+     return ordered[:n_strongest], weakest
+ 
+ 
++def _select_autocorrelation_genes(
++    adata: ad.AnnData, params: SpatialStatisticsParameters, analysis_name: str
++) -> list[str]:
++    """Genes for a gene-level autocorrelation statistic (Moran's I, Geary's C)."""
++    if params.genes is None and params.gene_selection == "all":
++        return adata.var_names.astype(str).tolist()
++    return select_genes_for_analysis(
++        adata,
++        genes=params.genes,
++        n_genes=params.n_top_genes,
++        analysis_name=analysis_name,
++    )
++
++
++def _add_rank_column(results_df: pd.DataFrame, statistic: str, ascending: bool) -> None:
++    """Rank genes by the statistic, 1 = strongest autocorrelation (NaN last)."""
++    results_df["rank"] = (
++        results_df[statistic]
++        .rank(ascending=ascending, method="first", na_option="bottom")
++        .astype(int)
++    )
++
++
+ def _analyze_morans_i(
+     adata: ad.AnnData,
+     params: SpatialStatisticsParameters,
+@@ -958,13 +983,7 @@ def _analyze_morans_i(
+     The analysis is performed on highly variable genes by default, but a
+     specific gene list can be provided.
+     """
+-    # Unified gene selection
+-    genes = select_genes_for_analysis(
+-        adata,
+-        genes=params.genes,
+-        n_genes=params.n_top_genes,
+-        analysis_name="Moran's I",
+-    )
++    genes = _select_autocorrelation_genes(adata, params, "Moran's I")
+ 
+     # Optimize parallelization
+     n_jobs = _get_optimal_n_jobs(adata.n_obs, params.n_jobs)
+@@ -995,6 +1014,7 @@ def _analyze_morans_i(
+             feature="Moran's I gene-level p-value correction",
+         )
+         results_df["pval_norm_fdr"] = fdr_pvals
++        _add_rank_column(results_df, "I", ascending=False)
+         adata.uns[moran_key] = results_df
+ 
+         # Use FDR-corrected significance
+@@ -1023,13 +1043,7 @@ def _analyze_gearys_c(
+     ctx: "ToolContext",
+ ) -> dict[str, Any]:
+     """Compute Geary's C spatial autocorrelation."""
+-    # Unified gene selection
+-    genes = select_genes_for_analysis(
+-        adata,
+-        genes=params.genes,
+-        n_genes=params.n_top_genes,
+-        analysis_name="Geary's C",
+-    )
++    genes = _select_autocorrelation_genes(adata, params, "Geary's C")
+ 
+     sq.gr.spatial_autocorr(
+         adata,
+@@ -1053,7 +1067,8 @@ def _analyze_gearys_c(
+                     feature="Geary's C gene-level p-value correction",
+                 )
+                 results_df["pval_norm_fdr"] = fdr_pvals
+-                adata.uns[geary_key] = results_df
++            _add_rank_column(results_df, "C", ascending=True)
++            adata.uns[geary_key] = results_df
+ 
+             if "pval_norm_fdr" in results_df.columns:
+                 significant_genes = results_df[

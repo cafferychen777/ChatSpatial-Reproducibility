@@ -1,0 +1,328 @@
+Starting ChatSpatial server with stdio transport...
+[10/19/26 02:23:37] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/hgsoc/                           
+                             ref/gse211956_reference_                           
+                             rctd.h5ad (type:                                   
+                             generic)                                           
+                    INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             generic data with 16249                            
+                             cells and 19915 genes                              
+[10/19/26 02:23:38] INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/hgsoc/                           
+                             input/visium/P1 (type:                             
+                             visium)                                            
+[10/19/26 02:23:39] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 2940                              
+                             cells and 33538 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/hgsoc/                           
+                             input/visium/P2 (type:                             
+                             visium)                                            
+[10/19/26 02:23:40] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1935                              
+                             cells and 33538 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/hgsoc/                           
+                             input/visium/P3 (type:                             
+                             visium)                                            
+[10/19/26 02:23:41] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 1504                              
+                             cells and 33538 genes                              
+                    INFO     Loading data from        spatial_mcp_adapter.py:498
+                             /scratch/user/cafferyche                           
+                             n777/casellm/data/hgsoc/                           
+                             input/visium/P4 (type:                             
+                             visium)                                            
+[10/19/26 02:23:42] INFO     Successfully loaded      spatial_mcp_adapter.py:498
+                             visium data with 3007                              
+                             cells and 33538 genes                              
+[10/19/26 02:24:18] INFO     cffi mode is CFFI_MODE.ANY          situation.py:41
+                    INFO     R home found:                      situation.py:218
+                             /scratch/user/cafferychen777/conda                 
+                             _envs/chatspatial_v157/lib/R                       
+                    INFO     R library path:                    situation.py:161
+                    INFO     LD_LIBRARY_PATH:                   situation.py:165
+                    INFO     Default options to initialize R:     embedded.py:20
+                             rpy2, --quiet, --no-save                           
+/scratch/user/cafferychen777/conda_envs/chatspatial_v157/lib/python3.12/site-packages/rpy2/rinterface.py:1247: UserWarning: R is not initialized by the main thread.
+                Its taking over SIGINT cannot be reversed here, and as a
+                consequence the embedded R cannot be interrupted with Ctrl-C.
+                Consider (re)setting the signal handler of your choice from
+                the main thread.
+  warnings.warn(
+[10/19/2026 02:24:19 AM] INFO     R is already initialized. No   embedded.py:269
+                                  need to initialize.                           
+[10/19/2026 02:34:18 AM] WARNING  Excluding 149 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:34:45 AM] WARNING  Excluding 131 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:34:54 AM] WARNING  Excluding 140 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:35:03 AM] WARNING  Excluding 143 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+/scratch/user/cafferychen777/casellm/code/chatspatial/utils/compute.py:408: FutureWarning: Calling `spatial_neighbors` is deprecated and will be removed in squidpy v1.9.0. Use `spatial_neighbors_knn`, `spatial_neighbors_radius`, `spatial_neighbors_delaunay`, `spatial_neighbors_grid`, or `spatial_neighbors_from_builder` instead.
+  sq.gr.spatial_neighbors(
+[34mINFO    [0m Creating graph using `[3;35mNone[0m` transform and `[1;36m1[0m` libraries.               
+[10/19/2026 02:38:57 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_2'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:39:01 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P1.h5ad                            
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_3'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:39:04 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P2.h5ad                            
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_5'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:39:08 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P4.h5ad                            
+[10/19/2026 02:39:12 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_4'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:39:15 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P3.h5ad                            
+[10/19/2026 02:39:33 AM] INFO     Loading data from   spatial_mcp_adapter.py:498
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/d                           
+                                  ata/hgsoc/input/vis                           
+                                  ium/P5 (type:                                 
+                                  visium)                                       
+[10/19/2026 02:39:34 AM] INFO     Successfully loaded spatial_mcp_adapter.py:498
+                                  visium data with                              
+                                  2124 cells and                                
+                                  33538 genes                                   
+                         INFO     Loading data from   spatial_mcp_adapter.py:498
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/d                           
+                                  ata/hgsoc/input/vis                           
+                                  ium/P6 (type:                                 
+                                  visium)                                       
+[10/19/2026 02:39:35 AM] INFO     Successfully loaded spatial_mcp_adapter.py:498
+                                  visium data with                              
+                                  1801 cells and                                
+                                  33538 genes                                   
+                         INFO     Loading data from   spatial_mcp_adapter.py:498
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/d                           
+                                  ata/hgsoc/input/vis                           
+                                  ium/P7 (type:                                 
+                                  visium)                                       
+[10/19/2026 02:39:36 AM] INFO     Successfully loaded spatial_mcp_adapter.py:498
+                                  visium data with                              
+                                  3632 cells and                                
+                                  33538 genes                                   
+                         INFO     Loading data from   spatial_mcp_adapter.py:498
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/d                           
+                                  ata/hgsoc/input/vis                           
+                                  ium/P8 (type:                                 
+                                  visium)                                       
+[10/19/2026 02:39:37 AM] INFO     Successfully loaded spatial_mcp_adapter.py:498
+                                  visium data with                              
+                                  3180 cells and                                
+                                  33538 genes                                   
+[10/19/2026 02:50:16 AM] WARNING  Excluding 121 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:50:26 AM] WARNING  Excluding 136 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:50:37 AM] WARNING  Excluding 140 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:50:51 AM] WARNING  Excluding 162 genes spatial_mcp_adapter.py:506
+                                  with incomplete                               
+                                  genomic positions.                            
+/scratch/user/cafferychen777/casellm/code/chatspatial/tools/cnv_analysis.py:585: FutureWarning: The `igraph` implementation of leiden clustering is *orders of magnitude faster*. Set the flavor argument to (and install if needed) 'igraph' to use it.
+In the future, the default backend for leiden will be igraph instead of leidenalg. To achieve the future defaults please pass: `flavor='igraph'` and `n_iterations=2`. `directed` must also be `False` to work with igraph’s implementation.
+  sc.tl.leiden(clustering, key_added="cnv_clusters")
+[10/19/2026 02:51:19 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_6'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:23 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P5.h5ad                            
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_7'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:25 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P6.h5ad                            
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_8'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:30 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P7.h5ad                            
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_9'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:34 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/exports/P8.h5ad                            
+[10/19/2026 02:51:43 AM] INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_1'...                                   
+[10/19/2026 02:51:50 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_1.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_2'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:54 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_2.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_3'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:51:57 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_3.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_4'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:00 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_4.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_5'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:03 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_5.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_6'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:07 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_6.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_7'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:09 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_7.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_8'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:14 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_8.h5ad                                    
+                         INFO     Exporting dataset   spatial_mcp_adapter.py:498
+                                  'data_9'...                                   
+... storing 'feature_types' as categorical
+... storing 'feature_types' as categorical
+[10/19/2026 02:52:18 AM] INFO     Dataset exported    spatial_mcp_adapter.py:498
+                                  to:                                           
+                                  /scratch/user/caffe                           
+                                  rychen777/casellm/r                           
+                                  uns/hgsoc_sonnet_ru                           
+                                  n1/harness_export/d                           
+                                  ata_9.h5ad                                    
+                         INFO     Embedded R ended.              embedded.py:352
+                         INFO     Embedded R already ended.      embedded.py:337

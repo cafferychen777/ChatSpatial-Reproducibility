@@ -1,0 +1,2 @@
+n_cnv_markers,n_background,cnv_mean_I,bg_mean_I,cliffs_delta,ci_lower,ci_upper,mannwhitney_U,mannwhitney_p,cnv_median_I,bg_median_I
+55,19125,0.4695,0.0343,0.9881,0.9849,0.991,1045621.0,8.247215116917391e-37,0.464787079351839,0.015863729927018

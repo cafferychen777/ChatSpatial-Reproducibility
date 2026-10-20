@@ -1,7 +1,7 @@
 # Experiment B: tool selection and execution across eight language-model backends
 
 Manuscript: Results section 2.4 "Tool selection is determined by the typed interface and holds across eight LLMs",
-Methods "Backend dependence", Figure 3 (`figures/figureB_backends.py`), Supplementary Table 8 and the
+Methods "Backend dependence", Figure 3a,b,d-f (`figures/figureB_backends.py`), Supplementary Table 8 and the
 `Supplementary_Table_expB_*.csv` files.
 
 The evaluation rules were written before the runs and are in `expB_rules_2026-10-08.txt` (design, per-trial outcome
@@ -70,7 +70,7 @@ Set `CHATSPATIAL_WORK_DIR` to a cluster work directory; invocation records, fixt
 | `analysis/cross_backend_agreement.csv` | Agreement on constrained parameters, including the two version pairs. |
 | `analysis/bdesc_by_backend.csv` | Description ablation (Fig. 3d; Supplementary Table 8). |
 | `analysis/bbias_method_counts.csv` | Method choice on open-ended prompts (Fig. 3f). |
-| `analysis/glmm_input.csv`, `analysis/expB_summary.txt` | GLMM input and the full printed analysis, including the odds ratios of Fig. 3c. |
+| `analysis/glmm_input.csv`, `analysis/expB_summary.txt` | GLMM input and the full printed analysis, including the odds ratios for native tool calling versus JSON output (not shown in the current Figure 3). |
 
 The full per-trial model responses (about 40 MB of JSONL) are not stored here; `trial_outcomes.csv.gz` holds the
 parsed call and every outcome of each trial, and `expB_invocation.py` regenerates the responses.

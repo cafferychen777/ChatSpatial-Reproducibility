@@ -1,0 +1,15 @@
+s1 ok data_2 1159 {'n_TC': 423, 'n_LE': 229, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s2 ok data_3 1776 {'n_TC': 491, 'n_LE': 341, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s3 ok data_4 962 {'n_TC': 326, 'n_LE': 323, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s4 ok data_5 1945 {'n_TC': 369, 'n_LE': 314, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s5 ok data_6 1673 {'n_TC': 486, 'n_LE': 517, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s6 ok data_7 3185 {'n_TC': 902, 'n_LE': 0, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s7 ok data_8 2490 {'n_TC': 205, 'n_LE': 598, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s8 ok data_9 2383 {'n_TC': 1392, 'n_LE': 413, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s9 ok data_10 3346 {'n_TC': 1102, 'n_LE': 219, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s10 ok data_11 2700 {'n_TC': 1353, 'n_LE': 446, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s11 ok data_12 1973 {'n_TC': 770, 'n_LE': 730, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+s12 ok data_13 1497 {'n_TC': 451, 'n_LE': 353, 'n_tumor_enriched': None, 'n_cnv_clusters': None}
+cellchat tc_le 25089 1024
+cellchat le_only 25089 801
+COLLECT_DONE
