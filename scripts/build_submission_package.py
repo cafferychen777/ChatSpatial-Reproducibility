@@ -40,7 +40,7 @@ TABLE_5_ROWS = [
         "Direct Programming (Python/R)": "A specific line of code (e.g., sc.tl.leiden(...))",
     },
     {
-        "Workflow Aspect": "Cognitive Focus of User",
+        "Workflow Aspect": "Primary User Focus",
         "ChatSpatial (Conversational Orchestration)": "Biological hypothesis and interpretation of results",
         "GUI Platforms (e.g., Loupe Browser, Giotto Viewer)": "Navigation of software interface and understanding of available options",
         "Direct Programming (Python/R)": "Correct syntax, library versions, and data object manipulation",
@@ -53,8 +53,8 @@ TABLE_5_ROWS = [
     },
     {
         "Workflow Aspect": "Cross-Language Integration (e.g., Python to R)",
-        "ChatSpatial (Conversational Orchestration)": "Encapsulated within wrappers and recorded in the workflow log. The framework manages data conversion without user-written export scripts.",
-        "GUI Platforms (e.g., Loupe Browser, Giotto Viewer)": "Generally confined to a single ecosystem (Python or R); interoperability not supported",
+        "ChatSpatial (Conversational Orchestration)": "Handled inside wrappers and recorded in the workflow log. The framework manages data conversion without user-written export scripts.",
+        "GUI Platforms (e.g., Loupe Browser, Giotto Viewer)": "Generally confined to a single ecosystem (Python or R); cross-language workflows not supported",
         "Direct Programming (Python/R)": "Manual and error-prone. Requires writing explicit export/import scripts (e.g., via zellkonverter).",
     },
     {
