@@ -1,0 +1,5 @@
+system,completed_runs,ari_overall,ari_overall_ci_lo,ari_overall_ci_hi,ari_completed_only,ari_completed_ci_lo,ari_completed_ci_hi
+ChatSpatial agent,118/120,0.3297,0.315,0.3432,0.3361,0.3169,0.3543
+ChatSpatial single call,120/120,0.3791,0.3362,0.4123,0.3791,0.3367,0.4118
+STAgent,58/120,0.1057,0.0826,0.1299,0.2133,0.1878,0.2334
+SpatialAgent,98/120,0.2151,0.1848,0.2485,0.2621,0.2309,0.2911

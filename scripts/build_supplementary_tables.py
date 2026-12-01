@@ -7,8 +7,8 @@ S2: Integrated method library
 S3: Test scenarios
 S4: AI agent comparison
 
-Requires: experiments/case_studies/scripts/compute_case_study_stats.py must be run first to generate
-  experiments/case_studies/oscc/figure_inputs/case/sample_level_tests.csv and effect_size_summary.csv
+Requires: compute_case_study_stats.py must be run first to generate
+  data/Case2_OSCC/sample_level_tests.csv and effect_size_summary.csv
 """
 
 import csv
@@ -17,10 +17,10 @@ from pathlib import Path
 import pandas as pd
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_DIR = SCRIPT_DIR.parent
-OUT_DIR = REPO_DIR / "supplementary_tables"
+PAPER_DIR = SCRIPT_DIR.parent
+OUT_DIR = PAPER_DIR / "supplementary_tables"
 OUT_DIR.mkdir(exist_ok=True)
-CASE_DIR = REPO_DIR / "experiments" / "case_studies" / "oscc" / "figure_inputs" / "case"
+CASE_DIR = PAPER_DIR / "experiments" / "case_studies" / "oscc" / "figure_inputs" / "case"
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -183,7 +183,7 @@ AI_COMPARISON = [
     ),
     (
         "Tool Scope",
-        "Cross-Ecosystem (Python & R). 67 methods via 20 MCP tools.",
+        "Cross-Ecosystem (Python & R). 67 methods via 21 MCP tools.",
         "Python-only. ~19 tools (Scanpy/Squidpy core; STAligner, Tangram extensions).",
         "Primarily Python. 72 tools spanning spatial analysis, deconvolution, CCC, trajectory, and literature search; R scripts callable via bash.",
     ),
@@ -216,8 +216,9 @@ DISPLAY_NAMES = {
 
 def write_effect_sizes():
     """S1: Merge sample-level tests and effect size summary into one table."""
-    tests = pd.read_csv(CASE_DIR / "sample_level_tests.csv")
-    effects = pd.read_csv(CASE_DIR / "effect_size_summary.csv")
+    case_audit2 = CASE_DIR
+    tests = pd.read_csv(case_audit2 / "sample_level_tests.csv")
+    effects = pd.read_csv(case_audit2 / "effect_size_summary.csv")
     merged = tests.merge(effects, on="cell_type", how="left", suffixes=("", "_eff"))
 
     rows = []

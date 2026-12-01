@@ -11,10 +11,12 @@ Palette and conventions unified with visium_hd_challenge:
 
 from __future__ import annotations
 
+import io
 from typing import Dict, List
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
 
 # ── Page dimensions ───────────────────────────────────────────────
@@ -357,3 +359,10 @@ def apply_style() -> None:  # noqa: F811  (Direction A overrides the earlier def
     mpl.rcParams.update(A_RCPARAMS)
     if "mathtext.bfit" in mpl.rcParams:  # matplotlib >= 3.8
         mpl.rcParams["mathtext.bfit"] = "Arial:italic:bold"
+
+
+# ── Source data ───────────────────────────────────────────────────
+def published_floats(df: pd.DataFrame) -> pd.DataFrame:
+    """Round trip through CSV text and pandas' default float parser. Some published source-data sheets went
+    through this parser once (it can change the 17th significant digit); applying it keeps them bit-identical."""
+    return pd.read_csv(io.StringIO(df.to_csv(index=False)))

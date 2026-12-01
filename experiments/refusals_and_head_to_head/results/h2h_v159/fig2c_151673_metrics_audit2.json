@@ -1,0 +1,122 @@
+{
+  "cs_rep1": {
+    "system": "ChatSpatial",
+    "label": "Rep 1 (STAGATE)",
+    "k": 7,
+    "ari": 0.636,
+    "ari_recorded": 0.636,
+    "run": "rep_4",
+    "method": "stagate"
+  },
+  "cs_rep2": {
+    "system": "ChatSpatial",
+    "label": "Rep 2 (STAGATE)",
+    "k": 7,
+    "ari": 0.636,
+    "ari_recorded": 0.636,
+    "run": "rep_5",
+    "method": "stagate"
+  },
+  "cs_rep3": {
+    "system": "ChatSpatial",
+    "label": "Rep 3 (GraphST)",
+    "k": 7,
+    "ari": 0.384,
+    "ari_recorded": 0.384,
+    "run": "rep_1",
+    "method": "graphst"
+  },
+  "st_rep1": {
+    "system": "STAgent",
+    "label": "Rep 1 (GMM)",
+    "k": 7,
+    "ari": 0.315
+  },
+  "st_rep2": {
+    "system": "STAgent",
+    "label": "Rep 2 (Leiden r=0.6)",
+    "k": 8,
+    "ari": 0.291
+  },
+  "st_rep3": {
+    "system": "STAgent",
+    "label": "Rep 3 (unsmoothed)",
+    "k": 7,
+    "ari": 0.194
+  },
+  "sa_rep1": {
+    "system": "SpatialAgent",
+    "label": "Rep 1 (coord-PCA)",
+    "k": 7,
+    "ari": 0.32
+  },
+  "sa_rep2": {
+    "system": "SpatialAgent",
+    "label": "Rep 2 (Leiden r=0.8)",
+    "k": 9,
+    "ari": 0.338
+  },
+  "sa_rep3": {
+    "system": "SpatialAgent",
+    "label": "Rep 3 (Leiden r=0.3)",
+    "k": 5,
+    "ari": 0.325
+  },
+  "cs_pairwise_ari": {
+    "cs_rep1-cs_rep2": 1.0,
+    "cs_rep1-cs_rep3": 0.404,
+    "cs_rep2-cs_rep3": 0.404
+  },
+  "all_replayed_151673_agent_runs": {
+    "rep_0": {
+      "method": "spagcn",
+      "k": 7,
+      "ari": 0.5019
+    },
+    "rep_1": {
+      "method": "graphst",
+      "k": 7,
+      "ari": 0.3845
+    },
+    "rep_2": {
+      "method": "spagcn",
+      "k": 7,
+      "ari": 0.5019
+    },
+    "rep_3": {
+      "method": "spagcn",
+      "k": 7,
+      "ari": 0.5019
+    },
+    "rep_4": {
+      "method": "stagate",
+      "k": 7,
+      "ari": 0.6365
+    },
+    "rep_5": {
+      "method": "stagate",
+      "k": 7,
+      "ari": 0.6365
+    },
+    "rep_6": {
+      "method": "spagcn",
+      "k": 7,
+      "ari": 0.5019
+    },
+    "rep_7": {
+      "method": "stagate",
+      "k": 7,
+      "ari": 0.6365
+    },
+    "rep_8": {
+      "method": "stagate",
+      "k": 7,
+      "ari": 0.6365
+    },
+    "rep_9": {
+      "method": "stagate",
+      "k": 7,
+      "ari": 0.6365
+    }
+  }
+}

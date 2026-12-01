@@ -2,8 +2,7 @@
 """ChatSpatial arm of experiment B-X: one trial = one conversation.
 
 The LLM (claude-sonnet-5-5, provider defaults: no temperature, default adaptive thinking and
-effort) gets every tool of the installed ChatSpatial MCP server (1.5.6 for the probes,
-1.5.9 for the head-to-head) with its full published JSON
+effort) gets every tool of the ChatSpatial 1.5.5 MCP server with its full published JSON
 schema (native tool calling, tool_choice auto) and the server's own instructions, as an MCP
 client would present them. Tools run in-process through the MCP server's an in-memory MCP client
 session (mcp.client.Client over the real protocol). A tool error reaches the model as the

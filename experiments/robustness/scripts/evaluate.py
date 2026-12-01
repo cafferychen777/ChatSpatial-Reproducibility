@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Experiment A evaluation: the reported numbers (A4-A14, A-GAP, N-*) and the pilot gate.
+"""Experiment A evaluation: placeholder numbers (A4-A14, A-GAP, N-*) and the pilot gate.
 
 Usage: evaluate.py [MAIN NOISE PLATFORMS]   default: pilot noise platforms
        e.g. evaluate.py dlpfc155 noise155 platforms155
@@ -154,7 +154,6 @@ def main():
     except ValueError:
         print("platforms stage not run yet: A14 pending")
     out = C.ROOT / "results" / MAIN / "strategy_scores.csv"
-    out.parent.mkdir(parents=True, exist_ok=True)
     sc.to_csv(out, index=False)
     print("->", out)
 

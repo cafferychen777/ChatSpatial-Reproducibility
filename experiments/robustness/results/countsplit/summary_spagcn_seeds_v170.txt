@@ -1,0 +1,104 @@
+seed-100 reproduction of the 1.7.0 table: max |dARI| = 0.00e+00 over 105
+default, 12-section mean ARI by full-data seed: {7: 0.4274, 100: 0.3972, 2026: 0.4153}; spread 0.030; per-section range median 0.066, max 0.176
+train_seed   variant  mode     loss metric  sel_seedavg  default_seedavg  diff_seedavg     lo    hi     p  n_higher  diff_seed100
+      s100   nb_e0.7 fixed   nb_dev gt_ari        0.444            0.413         0.031  0.017 0.046 0.002        11         0.041
+      s100   nb_e0.7 fixed   nb_dev gt_nmi        0.593            0.580         0.013 -0.001 0.028 0.111         8         0.019
+      s100   nb_e0.7 fixed pois_dev gt_ari        0.439            0.413         0.025  0.011 0.041 0.010        10         0.039
+      s100   nb_e0.7 fixed pois_dev gt_nmi        0.590            0.580         0.010 -0.003 0.023 0.164         8         0.020
+      s100   nb_e0.7  free   nb_dev gt_ari        0.441            0.413         0.028  0.005 0.052 0.054         8         0.048
+      s100   nb_e0.7  free   nb_dev gt_nmi        0.574            0.580        -0.005 -0.037 0.022 0.745         6         0.003
+      s100   nb_e0.7  free pois_dev gt_ari        0.440            0.413         0.026  0.002 0.051 0.074         8         0.045
+      s100   nb_e0.7  free pois_dev gt_nmi        0.576            0.580        -0.003 -0.031 0.020 0.808         6         0.003
+      s100 pois_e0.7 fixed   nb_dev gt_ari        0.442            0.413         0.029  0.009 0.051 0.019        10         0.022
+      s100 pois_e0.7 fixed   nb_dev gt_nmi        0.592            0.580         0.013 -0.003 0.030 0.187         7         0.005
+      s100 pois_e0.7 fixed pois_dev gt_ari        0.434            0.413         0.021  0.005 0.039 0.028         9         0.020
+      s100 pois_e0.7 fixed pois_dev gt_nmi        0.591            0.580         0.011 -0.002 0.027 0.178         7         0.007
+      s100 pois_e0.7  free   nb_dev gt_ari        0.449            0.413         0.036  0.014 0.059 0.015        10         0.053
+      s100 pois_e0.7  free   nb_dev gt_nmi        0.586            0.580         0.006 -0.017 0.027 0.620         6         0.014
+      s100 pois_e0.7  free pois_dev gt_ari        0.441            0.413         0.028  0.003 0.056 0.082         8         0.039
+      s100 pois_e0.7  free pois_dev gt_nmi        0.591            0.580         0.012 -0.004 0.030 0.266         6         0.016
+      s100   pois_f5 fixed   nb_dev gt_ari        0.431            0.413         0.017  0.003 0.032 0.043        10         0.026
+      s100   pois_f5 fixed   nb_dev gt_nmi        0.592            0.580         0.012  0.002 0.022 0.049         9         0.018
+      s100   pois_f5 fixed pois_dev gt_ari        0.429            0.413         0.015  0.002 0.031 0.071        10         0.020
+      s100   pois_f5 fixed pois_dev gt_nmi        0.589            0.580         0.009 -0.000 0.019 0.101         8         0.010
+      s100   pois_f5  free   nb_dev gt_ari        0.447            0.413         0.034  0.012 0.059 0.014        10         0.045
+      s100   pois_f5  free   nb_dev gt_nmi        0.604            0.580         0.024  0.009 0.040 0.013        10         0.023
+      s100   pois_f5  free pois_dev gt_ari        0.441            0.413         0.027  0.006 0.053 0.037        10         0.039
+      s100   pois_f5  free pois_dev gt_nmi        0.598            0.580         0.018  0.004 0.035 0.048         9         0.020
+     s2026   nb_e0.7 fixed   nb_dev gt_ari        0.435            0.413         0.022  0.007 0.038 0.021        10         0.021
+     s2026   nb_e0.7 fixed   nb_dev gt_nmi        0.593            0.580         0.014 -0.001 0.026 0.082        10         0.014
+     s2026   nb_e0.7 fixed pois_dev gt_ari        0.432            0.413         0.018 -0.000 0.037 0.092         9         0.018
+     s2026   nb_e0.7 fixed pois_dev gt_nmi        0.591            0.580         0.012 -0.003 0.025 0.152         9         0.013
+     s2026   nb_e0.7  free   nb_dev gt_ari        0.444            0.413         0.031  0.002 0.062 0.099         7         0.059
+     s2026   nb_e0.7  free   nb_dev gt_nmi        0.580            0.580         0.001 -0.032 0.030 0.964         8         0.014
+     s2026   nb_e0.7  free pois_dev gt_ari        0.448            0.413         0.035  0.009 0.062 0.035         9         0.047
+     s2026   nb_e0.7  free pois_dev gt_nmi        0.593            0.580         0.014 -0.005 0.034 0.212         8         0.019
+     s2026 pois_e0.7 fixed   nb_dev gt_ari        0.424            0.413         0.010 -0.007 0.028 0.291         8         0.006
+     s2026 pois_e0.7 fixed   nb_dev gt_nmi        0.586            0.580         0.007 -0.003 0.018 0.259         8        -0.001
+     s2026 pois_e0.7 fixed pois_dev gt_ari        0.426            0.413         0.013 -0.004 0.029 0.187         9         0.009
+     s2026 pois_e0.7 fixed pois_dev gt_nmi        0.589            0.580         0.010  0.001 0.019 0.062         9         0.002
+     s2026 pois_e0.7  free   nb_dev gt_ari        0.448            0.413         0.034  0.006 0.064 0.051         7         0.039
+     s2026 pois_e0.7  free   nb_dev gt_nmi        0.590            0.580         0.010 -0.017 0.035 0.483         7         0.004
+     s2026 pois_e0.7  free pois_dev gt_ari        0.447            0.413         0.034  0.006 0.063 0.051         8         0.046
+     s2026 pois_e0.7  free pois_dev gt_nmi        0.591            0.580         0.012 -0.014 0.036 0.404         8         0.019
+     s2026   pois_f5 fixed   nb_dev gt_ari        0.425            0.413         0.012 -0.009 0.034 0.364         7         0.013
+     s2026   pois_f5 fixed   nb_dev gt_nmi        0.586            0.580         0.007 -0.009 0.022 0.441         7         0.009
+     s2026   pois_f5 fixed pois_dev gt_ari        0.426            0.413         0.013 -0.007 0.036 0.304         7         0.018
+     s2026   pois_f5 fixed pois_dev gt_nmi        0.588            0.580         0.008 -0.007 0.023 0.331         7         0.015
+     s2026   pois_f5  free   nb_dev gt_ari        0.443            0.413         0.029 -0.001 0.062 0.115         7         0.040
+     s2026   pois_f5  free   nb_dev gt_nmi        0.594            0.580         0.014 -0.008 0.036 0.263         8         0.023
+     s2026   pois_f5  free pois_dev gt_ari        0.440            0.413         0.027 -0.004 0.060 0.143         7         0.037
+     s2026   pois_f5  free pois_dev gt_nmi        0.594            0.580         0.014 -0.008 0.036 0.250         8         0.021
+        s7   nb_e0.7 fixed   nb_dev gt_ari        0.433            0.413         0.019 -0.001 0.042 0.114        10         0.024
+        s7   nb_e0.7 fixed   nb_dev gt_nmi        0.581            0.580         0.001 -0.016 0.017 0.906         9         0.006
+        s7   nb_e0.7 fixed pois_dev gt_ari        0.427            0.413         0.013 -0.006 0.035 0.252         9         0.014
+        s7   nb_e0.7 fixed pois_dev gt_nmi        0.579            0.580        -0.001 -0.017 0.015 0.942         8         0.001
+        s7   nb_e0.7  free   nb_dev gt_ari        0.446            0.413         0.033 -0.005 0.078 0.173         7         0.033
+        s7   nb_e0.7  free   nb_dev gt_nmi        0.574            0.580        -0.006 -0.039 0.027 0.757         7        -0.004
+        s7   nb_e0.7  free pois_dev gt_ari        0.451            0.413         0.038  0.001 0.082 0.098         8         0.027
+        s7   nb_e0.7  free pois_dev gt_nmi        0.590            0.580         0.010 -0.013 0.035 0.431         9         0.005
+        s7 pois_e0.7 fixed   nb_dev gt_ari        0.431            0.413         0.018 -0.000 0.036 0.092         8         0.020
+        s7 pois_e0.7 fixed   nb_dev gt_nmi        0.587            0.580         0.007 -0.009 0.023 0.391         8         0.010
+        s7 pois_e0.7 fixed pois_dev gt_ari        0.424            0.413         0.010 -0.008 0.030 0.326         7         0.019
+        s7 pois_e0.7 fixed pois_dev gt_nmi        0.583            0.580         0.004 -0.013 0.018 0.664         7         0.011
+        s7 pois_e0.7  free   nb_dev gt_ari        0.437            0.413         0.024 -0.001 0.050 0.104         7         0.020
+        s7 pois_e0.7  free   nb_dev gt_nmi        0.586            0.580         0.006 -0.013 0.026 0.545         7         0.001
+        s7 pois_e0.7  free pois_dev gt_ari        0.436            0.413         0.023 -0.001 0.048 0.113         7         0.020
+        s7 pois_e0.7  free pois_dev gt_nmi        0.586            0.580         0.006 -0.013 0.025 0.564         7         0.002
+        s7   pois_f5 fixed   nb_dev gt_ari        0.428            0.413         0.014 -0.002 0.032 0.149         9         0.020
+        s7   pois_f5 fixed   nb_dev gt_nmi        0.587            0.580         0.008 -0.009 0.022 0.373         9         0.009
+        s7   pois_f5 fixed pois_dev gt_ari        0.421            0.413         0.008 -0.008 0.025 0.413         8         0.017
+        s7   pois_f5 fixed pois_dev gt_nmi        0.586            0.580         0.006 -0.009 0.020 0.464         9         0.010
+        s7   pois_f5  free   nb_dev gt_ari        0.438            0.413         0.025  0.001 0.051 0.084         8         0.026
+        s7   pois_f5  free   nb_dev gt_nmi        0.592            0.580         0.012 -0.004 0.028 0.213         9         0.008
+        s7   pois_f5  free pois_dev gt_ari        0.433            0.413         0.020 -0.002 0.046 0.154         7         0.023
+        s7   pois_f5  free pois_dev gt_nmi        0.592            0.580         0.012 -0.002 0.028 0.160         9         0.007
+
+mean over train seeds:
+                                diff_seedavg               diff_seed100              
+                                        mean    min    max         mean    min    max
+variant   mode  loss     metric                                                      
+nb_e0.7   fixed nb_dev   gt_ari        0.024  0.019  0.031        0.028  0.021  0.041
+                         gt_nmi        0.009  0.001  0.014        0.013  0.006  0.019
+                pois_dev gt_ari        0.019  0.013  0.025        0.024  0.014  0.039
+                         gt_nmi        0.007 -0.001  0.012        0.011  0.001  0.020
+          free  nb_dev   gt_ari        0.031  0.028  0.033        0.046  0.033  0.059
+                         gt_nmi       -0.003 -0.006  0.001        0.004 -0.004  0.014
+                pois_dev gt_ari        0.033  0.026  0.038        0.040  0.027  0.047
+                         gt_nmi        0.007 -0.003  0.014        0.009  0.003  0.019
+pois_e0.7 fixed nb_dev   gt_ari        0.019  0.010  0.029        0.016  0.006  0.022
+                         gt_nmi        0.009  0.007  0.013        0.005 -0.001  0.010
+                pois_dev gt_ari        0.015  0.010  0.021        0.016  0.009  0.020
+                         gt_nmi        0.008  0.004  0.011        0.007  0.002  0.011
+          free  nb_dev   gt_ari        0.031  0.024  0.036        0.037  0.020  0.053
+                         gt_nmi        0.007  0.006  0.010        0.006  0.001  0.014
+                pois_dev gt_ari        0.028  0.023  0.034        0.035  0.020  0.046
+                         gt_nmi        0.010  0.006  0.012        0.012  0.002  0.019
+pois_f5   fixed nb_dev   gt_ari        0.014  0.012  0.017        0.020  0.013  0.026
+                         gt_nmi        0.009  0.007  0.012        0.012  0.009  0.018
+                pois_dev gt_ari        0.012  0.008  0.015        0.019  0.017  0.020
+                         gt_nmi        0.008  0.006  0.009        0.012  0.010  0.015
+          free  nb_dev   gt_ari        0.029  0.025  0.034        0.037  0.026  0.045
+                         gt_nmi        0.016  0.012  0.024        0.018  0.008  0.023
+                pois_dev gt_ari        0.025  0.020  0.027        0.033  0.023  0.039
+                         gt_nmi        0.015  0.012  0.018        0.016  0.007  0.021

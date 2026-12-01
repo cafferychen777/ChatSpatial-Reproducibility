@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Continuity arm 'chatspatial_single': the original May-2026 DLPFC protocol
-(round-1 dlpfc_benchmark.py, run_chatspatial), re-run with the current backend.
+(paper/scripts/dlpfc_benchmark.run_chatspatial), re-run with the current backend.
 
 One LLM call: system = the original SCHEMA_FULL + RESPONSE_INSTRUCTION text, user = the original
 open DLPFC prompt; the JSON reply is parsed with the original parser, validated against
-the installed ChatSpatial release's SpatialDomainParameters (1.5.9 for the reported runs) and executed once with identify_spatial_domains on a
+ChatSpatial 1.5.5's SpatialDomainParameters and executed once with identify_spatial_domains on a
 fresh copy of the section's input. Changes from May 2026 (rules file): model claude-sonnet-5-5
 with provider-default sampling (no temperature) and default thinking; max_tokens 16000 (512 in
 May; thinking tokens count against max_tokens); full-resolution pixel coordinates.

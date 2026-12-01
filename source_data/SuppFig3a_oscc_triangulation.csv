@@ -1,0 +1,29 @@
+cell_type,method,median_log2fc_le_over_tc,wilcoxon_q,significant_q_lt_0_05
+CAF,CARD,3.1178,0.00122,True
+CAF,FlashDeconv,3.1792,0.02441,True
+Fibroblast,CARD,2.6023,0.00122,True
+Fibroblast,RCTD,1.1993,0.00156,True
+Fibroblast,FlashDeconv,3.1738,0.00977,True
+Macrophage,CARD,1.8086,0.00122,True
+Macrophage,RCTD,0.9346,0.00156,True
+Macrophage,FlashDeconv,1.1444,0.00977,True
+Endothelial,CARD,2.7265,0.00195,True
+Endothelial,RCTD,0.9705,0.00156,True
+Endothelial,FlashDeconv,3.5873,0.02604,True
+Myocyte,CARD,1.7868,0.00122,True
+Myocyte,FlashDeconv,3.7469,0.02604,True
+B cell,CARD,3.2979,0.00122,True
+B cell,RCTD,1.1262,0.0026,True
+B cell,FlashDeconv,0.0,0.27778,False
+T cell,CARD,2.0133,0.00122,True
+T cell,RCTD,0.8607,0.01116,True
+T cell,FlashDeconv,0.0,0.4375,False
+Dendritic,CARD,1.0895,0.00195,True
+Dendritic,RCTD,0.3069,0.06738,False
+Dendritic,FlashDeconv,0.0,0.15625,False
+Mast cell,CARD,2.7776,0.00122,True
+Mast cell,RCTD,0.8569,0.00156,True
+Mast cell,FlashDeconv,0.0,0.15625,False
+Cancer,CARD,-0.2845,0.00122,True
+Cancer,RCTD,-0.7137,0.00156,True
+Cancer,FlashDeconv,-0.4254,0.00977,True

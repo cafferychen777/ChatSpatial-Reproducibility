@@ -1,77 +1,49 @@
-# Experiment A: schema-derived parameter robustness
+# Experiment A: schema-derived parameter robustness and label-free count splitting
 
 Manuscript: Results section 2.6 "Schema-derived parameter spaces make robustness analysis systematic", Methods
-"Schema-derived parameter robustness", Figure 4 (`figures/figureA_robustness.py`).
+"Schema-derived parameter robustness" and "Label-free parameter selection via count splitting", Figure 4
+(`figures/figure4_robustness.py`).
 
-The manuscript reports three strategies: the schema defaults, the settings from the methods' publications (called
-`expert` in the tables and scripts) and the best configuration chosen with the annotations (`oracle`).
+The manuscript evaluates four parameter-selection regimes across the enumerable parameter grid defined by the typed
+schema of `identify_spatial_domains`:
+1. **Schema defaults** (`default`)
+2. **Publication settings** (`expert` in the tables and scripts)
+3. **Best configuration** chosen with reference annotations (`oracle` in the tables and scripts; upper bound)
+4. **Label-free count splitting** (`parameter_selection="count_split"`, shipped in ChatSpatial 1.7.0)
 
-The grid rules, the outcomes and the statistics were fixed before any ground-truth evaluation.
-They are in `PREREGISTRATION.md`, with two dated addenda (final analysis on the released ChatSpatial 1.5.5; re-run
-of the units affected by the Gaussian-mixture fix of ChatSpatial 1.5.9) and one dated correction.
-
-## Software
-
-- Environment: `chatspatial[full]==1.5.5` and `spagcn-modern==1.4.0`, CPU PyTorch, Python 3.12
-  (`scripts/build_env155.sbatch`).
-- Units that use the Gaussian-mixture substitute for mclust EEE (every STAGATE unit, and every GraphST unit that
-  clusters with mclust, including the GraphST expert setting) were re-run with the ChatSpatial 1.5.9 code
-  (commits 3b4e7be and 141f245), with spagcn-modern 1.4.1. The 1.5.9 code is put in front of the 1.5.5
-  installation with `EXPA_PYTHONPATH_PREFIX` (see `scripts/run_array.sbatch` and `scripts/gmm_stage2.sbatch`).
-  The `identify_spatial_domains` schema is identical in releases 1.5.5 to 1.5.9, so the grid is the same.
+The grid rules, outcomes and statistics were fixed before any ground-truth evaluation (`PREREGISTRATION.md`), and all
+configurations were re-evaluated under ChatSpatial 1.7.0 (`spagcn-modern 1.4.1`, `stagate-modern`, `graphst-modern`,
+`pybanksy`, `scanpy`).
 
 ## Data
 
 - DLPFC: all 12 Visium sections of spatialLIBD (Maynard et al. 2021), built by `scripts/dlpfc_prepare_data.py`
   from the SingleCellExperiment that `spatialLIBD::fetch_data("sce")` downloads.
-- STARmap mouse visual cortex, section 20180505_BY3_1kgenes (figshare file 40038688), and section 47 of the Allen
-  Brain Cell Atlas MERFISH dataset C57BL6J-638850 (public S3 bucket of the atlas), staged by
-  `scripts/stage_external.py`.
+- STARmap mouse visual cortex, section `20180505_BY3_1kgenes` (figshare file 40038688), and section 47 of the Allen
+  Brain Cell Atlas MERFISH dataset `C57BL6J-638850`, staged by `scripts/stage_external.py`.
 
 ## Scripts (`scripts/`)
 
 | Script | Role |
 |---|---|
-| `grid.py` | Reads the typed parameter model of `identify_spatial_domains` and generates the grid of each method (rules R1 to R7). |
-| `common.py` | Datasets, data degradation (count thinning, spot removal), preprocessing, the tool call, post-processing variants and metrics. |
-| `make_tasks.py` | Writes one task file per Slurm array element for a stage (`dlpfc`, `noise`, `platforms`). |
-| `run_task.py` | Runs one task: every grid configuration of one method on one section, scored against the annotation, plus the two 80% subsamples for the stability criterion. |
-| `cache_hook/sitecustomize.py` | Memoizes STAGATE and GraphST training on identical inputs (seed included in the key). |
-| `select_rule.py` | Adds the default, expert and best (oracle) strategies. |
-| `evaluate.py`, `pooled.py` | All reported numbers (configurations per section, ARI ranges, strategy means with cluster-bootstrap CIs, retention under noise, Kendall's W with permutation P). |
-| `export_figA.py` | Writes the small tables of Figure 4 to `results/`. |
-| `incomplete_tasks.py`, `purge_affected.py`, `gmm_stage2.sbatch` | Find unfinished tasks; remove and re-run the units affected by the Gaussian-mixture fix. |
-| `launch_v155.sh`, `run_array.sbatch`, `noise_stage.sbatch`, `final_eval.sh` | Submit the stages `dlpfc155`, `platforms155` and `noise155` and run the final evaluation. |
-| `build_env155.sbatch`, `prep_dlpfc.sbatch`, `stage_external.sbatch` | Environment and input data. |
-
-## Run order
-
-Set `CHATSPATIAL_WORK_DIR` to the cluster work directory and copy `scripts/` to
-`$CHATSPATIAL_WORK_DIR/chatspatial_expA/scripts/`. Submit from there.
-
-1. `sbatch build_env155.sbatch`; `sbatch prep_dlpfc.sbatch`; `sbatch stage_external.sbatch`.
-2. `bash launch_v155.sh` (DLPFC grid, then rule selection and the noise stage, and the STARmap and MERFISH grid).
-   The DLPFC stage used up to 60 tasks with 4 CPUs and 24 GB and 24 tasks with 16 CPUs and 48 GB at a time;
-   every tool call had a 3,600 s limit.
-3. Re-run of the affected units with the 1.5.9 code (`EXPA_PYTHONPATH_PREFIX` set), then `sbatch gmm_stage2.sbatch`.
-4. `bash final_eval.sh TAG` prints every reported number; `python export_figA.py` writes the Figure 4 tables.
-
-Without a cluster run directory, `select_rule.py`, `evaluate.py`, `pooled.py` and `export_figA.py` read the
-per-configuration tables in `results/` instead, so the evaluation and Figure 4 can be recomputed from this
-repository (`python scripts/evaluate.py dlpfc155 noise155 platforms155`).
+| `grid.py` | Reads the typed parameter model of `identify_spatial_domains` and generates the grid of each method (rules R1 to R7; 2,724 configurations per DLPFC section). |
+| `common.py` | Datasets, data degradation (count thinning, spot removal), preprocessing, tool call, post-processing variants and metrics. |
+| `make_tasks.py`, `run_task.py` | Task generation and per-configuration execution. |
+| `select_rule.py`, `evaluate.py`, `pooled.py` | Strategy evaluation, cluster-bootstrap CIs, noise retention and Kendall's $W$ with permutation $P$. |
+| `export170.py`, `combine170.py`, `seeds170_summary.py`, `final_eval170.sh`, `launch170.sh` | Export ChatSpatial 1.7.0 tables for Figure 4 (including hierarchical and within-method $\eta^2$ variance decomposition and 30-seed SpaGCN default stability). |
+| `countsplit/cs_common.py`, `cs_run.py`, `cs_analyze.py`, `cs_seed_analysis.py`, `validate_selector.py` | Negative-binomial count-splitting parameter selection across the Experiment A grid (`epsilon = 0.7`, top 2,000 HVGs fitted on the training split, held-out negative-binomial deviance) and verification of the shipped `parameter_selection="count_split"` implementation. |
 
 ## Results (`results/`)
 
 | File | Content | Manuscript |
 |---|---|---|
-| `configurations_dlpfc155.csv.gz` | Every configuration on the 12 DLPFC sections (98,208 rows): configuration, number of domains, coherence, stability, ARI, NMI, runtime, status | Fig. 4a,b; parameter sensitivity; 2,724 configurations per section |
-| `configurations_platforms155.csv.gz` | The same for STARmap and MERFISH | Fig. 4b,d; platform rankings |
-| `configurations_noise155.csv.gz` | Default, expert, rule and best configurations under count thinning and spot removal | Fig. 4c (defaults) |
-| `strategy_scores_all.csv` | ARI and NMI of each strategy per sample and method | Fig. 4b (publication settings, defaults, best), 4d (defaults); mean ARI 0.420 (defaults, 95% CI 0.393 to 0.448) and 0.434 (publication settings, 0.398 to 0.467) |
-| `sensitivity_dlpfc.csv`, `sensitivity_platforms.csv` | Minimum, median and maximum ARI over all configurations per section and method | Fig. 4a; median ranges 0.25 to 0.53 |
-| `noise_retention.csv` | ARI under degradation relative to clean data | Fig. 4c; defaults retain 95% (30% of spots removed) and 86%, 74%, 68% (counts thinned to 50%, 25%, 10%) |
-| `platform_method_means.csv` | Mean ARI per platform, strategy and method | Fig. 4d; method ranks with the defaults |
-| `evaluation_summary.txt` | Output of `final_eval.sh` for the final stages | All numbers of the Results paragraphs, including Kendall's W with the defaults, 0.29 (permutation P = 0.57); it also prints the rule strategy, which the manuscript does not report |
-
-In the per-configuration tables, the cluster work directory in error messages is written as
-`$CHATSPATIAL_WORK_DIR`.
+| `configurations_dlpfc170.csv.gz` | Every configuration on the 12 DLPFC sections under ChatSpatial 1.7.0: configuration, number of domains, coherence, stability, ARI, NMI, runtime, status | Fig. 1b, Fig. 4a,b,e,f; 2,724 configurations per section |
+| `configurations_platforms170.csv.gz` | Same for STARmap and MERFISH under ChatSpatial 1.7.0 | Fig. 4b,d |
+| `configurations_noise155.csv.gz`, `noise_retention_v170.csv` | Configurations under count thinning and spot removal, and ARI retained relative to clean data | Fig. 4c; schema defaults retain 95% (30% spots removed) and 85%, 74%, 68% (counts thinned to 50%, 25%, 10%) |
+| `strategy_scores_all_v170.csv` | ARI and NMI of each strategy per sample and method | Fig. 4b,d; mean ARI 0.422 (defaults, 95% CI 0.391 to 0.453), 0.435 (publication settings, 0.399 to 0.468) and 0.556 (best configuration, 0.525 to 0.587) |
+| `sensitivity_dlpfc_v170.csv`, `sensitivity_platforms_v170.csv` | Minimum, median and maximum ARI over all configurations per section and method | Fig. 4a; median section ARI ranges 0.25 (GraphST) to 0.52 (Louvain) |
+| `platform_method_means_v170.csv` | Mean ARI per platform, strategy and method | Fig. 4d; Kendall's $W = 0.25$ (permutation $P = 0.65$) |
+| `variance_decomposition_dlpfc_v170.csv` | Hierarchical and within-method ANOVA $\eta^2$ variance decomposition | Fig. 4e,f; method + configuration explain 76% of variance vs 14% for tissue section |
+| `eval_v170.txt`, `seeds_default_v170.csv`, `seeds_summary_v170.txt` | Full printed summary and 30-seed (`0..29`) SpaGCN default stability (`0.422` vs `0.420` single-seed, mean within-section SD `0.036`) | Results 2.6, Methods |
+| `countsplit/summary_dlpfc_all_v170.txt`, `summary_plat_v170.txt`, `summary_spagcn_seeds_v170.txt`, `summary_dlpfc_all_v170/*.csv`, `summary_plat_v170/*.csv` | Label-free negative-binomial count splitting across all six methods and 12 DLPFC sections (and STARmap / MERFISH) | Results 2.6, Methods: mean ARI 0.464 vs 0.422 defaults (+0.042, 95% CI +0.025 to +0.059) and +0.029 over publication settings (+0.009 to +0.049) |
+| `selector/validation_summary.csv` | Verification of shipped `identify_spatial_domains(..., parameter_selection="count_split")` on sections 151507, 151669 and 151673 | Methods, "Label-free parameter selection via count splitting" |

@@ -1,0 +1,78 @@
+
+== banksy unrefined
+seed      0      7      2026
+section                     
+151507   0.472  0.464  0.505
+151508   0.413  0.350  0.367
+151509   0.341  0.305  0.311
+151510   0.330  0.316  0.327
+151669   0.225  0.260  0.255
+151670   0.227  0.208  0.229
+151671   0.453  0.480  0.491
+151672   0.500  0.490  0.497
+151673   0.515  0.532  0.495
+151674   0.427  0.382  0.408
+151675   0.531  0.481  0.539
+151676   0.352  0.364  0.400
+12-section mean per seed: {0: 0.3988, 7: 0.386, 2026: 0.4022}
+seed-averaged mean 0.3957; spread of the 12-section mean across seeds 0.0161 (sd 0.0085); per-section range median 0.038, max 0.063
+n sections with all seeds: 12
+
+== banksy refined 0.5 (schema default)
+seed      0      7      2026
+section                     
+151507   0.462  0.465  0.503
+151508   0.415  0.353  0.366
+151509   0.345  0.310  0.315
+151510   0.338  0.327  0.336
+151669   0.234  0.269  0.266
+151670   0.238  0.219  0.233
+151671   0.467  0.499  0.525
+151672   0.523  0.515  0.522
+151673   0.522  0.540  0.503
+151674   0.428  0.384  0.409
+151675   0.535  0.484  0.541
+151676   0.354  0.362  0.397
+12-section mean per seed: {0: 0.4049, 7: 0.3939, 2026: 0.4097}
+seed-averaged mean 0.4029; spread of the 12-section mean across seeds 0.0158 (sd 0.0081); per-section range median 0.039, max 0.062
+n sections with all seeds: 12
+
+== spagcn unrefined
+seed      7      100    2026
+section                     
+151507   0.471  0.367  0.486
+151508   0.394  0.386  0.457
+151509   0.364  0.338  0.380
+151510   0.416  0.359  0.452
+151669   0.270  0.256  0.253
+151670   0.248  0.272  0.261
+151671   0.415  0.410  0.456
+151672   0.380  0.372  0.406
+151673   0.514  0.427  0.417
+151674   0.411  0.443  0.317
+151675   0.491  0.388  0.299
+151676   0.322  0.386  0.373
+12-section mean per seed: {7: 0.3913, 100: 0.367, 2026: 0.3798}
+seed-averaged mean 0.3794; spread of the 12-section mean across seeds 0.0242 (sd 0.0121); per-section range median 0.067, max 0.192
+n sections with all seeds: 12
+
+== spagcn refined 0.5 (schema default)
+seed      7      100    2026
+section                     
+151507   0.512  0.384  0.510
+151508   0.412  0.451  0.484
+151509   0.375  0.349  0.393
+151510   0.462  0.401  0.523
+151669   0.291  0.282  0.272
+151670   0.256  0.287  0.273
+151671   0.468  0.445  0.506
+151672   0.463  0.442  0.476
+151673   0.556  0.446  0.459
+151674   0.438  0.467  0.329
+151675   0.530  0.401  0.355
+151676   0.366  0.411  0.405
+12-section mean per seed: {7: 0.4274, 100: 0.3972, 2026: 0.4153}
+seed-averaged mean 0.4133; spread of the 12-section mean across seeds 0.0302 (sd 0.0152); per-section range median 0.066, max 0.176
+n sections with all seeds: 12
+
+six-method DLPFC default mean: single seed 0.4243; SpaGCN/BANKSY seed-averaged 0.4267

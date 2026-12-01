@@ -112,8 +112,8 @@ def main() -> None:
     t = pd.concat([summarize(per_sample("card"), "CARD"), summarize(per_sample("rctd"), "RCTD"),
                    summarize(main_analysis(), "FlashDeconv")], ignore_index=True)
     check_main(t)
-    for p in (OUT_LONG, OUT_TABLE):
-        assert not p.exists(), f"{p} exists; not overwriting"
+    OUT_LONG.parent.mkdir(parents=True, exist_ok=True)
+    OUT_TABLE.parent.mkdir(parents=True, exist_ok=True)
     t.to_csv(OUT_LONG, index=False)
 
     order = ["Cancer", "Endothelial", "Macrophage", "Fibroblast", "-Fibroblast", "myocyte",

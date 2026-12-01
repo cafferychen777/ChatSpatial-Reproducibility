@@ -1,0 +1,356 @@
+{
+ "n_runs": 480,
+ "systems": {
+  "chatspatial": {
+   "n": 120,
+   "success": "120/120",
+   "verified": "120/120",
+   "scorable": "120/120",
+   "timeouts": 0,
+   "ari_mean": 0.4499915750159637,
+   "ari_itt_mean": 0.4499915750159637,
+   "nmi_mean": 0.6050982408216775,
+   "xrep_ari_mean": 0.7660261588641731,
+   "ari_per_section": {
+    "151507": 0.432,
+    "151508": 0.4366,
+    "151509": 0.3663,
+    "151510": 0.4982,
+    "151669": 0.283,
+    "151670": 0.3361,
+    "151671": 0.4868,
+    "151672": 0.5479,
+    "151673": 0.5574,
+    "151674": 0.5022,
+    "151675": 0.4578,
+    "151676": 0.4955
+   },
+   "method_counts": {
+    "spagcn": 66,
+    "stagate": 53,
+    "graphst": 1
+   },
+   "ari_ci": [
+    0.4015062995533599,
+    0.49304413512283646
+   ]
+  },
+  "stagent": {
+   "n": 120,
+   "success": "77/120",
+   "verified": "120/120",
+   "scorable": "120/120",
+   "timeouts": 1,
+   "ari_mean": 0.4453813064343565,
+   "ari_itt_mean": 0.4453813064343565,
+   "nmi_mean": 0.5921057627167229,
+   "xrep_ari_mean": 0.5379905180623118,
+   "ari_per_section": {
+    "151507": 0.5071,
+    "151508": 0.455,
+    "151509": 0.4053,
+    "151510": 0.4303,
+    "151669": 0.3088,
+    "151670": 0.2848,
+    "151671": 0.5053,
+    "151672": 0.5574,
+    "151673": 0.5273,
+    "151674": 0.5007,
+    "151675": 0.4884,
+    "151676": 0.3743
+   },
+   "method_counts": {
+    "": 43,
+    "spagcn|stagate|graphst|leiden|louvain|kmeans|gmm|squidpy_nhood": 7,
+    "kmeans|gmm|squidpy_nhood": 6,
+    "spagcn|graphst|leiden|kmeans|gmm|squidpy_nhood": 5,
+    "leiden|kmeans|gmm|squidpy_nhood": 5,
+    "spagcn|stagate|graphst|leiden|kmeans|gmm|squidpy_nhood": 5,
+    "leiden|kmeans|gmm": 3,
+    "spagcn|graphst|mclust|leiden|louvain|kmeans|gmm|squidpy_nhood": 3,
+    "graphst|leiden|kmeans|gmm|squidpy_nhood": 3,
+    "spagcn|stagate|graphst|mclust|leiden|kmeans|gmm|squidpy_nhood": 2,
+    "graphst|leiden|kmeans|squidpy_nhood": 2,
+    "stagate|graphst|leiden|kmeans|gmm|squidpy_nhood": 2,
+    "spagcn|graphst|mclust|leiden|kmeans|gmm|squidpy_nhood": 2,
+    "mclust|leiden|kmeans|gmm": 2,
+    "spagcn|graphst|leiden|kmeans|agglomerative|gmm|squidpy_nhood": 2,
+    "spagcn|stagate|graphst|leiden|louvain|agglomerative|squidpy_nhood": 2,
+    "graphst|leiden|louvain|kmeans|gmm|squidpy_nhood": 2,
+    "spagcn|stagate|graphst|mclust|leiden|louvain|kmeans|gmm|squidpy_nhood": 1,
+    "spagcn|leiden|agglomerative": 1,
+    "spagcn|graphst|leiden|louvain|kmeans|squidpy_nhood": 1,
+    "spagcn|stagate|graphst|leiden|kmeans|agglomerative|gmm|squidpy_nhood": 1,
+    "kmeans|agglomerative|gmm|squidpy_nhood": 1,
+    "spagcn|stagate|graphst|mclust|leiden|kmeans|squidpy_nhood": 1,
+    "leiden|kmeans|agglomerative|gmm|squidpy_nhood": 1,
+    "mclust|gmm|squidpy_nhood": 1,
+    "leiden|kmeans|agglomerative": 1,
+    "spagcn|stagate|graphst|leiden|kmeans": 1,
+    "spagcn|graphst|leiden|louvain|kmeans|gmm|squidpy_nhood": 1,
+    "spagcn|stagate|graphst|leiden": 1,
+    "spagcn|graphst|leiden|louvain|squidpy_nhood": 1,
+    "mclust|leiden|gmm": 1,
+    "spagcn|stagate|graphst|leiden|louvain|kmeans|gmm": 1,
+    "spagcn|stagate|graphst|mclust|leiden|louvain|agglomerative|squidpy_nhood": 1,
+    "spagcn|graphst|mclust|leiden|louvain|squidpy_nhood": 1,
+    "spagcn|stagate|graphst|kmeans|gmm": 1,
+    "stagate|graphst|leiden|kmeans|squidpy_nhood": 1,
+    "spagcn|stagate|graphst|kmeans|gmm|squidpy_nhood": 1,
+    "leiden|louvain|kmeans|gmm|squidpy_nhood": 1,
+    "stagate|graphst|leiden|louvain|kmeans|gmm|squidpy_nhood": 1,
+    "kmeans|agglomerative|gmm": 1,
+    "spagcn|stagate|graphst|bayesspace|mclust|leiden|kmeans|gmm|squidpy_nhood": 1
+   },
+   "ari_ci": [
+    0.3930627451912884,
+    0.4921992616796267
+   ]
+  },
+  "spatialagent": {
+   "n": 120,
+   "success": "120/120",
+   "verified": "119/120",
+   "scorable": "119/120",
+   "timeouts": 0,
+   "ari_mean": 0.4038980124144431,
+   "ari_itt_mean": 0.40106867624758563,
+   "nmi_mean": 0.5445761360974145,
+   "xrep_ari_mean": 0.6254425351085137,
+   "ari_per_section": {
+    "151507": 0.464,
+    "151508": 0.4342,
+    "151509": 0.3776,
+    "151510": 0.3841,
+    "151669": 0.2778,
+    "151670": 0.3432,
+    "151671": 0.4803,
+    "151672": 0.5143,
+    "151673": 0.3741,
+    "151674": 0.3966,
+    "151675": 0.461,
+    "151676": 0.3395
+   },
+   "method_counts": {
+    "spagcn|graphst|leiden|louvain|squidpy_nhood": 49,
+    "spagcn|graphst|leiden|squidpy_nhood": 46,
+    "spagcn|stagate|graphst|leiden|louvain|squidpy_nhood": 4,
+    "spagcn|stagate|graphst|banksy|leiden|squidpy_nhood": 4,
+    "spagcn|graphst|banksy|leiden|squidpy_nhood": 4,
+    "spagcn|stagate|graphst|banksy|leiden|louvain|squidpy_nhood": 3,
+    "spagcn|graphst|leiden|kmeans|gmm|squidpy_nhood": 2,
+    "spagcn|stagate|graphst|mclust|leiden|louvain|squidpy_nhood": 2,
+    "spagcn|graphst|leiden|kmeans|squidpy_nhood": 1,
+    "spagcn|graphst|banksy|leiden|agglomerative|squidpy_nhood": 1,
+    "spagcn|graphst|leiden|kmeans|agglomerative|squidpy_nhood": 1,
+    "spagcn|graphst|banksy|leiden|louvain|squidpy_nhood": 1,
+    "spagcn|graphst|mclust|leiden|louvain|squidpy_nhood": 1,
+    "spagcn|graphst|leiden|louvain": 1
+   },
+   "ari_ci": [
+    0.3655268748701441,
+    0.44172597096941807
+   ]
+  },
+  "chatspatial_single": {
+   "n": 120,
+   "success": "120/120",
+   "verified": "120/120",
+   "scorable": "120/120",
+   "timeouts": 0,
+   "ari_mean": 0.36884944104201706,
+   "ari_itt_mean": 0.36884944104201706,
+   "nmi_mean": 0.5181431250325116,
+   "xrep_ari_mean": 0.9900462328939578,
+   "ari_per_section": {
+    "151507": 0.3667,
+    "151508": 0.3857,
+    "151509": 0.3376,
+    "151510": 0.3594,
+    "151669": 0.2564,
+    "151670": 0.2724,
+    "151671": 0.4102,
+    "151672": 0.3724,
+    "151673": 0.4491,
+    "151674": 0.4425,
+    "151675": 0.3878,
+    "151676": 0.3861
+   },
+   "method_counts": {
+    "spagcn": 119,
+    "stagate": 1
+   },
+   "ari_ci": [
+    0.3363353997747384,
+    0.39877945363906364
+   ]
+  }
+ },
+ "paired": {
+  "chatspatial-stagent:ari": {
+   "n_sections": 12,
+   "mean_diff": 0.004610268581607129,
+   "n_sections_positive": 5,
+   "ci95": [
+    -0.028795001276042016,
+    0.04160008152168975
+   ],
+   "p_signflip": 0.77880859375
+  },
+  "chatspatial-stagent:itt": {
+   "n_sections": 12,
+   "mean_diff": 0.004610268581607129,
+   "n_sections_positive": 5,
+   "ci95": [
+    -0.029383856475149163,
+    0.04172469414624884
+   ],
+   "p_signflip": 0.77880859375
+  },
+  "chatspatial-stagent:nmi": {
+   "n_sections": 12,
+   "mean_diff": 0.012992478104954658,
+   "n_sections_positive": 7,
+   "ci95": [
+    -0.015445389607916266,
+    0.04505057493637555
+   ],
+   "p_signflip": 0.33740234375
+  },
+  "chatspatial-stagent:xrep": {
+   "n_sections": 12,
+   "mean_diff": 0.22803564080186134,
+   "n_sections_positive": 12,
+   "ci95": [
+    0.15080532052492088,
+    0.3122279051334191
+   ],
+   "p_signflip": 0.00048828125
+  },
+  "chatspatial-spatialagent:ari": {
+   "n_sections": 12,
+   "mean_diff": 0.04609356260152048,
+   "n_sections_positive": 8,
+   "ci95": [
+    0.006778065546838472,
+    0.09002688000152208
+   ],
+   "p_signflip": 0.07080078125
+  },
+  "chatspatial-spatialagent:itt": {
+   "n_sections": 12,
+   "mean_diff": 0.048922898768377986,
+   "n_sections_positive": 8,
+   "ci95": [
+    0.006503125143291744,
+    0.09607095664108478
+   ],
+   "p_signflip": 0.07080078125
+  },
+  "chatspatial-spatialagent:nmi": {
+   "n_sections": 12,
+   "mean_diff": 0.06052210472426304,
+   "n_sections_positive": 11,
+   "ci95": [
+    0.03251397069669648,
+    0.09108636567305846
+   ],
+   "p_signflip": 0.0009765625
+  },
+  "chatspatial-spatialagent:xrep": {
+   "n_sections": 12,
+   "mean_diff": 0.14058362375565944,
+   "n_sections_positive": 9,
+   "ci95": [
+    0.061618193715959724,
+    0.2212281293693677
+   ],
+   "p_signflip": 0.00830078125
+  },
+  "chatspatial_single-stagent:ari": {
+   "n_sections": 12,
+   "mean_diff": -0.07653186539233948,
+   "n_sections_positive": 1,
+   "ci95": [
+    -0.11079757571136317,
+    -0.04309491482365314
+   ],
+   "p_signflip": 0.0009765625
+  },
+  "chatspatial_single-stagent:itt": {
+   "n_sections": 12,
+   "mean_diff": -0.07653186539233948,
+   "n_sections_positive": 1,
+   "ci95": [
+    -0.10986997527480426,
+    -0.04285745029836388
+   ],
+   "p_signflip": 0.0009765625
+  },
+  "chatspatial_single-stagent:nmi": {
+   "n_sections": 12,
+   "mean_diff": -0.07396263768421137,
+   "n_sections_positive": 1,
+   "ci95": [
+    -0.10324510530926662,
+    -0.04019786658340672
+   ],
+   "p_signflip": 0.0009765625
+  },
+  "chatspatial_single-stagent:xrep": {
+   "n_sections": 12,
+   "mean_diff": 0.45205571483164597,
+   "n_sections_positive": 12,
+   "ci95": [
+    0.4064651926074598,
+    0.49541627571202795
+   ],
+   "p_signflip": 0.00048828125
+  },
+  "chatspatial_single-spatialagent:ari": {
+   "n_sections": 12,
+   "mean_diff": -0.03504857137242614,
+   "n_sections_positive": 3,
+   "ci95": [
+    -0.06979450589201593,
+    0.001343145556284493
+   ],
+   "p_signflip": 0.0888671875
+  },
+  "chatspatial_single-spatialagent:itt": {
+   "n_sections": 12,
+   "mean_diff": -0.03221923520556864,
+   "n_sections_positive": 3,
+   "ci95": [
+    -0.06910211512149186,
+    0.007783583886795667
+   ],
+   "p_signflip": 0.12890625
+  },
+  "chatspatial_single-spatialagent:nmi": {
+   "n_sections": 12,
+   "mean_diff": -0.026433011064902992,
+   "n_sections_positive": 2,
+   "ci95": [
+    -0.049207761653823325,
+    -2.4427491773702084e-05
+   ],
+   "p_signflip": 0.06103515625
+  },
+  "chatspatial_single-spatialagent:xrep": {
+   "n_sections": 12,
+   "mean_diff": 0.3646036977854441,
+   "n_sections_positive": 12,
+   "ci95": [
+    0.32812018912765395,
+    0.3982333606250199
+   ],
+   "p_signflip": 0.00048828125
+  }
+ },
+ "replayed_systems": [
+  "chatspatial",
+  "chatspatial_single"
+ ],
+ "note": "ChatSpatial rows of the replayed systems recomputed from LLM-free replays (_audit2: integration/audit2 @ e8e86a2); all other rows as recorded."
+}

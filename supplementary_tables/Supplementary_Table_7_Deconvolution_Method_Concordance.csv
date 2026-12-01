@@ -1,7 +1,7 @@
 Cell Type,CARD LE/TC-enriched samples (of 12),CARD median log2FC,CARD patient-level q (BH),RCTD LE/TC-enriched samples (of 12),RCTD median log2FC,RCTD patient-level q (BH),FlashDeconv LE/TC-enriched samples (of 12),FlashDeconv median log2FC,FlashDeconv patient-level q (BH)
 Cancer,0/6,-0.28,0.001,0/10,-0.71,0.002,0/8,-0.43,0.01
 Endothelial,10/0,2.73,0.002,10/0,0.97,0.002,8/0,3.59,0.026
-Macrophage,11/0,1.81,0.001,11/0,0.94,0.002,8/0,1.14,0.01
+Macrophage,11/0,1.81,0.001,11/0,0.93,0.002,8/0,1.14,0.01
 Fibroblast,9/0,2.6,0.001,10/0,1.2,0.002,10/1,3.17,0.01
 CAF (Myofibroblast),11/0,3.12,0.001,not estimated,,,10/1,3.18,0.024
 Myocyte,10/0,1.79,0.001,not estimated,,,7/0,3.75,0.026

@@ -1,0 +1,88 @@
+stages: main=dlpfc170 noise=noise170 platforms=platforms170
+A4 configurations per section: 2724.0
+A5 median ARI range per method: {'banksy': 0.492, 'graphst': 0.321, 'leiden': 0.525, 'louvain': 0.48, 'spagcn': 0.27, 'stagate': 0.401}
+A6 default within delta of oracle: 19% (14 of 72)
+rule     mean ARI over sections: 0.436 (95% CI 0.382-0.492)
+default  mean ARI over sections: 0.424 (95% CI 0.398-0.451)
+expert   mean ARI over sections: 0.431 (95% CI 0.395-0.464)
+oracle   mean ARI over sections: 0.573 (95% CI 0.540-0.613)
+rule - default: 0.012 (95% CI -0.039-0.063)
+A10 matched-or-exceeded: 6 of 12; A-GAP 8%
+A12 SpaGCN default: 0.397 (95% CI 0.362-0.429)  A13 SpaGCN rule: 0.428 (95% CI 0.377-0.475)
+SpaGCN default, array coords, unrefined (May-2026 scoring): {'151507': 0.3463, '151508': 0.4204, '151509': 0.3579, '151510': 0.3647, '151669': 0.2243, '151670': 0.2094, '151671': 0.392, '151672': 0.3418, '151673': 0.4539, '151674': 0.316, '151675': 0.3373, '151676': 0.3099} mean 0.339
+A11 candidates (rule > delta below default):
+strategy         default  expert  oracle   rule
+section method                                 
+151507  banksy     0.462   0.510   0.576  0.257
+        graphst    0.538   0.578   0.579  0.467
+151508  leiden     0.420   0.413   0.476  0.272
+        stagate    0.505   0.494   0.540  0.316
+151509  louvain    0.410   0.267   0.412  0.351
+151510  louvain    0.391   0.387   0.535  0.334
+151672  louvain    0.627   0.468   0.627  0.576
+151673  banksy     0.522   0.462   0.661  0.456
+        stagate    0.636   0.647   0.648  0.238
+151674  leiden     0.426   0.408   0.454  0.256
+        stagate    0.530   0.529   0.592  0.363
+151675  banksy     0.535   0.479   0.578  0.467
+        graphst    0.424   0.441   0.526  0.166
+        leiden     0.462   0.409   0.494  0.187
+        stagate    0.529   0.521   0.532  0.275
+151676  banksy     0.354   0.367   0.470  0.251
+        graphst    0.342   0.557   0.618  0.176
+        leiden     0.309   0.349   0.402  0.162
+        louvain    0.396   0.333   0.396  0.345
+        stagate    0.508   0.508   0.548  0.239
+GATE: ADJUST
+noise drop0.1: paired retention {'default': 0.997, 'expert': 1.001, 'oracle': 0.848, 'rule': 0.975}; failed calls 0
+noise drop0.1: retention {'default': 0.997, 'expert': 1.001, 'oracle': 0.848, 'rule': 0.975}; rule-default 0.002 (95% CI -0.043-0.049)
+noise drop0.3: paired retention {'default': 0.964, 'expert': 0.991, 'oracle': 0.794, 'rule': 0.931}; failed calls 0
+noise drop0.3: retention {'default': 0.964, 'expert': 0.991, 'oracle': 0.794, 'rule': 0.931}; rule-default -0.004 (95% CI -0.050-0.043)
+noise umi0.1: paired retention {'default': 0.705, 'expert': 0.63, 'oracle': 0.462, 'rule': 0.618}; failed calls 0
+noise umi0.1: retention {'default': 0.705, 'expert': 0.63, 'oracle': 0.462, 'rule': 0.618}; rule-default -0.030 (95% CI -0.059-0.004)
+noise umi0.25: paired retention {'default': 0.777, 'expert': 0.799, 'oracle': 0.584, 'rule': 0.712}; failed calls 0
+noise umi0.25: retention {'default': 0.777, 'expert': 0.799, 'oracle': 0.584, 'rule': 0.712}; rule-default -0.019 (95% CI -0.061-0.026)
+noise umi0.5: paired retention {'default': 0.893, 'expert': 0.901, 'oracle': 0.686, 'rule': 0.842}; failed calls 0
+noise umi0.5: retention {'default': 0.893, 'expert': 0.901, 'oracle': 0.686, 'rule': 0.842}; rule-default -0.012 (95% CI -0.048-0.026)
+A14 Kendall's W (rule) = 0.39, permutation P = 0.3621
+method    banksy  graphst  leiden  louvain  spagcn  stagate
+platform                                                   
+MERFISH    0.408    0.398   0.334    0.286   0.561    0.547
+STARmap    0.421    0.408   0.536    0.364   0.596    0.576
+Visium     0.455    0.430   0.421    0.442   0.428    0.440
+A14 Kendall's W (default) = 0.14, permutation P = 0.8899
+method    banksy  graphst  leiden  louvain  spagcn  stagate
+platform                                                   
+MERFISH    0.410    0.559   0.535    0.423   0.525    0.531
+STARmap    0.573    0.611   0.411    0.414   0.589    0.528
+Visium     0.405    0.387   0.415    0.450   0.397    0.491
+-> $CHATSPATIAL_WORK_DIR/chatspatial_expA/results/dlpfc170/strategy_scores.csv
+strategy             default  expert  oracle   rule
+dataset     method                                 
+abc_merfish banksy     0.410   0.582   0.597  0.408
+            graphst    0.559   0.593   0.619  0.398
+            leiden     0.535   0.315   0.582  0.334
+            louvain    0.423   0.288   0.549  0.286
+            spagcn     0.525   0.525   0.578  0.561
+            stagate    0.531   0.528   0.611  0.547
+starmap     banksy     0.573   0.558   0.604  0.421
+            graphst    0.611   0.550   0.650  0.408
+            leiden     0.411   0.349   0.635  0.536
+            louvain    0.414   0.255   0.598  0.364
+            spagcn     0.589   0.589   0.596  0.596
+            stagate    0.528   0.520   0.623  0.576
+DLPFC per method:
+strategy  default  expert  oracle   rule  rule-default
+method                                                
+banksy      0.405   0.409   0.622  0.455         0.050
+graphst     0.387   0.511   0.577  0.430         0.043
+leiden      0.415   0.393   0.560  0.421         0.006
+louvain     0.450   0.360   0.534  0.442        -0.008
+spagcn      0.397   0.414   0.535  0.428         0.031
+stagate     0.491   0.498   0.611  0.440        -0.051
+rule 0.438 (95% CI 0.392-0.486)
+default 0.436 (95% CI 0.409-0.464)
+expert 0.436 (95% CI 0.404-0.465)
+oracle 0.578 (95% CI 0.548-0.612)
+14 samples: rule-default 0.002 (95% CI -0.041-0.050) matched 6 of 14 gap 0.013
+A6 14 samples: 18 of 84

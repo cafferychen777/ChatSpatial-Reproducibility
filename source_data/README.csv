@@ -1,5 +1,5 @@
 item,note
 "Figure 1a,c","Conceptual schematics; no quantitative plotted source data. Panels b and d are in Fig1b_configurations, Fig1b_parameters and Fig1d_categories."
-Supplementary Figure 1,Sheets SuppFig1a_param_concordance and SuppFig1b_tool_consistency; the trials are in Fig2d_SuppFig1a_sens_trials and Fig2d_SuppFig1b_cross_system.
+Supplementary Figure 1,"Sheets SuppFig1a_tool_selection, SuppFig1b_param_concordance, SuppFig1b_tool_consistency, SuppFig1c_runs_completed and SuppFig1d_pairwise_concordance; trial-level records are in SuppFig1ab_sens_trials, SuppFig1ab_sens_summary, SuppFig1ab_cross_system and SuppFig1cd_e2e_summary."
 Figure 5 H&E backgrounds,Histology image files are figure image sources; plotted spot coordinates and quantitative overlays are provided in Fig5_spatial_maps.
 Figure 6 spatial maps,"Per-spot coordinates, tumor fractions, CNV scores, and CNV subclone labels are provided in Fig6_spatial_maps."
