@@ -275,7 +275,7 @@
 <text x="1180.0" y="289.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Python/R wrapper</text>
 <path d="M1076 301H1284" stroke="#E4E4E4" stroke-width="1.1"/>
 <text x="1180.0" y="327.0" font-size="20.61" fill="#444444" text-anchor="middle">expression-scale routing</text>
-<text x="1180.0" y="353.0" font-size="22.11" fill="#444444" text-anchor="middle">atomic state update</text>
+<text x="1180.0" y="353.0" font-size="21.36" fill="#444444" text-anchor="middle">validated output save</text>
 <path d="M1298 295.0H1346" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
 <rect x="1350.0" y="219.0" width="232.0" height="158.0" rx="9" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="1348.0" y="216.0" width="232.0" height="158.0" rx="9" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.8"/>

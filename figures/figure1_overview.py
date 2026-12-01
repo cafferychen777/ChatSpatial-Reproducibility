@@ -487,7 +487,7 @@ ic_dual_runtime(mid(C3) - 35, BT + 11, s=1.16)
 text(mid(C3), BT + 73, "Python/R wrapper", size=F_BODY, weight="bold", fill=INK, anchor="middle")
 add(f'<path d="M{C3[0] + 14} {BT + 85}H{C3[1] - 14}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.1"/>')
 text(mid(C3), BT + 111, "expression-scale routing", size=5.5 * PT, fill=INK_SOFT, anchor="middle")
-text(mid(C3), BT + 137, "atomic state update", size=5.9 * PT, fill=INK_SOFT, anchor="middle")
+text(mid(C3), BT + 137, "validated output save", size=5.7 * PT, fill=INK_SOFT, anchor="middle")
 
 arrow(f"M{C3[1]} {A2}H{C4[0] - 2}", color=COBALT)
 
