@@ -408,22 +408,22 @@ def main() -> None:
     ax.spines["bottom"].set_bounds(0, 0.35)
     ax.set_xlabel("Share of selections following\nthe moved description")
 
-    # Schematic callout box in the open upper-right region of ax_e explaining "Swapped description vs. Intact signature"
+    # Schematic callout box in the open upper-right region of ax_e explaining swapped descriptions vs. intact schema
     schem_box = FancyBboxPatch(
-        (0.305, 0.46), 0.675, 0.49,
+        (0.285, 0.46), 0.705, 0.49,
         boxstyle="round,pad=0.016,rounding_size=0.03",
         transform=ax.transAxes,
         facecolor="#F3F7FC", edgecolor="#6E97C4", lw=0.75, zorder=4, clip_on=False
     )
     ax.add_patch(schem_box)
-    ax.text(0.642, 0.915, "Causal swap intervention", transform=ax.transAxes,
-            ha="center", va="top", fontsize=5.1, fontweight="bold", color=COBALT, zorder=5)
-    ax.text(0.325, 0.745, "Prose text: Tool A $\\leftrightarrow$ Tool B", transform=ax.transAxes,
-            ha="left", va="center", fontsize=4.75, color="#B4513A", fontweight="bold", zorder=5)
-    ax.text(0.325, 0.610, "Typed schema: kept intact", transform=ax.transAxes,
-            ha="left", va="center", fontsize=4.75, color=COBALT, fontweight="bold", zorder=5)
-    ax.text(0.325, 0.485, "$\\rightarrow$ 99.2% follow signature (top)", transform=ax.transAxes,
-            ha="left", va="center", fontsize=4.65, color=INK, fontweight="bold", zorder=5)
+    ax.text(0.638, 0.915, "Description-swap test", transform=ax.transAxes,
+            ha="center", va="top", fontsize=5.2, fontweight="bold", color=COBALT, zorder=5)
+    ax.text(0.308, 0.745, "Text swapped: A $\\leftrightarrow$ B", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.0, color="#B4513A", fontweight="bold", zorder=5)
+    ax.text(0.308, 0.610, "Typed schema: kept intact", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.0, color=COBALT, fontweight="bold", zorder=5)
+    ax.text(0.308, 0.485, "$\\rightarrow$ 99.2% follow schema (top)", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.0, color=INK, fontweight="bold", zorder=5)
 
     pd.DataFrame(rows_d).to_csv(SOURCE_DIR / "Fig3d_description_ablation.csv", index=False)
 

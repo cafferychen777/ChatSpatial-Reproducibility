@@ -379,7 +379,7 @@ def main() -> None:
                  f"Method × platform {vd_map[('cross_platform_default', 'method_x_platform')]:.1f}%", "white"),
                 ("method", vd_map[("cross_platform_default", "method")], COBALT_MID,
                  f"{vd_map[('cross_platform_default', 'method')]:.1f}%", "white"),
-                ("platform", vd_map[("cross_platform_default", "platform")], "#D5D5D5",
+                ("platform", vd_map[("cross_platform_default", "platform")], COBALT_LIGHT,
                  f"Plat. {vd_map[('cross_platform_default', 'platform')]:.1f}%", INK),
             ],
         ),
@@ -427,7 +427,7 @@ def main() -> None:
     FAMILIES = [
         ("res", r"Resolution ($\gamma$)", COBALT),
         ("k", r"Domain count ($k$)", COBALT_MID),
-        ("spatial", r"Spatial ($\lambda, r, p$)", RUST),
+        ("spatial", r"Spatial ($\lambda, r, p, w$)", RUST),
         ("other", "Refinement / backend", "#C2C2C2"),
     ]
     def method_family_eta2(mkey: str) -> tuple[dict[str, float], str]:
