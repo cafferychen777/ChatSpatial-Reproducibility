@@ -1,9 +1,9 @@
 sheet,rows,columns,source,description
 README,4,2,generated,Notes for source-data workbook.
-Fig1b_configurations,6,5,experiments/robustness/results/configurations_dlpfc170.csv.gz,"Figure 1b lattice: tool calls, post-processing variants and schema-valid configurations per DLPFC section for the six methods of the robustness study (2,724 in total; one dot per 30 configurations)."
+Fig1b_configurations,6,5,experiments/robustness/results/configurations_dlpfc170.csv.gz,"Figure 1b configuration grid: tool calls, post-processing variants and schema-valid configurations per DLPFC section for the six methods of the robustness study (2,724 in total; one dot per 30 configurations)."
 Fig1b_parameters,22,7,experiments/schema_constraints/constraint_surface_chatspatial_1.7.0.csv,"Figure 1b parameter bar: parameters of the 21 tools by constraint type; 479 parameters, 398 constrained (83.1%), 81 state-dependent data identifiers (16.9%)."
 Fig1d_categories,13,2,supplementary_tables/Supplementary_Table_2_Integrated_Methods.csv,Figure 1d number of methods in each of the 13 analytical categories (67 methods).
-Fig2ab_h2h_trials,960,11,h2h_per_run.csv,Figure 2a-b DLPFC head-to-head: per-trial ARI and NMI for the four arms (12 sections x 10 replicates).
+Fig2ab_h2h_trials,960,11,h2h_per_run.csv,Figure 2a-b DLPFC head-to-head: per-trial ARI and NMI for the four evaluated systems (12 sections x 10 replicates).
 Fig2ab_h2h_sections,96,8,"h2h_per_run.csv, h2h_cross_rep.csv",Figure 2a-b DLPFC head-to-head: per-section mean ARI (points in a) and cross-replicate ARI.
 Fig2b_h2h_summary,8,11,"h2h_per_run.csv, h2h_cross_rep.csv",Figure 2b: system means with 95% section-bootstrap intervals.
 Fig2c_151673_spatial_domains,3639,16,fig2c_151673_spatial_maps.csv,"Figure 2c per-spot spatial coordinates, manual cortical layer annotations (L1-L6 and WM) and cluster labels across three replicates of ChatSpatial, STAgent and SpatialAgent on DLPFC section 151673 (3,611 annotated spots)."

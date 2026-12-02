@@ -225,13 +225,13 @@ def write_supplementary_tables() -> list[Path]:
 # the source_data/<sheet>.csv files of its figure (figureN_*.py: FigN*, supp_figureN_*.py: SuppFigN*); this script
 # only collects them.
 FIGURE_SHEETS = [
-    ("Fig1b_configurations", "experiments/robustness/results/configurations_dlpfc170.csv.gz", "Figure 1b lattice: tool calls, post-processing variants and schema-valid configurations per DLPFC section for the six methods of the robustness study (2,724 in total; one dot per 30 configurations)."),
+    ("Fig1b_configurations", "experiments/robustness/results/configurations_dlpfc170.csv.gz", "Figure 1b configuration grid: tool calls, post-processing variants and schema-valid configurations per DLPFC section for the six methods of the robustness study (2,724 in total; one dot per 30 configurations)."),
     ("Fig1b_parameters", "experiments/schema_constraints/constraint_surface_chatspatial_1.7.0.csv", "Figure 1b parameter bar: parameters of the 21 tools by constraint type; 479 parameters, 398 constrained (83.1%), 81 state-dependent data identifiers (16.9%)."),
     ("Fig1d_categories", "supplementary_tables/Supplementary_Table_2_Integrated_Methods.csv", "Figure 1d number of methods in each of the 13 analytical categories (67 methods)."),
     # Sheets are labelled by the figure numbers of the manuscript: Figure 2 DLPFC head-to-head (a-b), representative
     # cortical maps (c), method selection (d) and schema ablation (e); Supplementary Figures 1-3; Figure 3 backend
     # study; Figure 4 parameter robustness; Figure 5 OSCC case study; Figure 6 HGSOC case study.
-    ("Fig2ab_h2h_trials", "h2h_per_run.csv", "Figure 2a-b DLPFC head-to-head: per-trial ARI and NMI for the four arms (12 sections x 10 replicates)."),
+    ("Fig2ab_h2h_trials", "h2h_per_run.csv", "Figure 2a-b DLPFC head-to-head: per-trial ARI and NMI for the four evaluated systems (12 sections x 10 replicates)."),
     ("Fig2ab_h2h_sections", "h2h_per_run.csv, h2h_cross_rep.csv", "Figure 2a-b DLPFC head-to-head: per-section mean ARI (points in a) and cross-replicate ARI."),
     ("Fig2b_h2h_summary", "h2h_per_run.csv, h2h_cross_rep.csv", "Figure 2b: system means with 95% section-bootstrap intervals."),
     ("Fig2c_151673_spatial_domains", "fig2c_151673_spatial_maps.csv", "Figure 2c per-spot spatial coordinates, manual cortical layer annotations (L1-L6 and WM) and cluster labels across three replicates of ChatSpatial, STAgent and SpatialAgent on DLPFC section 151673 (3,611 annotated spots)."),
