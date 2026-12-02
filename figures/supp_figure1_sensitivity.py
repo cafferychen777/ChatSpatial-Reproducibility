@@ -146,9 +146,11 @@ def row_dots(
     ms: float = 3.0,
     open_series=(),
     header_gap: float = 0.35,
+    show_labels: bool = True,
+    guide_lines: bool = True,
 ):
     y = 0.0
-    yt, yl, ycol, headers = [], [], [], []
+    yt, yl, ycol, headers, data_ys = [], [], [], [], []
     n = len(series)
     offs = (np.arange(n) - (n - 1) / 2) * offset_step
     for b, (header, rows) in enumerate(blocks):
@@ -161,6 +163,9 @@ def row_dots(
             ycol.append(None)
             y -= 1.0
         for key, label, lcol in rows:
+            data_ys.append(y)
+            if guide_lines:
+                ax.axhline(y, color="#EFEFEF", lw=0.45, zorder=0)
             for s, off in zip(series, offs):
                 m, lo, hi = get_ci(key, s)
                 yy = y - off
@@ -181,13 +186,16 @@ def row_dots(
             ycol.append(lcol)
             y -= 1.0
     ax.set_yticks(yt)
-    ax.set_yticklabels(yl)
-    for t, c in zip(ax.get_yticklabels(), ycol):
-        if c is None:
-            t.set_color(INK)
-            t.set_fontweight("bold")
-        else:
-            t.set_color(c)
+    if show_labels:
+        ax.set_yticklabels(yl)
+        for t, c in zip(ax.get_yticklabels(), ycol):
+            if c is None:
+                t.set_color(INK)
+                t.set_fontweight("bold")
+            else:
+                t.set_color(c)
+    else:
+        ax.set_yticklabels([])
     ax.set_ylim(y + 0.4, 0.6)
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0, pad=2)
@@ -412,14 +420,17 @@ def build_supp_fig1() -> None:
                 for r in sel.itertuples()
             ]
 
-    # ── Build 2-row Supplementary Figure 1 (180 mm x 132 mm) ──────────
-    H_MM = 132.0
+    # ── Build 2-row Supplementary Figure 1 (180 mm x 138 mm) ──────────
+    H_MM = 138.0
     fig = plt.figure(figsize=(DOUBLE_COL, H_MM / 25.4))
-    R1_Y, R1_H = 11.5, 51.0
-    R2_Y, R2_H = 77.0, 44.0
+    HEADER_GAP = 1.85
+    R1_Y, R1_H = 11.5, 56.8
+    # Exact mm-per-row scale so Panel b's two sub-axes align 1-to-1 with Panel a's rows
+    ROW_SCALE_MM = R1_H / (12.2 + HEADER_GAP)
+    R2_Y, R2_H = 82.5, 44.0
 
     # Panel a: Tool selection accuracy across paraphrases & system contexts
-    ax_a = ax_mm(fig, 32.0, R1_Y, 54.0, R1_H)
+    ax_a = ax_mm(fig, 34.0, R1_Y, 64.0, R1_H)
     a_blocks = [
         ("Paraphrases (full schema)", [(("sens", g), SENS_GROUP_DISPLAY[g], INK_SOFT) for g in SENS_GROUPS]),
         ("System context", [(("cs", c), CS_CONDITION_LABELS[c], CS_CONDITION_COLORS[c]) for c in CS_CONDITIONS]),
@@ -428,32 +439,37 @@ def build_supp_fig1() -> None:
         ax_a, a_blocks, MODELS,
         lambda key, model: (sens_tool_accuracy if key[0] == "sens" else cs_accuracy)[(key[1], model)],
         MODEL_COLORS, MODEL_MARKERS, MODEL_EDGES, offset_step=0.26, ms=3.0,
+        header_gap=HEADER_GAP, show_labels=True, guide_lines=True,
     )
     ax_a.axvline(100, color=HAIRLINE, lw=0.4, zorder=1)
-    ax_a.set_xlim(42, 103)
+    ax_a.set_xlim(42, 104)
     ax_a.set_xticks([50, 75, 100])
+    ax_a.spines["bottom"].set_bounds(45, 100)
     ax_a.set_xlabel("Tool selection accuracy (%)")
     finish_axis(ax_a)
     ax_a.tick_params(axis="y", length=0, labelsize=FS_TICK)
 
     # Model key above Panel a
-    fx = -0.15
+    fx = -0.10
     for m in MODELS:
         ax_a.plot(
-            [fx], [1.055], marker=MODEL_MARKERS[m], ms=3.2, ls="none",
+            [fx], [1.045], marker=MODEL_MARKERS[m], ms=3.3, ls="none",
             mfc=MODEL_COLORS[m], mec=MODEL_EDGES[m], mew=0.35,
             transform=ax_a.transAxes, clip_on=False,
         )
         t = ax_a.text(
-            fx + 0.032, 1.055, MODEL_LABELS[m], fontsize=5.3, color=INK,
+            fx + 0.028, 1.045, MODEL_LABELS[m], fontsize=5.3, color=INK,
             va="center", ha="left", transform=ax_a.transAxes,
         )
         fig.canvas.draw()
-        fx += 0.032 + t.get_window_extent().width / ax_a.bbox.width + 0.055
+        fx += 0.028 + t.get_window_extent().width / ax_a.bbox.width + 0.048
 
     # Panel b: Constrained parameter concordance (top) & Cross-replicate tool consistency (bottom)
-    ax_b_top = ax_mm(fig, 124.0, R1_Y, 52.0, 21.5)
-    ax_b_bot = ax_mm(fig, 124.0, R1_Y + 29.5, 52.0, 21.5)
+    # Exact vertical alignment with Panel a's Block 0 (y = -1..-5) and Block 1 (y = -8.85..-12.85)
+    b_x, b_w = 108.0, 67.0
+    b_sub_h = 5.2 * ROW_SCALE_MM
+    ax_b_top = ax_mm(fig, b_x, R1_Y + 1.0 * ROW_SCALE_MM, b_w, b_sub_h)
+    ax_b_bot = ax_mm(fig, b_x, R1_Y + (7.0 + HEADER_GAP) * ROW_SCALE_MM, b_w, b_sub_h)
     PARA_SERIES = ["within", "cross"]
     PARA_COLORS = {"within": INK, "cross": INK}
     PARA_MARKERS = {"within": "o", "cross": "o"}
@@ -465,28 +481,29 @@ def build_supp_fig1() -> None:
         PARA_SERIES,
         lambda g, s: sens_concordance[g][s],
         PARA_COLORS, PARA_MARKERS,
-        offset_step=0.28, ms=3.0, open_series=("cross",),
+        offset_step=0.28, ms=3.1, open_series=("cross",),
+        show_labels=False, guide_lines=True,
     )
     ax_b_top.axvline(100, color=HAIRLINE, lw=0.4, zorder=1)
-    ax_b_top.set_xlim(58, 102)
+    ax_b_top.set_xlim(58, 104)
     ax_b_top.set_xticks([60, 80, 100])
+    ax_b_top.spines["bottom"].set_bounds(60, 100)
     ax_b_top.set_xlabel("Parameter concordance (%)", labelpad=1.5)
     finish_axis(ax_b_top)
-    ax_b_top.tick_params(axis="y", length=0, labelsize=5.4)
 
-    sx = -0.10
+    sx = 0.01
     for s in PARA_SERIES:
         ax_b_top.plot(
-            [sx], [1.12], marker="o", ms=3.0, ls="none",
+            [sx], [1.11], marker="o", ms=3.1, ls="none",
             mfc=INK if s == "within" else "white", mec=INK, mew=0.6,
             transform=ax_b_top.transAxes, clip_on=False,
         )
         t = ax_b_top.text(
-            sx + 0.035, 1.12, PARA_LABELS[s], fontsize=5.2, color=INK,
+            sx + 0.030, 1.11, PARA_LABELS[s], fontsize=5.3, color=INK,
             va="center", ha="left", transform=ax_b_top.transAxes,
         )
         fig.canvas.draw()
-        sx += 0.035 + t.get_window_extent().width / ax_b_top.bbox.width + 0.06
+        sx += 0.030 + t.get_window_extent().width / ax_b_top.bbox.width + 0.055
 
     row_dots(
         ax_b_bot,
@@ -494,14 +511,30 @@ def build_supp_fig1() -> None:
         MODELS,
         lambda c, m: cs_consistency[(c, m)],
         MODEL_COLORS, MODEL_MARKERS, MODEL_EDGES,
-        offset_step=0.24, ms=2.8,
+        offset_step=0.24, ms=3.0,
+        show_labels=False, guide_lines=True,
     )
     ax_b_bot.axvline(100, color=HAIRLINE, lw=0.4, zorder=1)
-    ax_b_bot.set_xlim(58, 102)
+    ax_b_bot.set_xlim(58, 104)
     ax_b_bot.set_xticks([60, 80, 100])
+    ax_b_bot.spines["bottom"].set_bounds(60, 100)
     ax_b_bot.set_xlabel("Cross-replicate tool consistency (%)")
     finish_axis(ax_b_bot)
-    ax_b_bot.tick_params(axis="y", length=0, labelsize=5.4)
+
+    # Compact 3-LLM key right above ax_b_bot
+    mbx = 0.01
+    for m in MODELS:
+        ax_b_bot.plot(
+            [mbx], [1.09], marker=MODEL_MARKERS[m], ms=3.1, ls="none",
+            mfc=MODEL_COLORS[m], mec=MODEL_EDGES[m], mew=0.35,
+            transform=ax_b_bot.transAxes, clip_on=False,
+        )
+        tb = ax_b_bot.text(
+            mbx + 0.028, 1.09, MODEL_LABELS[m], fontsize=5.2, color=INK,
+            va="center", ha="left", transform=ax_b_bot.transAxes,
+        )
+        fig.canvas.draw()
+        mbx += 0.028 + tb.get_window_extent().width / ax_b_bot.bbox.width + 0.045
 
     # Row 2: Panels c and d (Human lymph node 3-task E2E runs completed & pairwise concordance)
     g_rows = []
@@ -516,8 +549,8 @@ def build_supp_fig1() -> None:
             y -= 1.0
     Y_MIN = y + 0.45
 
-    ax_c = ax_mm(fig, 36.0, R2_Y, 38.0, R2_H)
-    ax_d = ax_mm(fig, 84.0, R2_Y, 84.0, R2_H)
+    ax_c = ax_mm(fig, 36.0, R2_Y, 46.0, R2_H)
+    ax_d = ax_mm(fig, 108.0, R2_Y, 61.0, R2_H)
 
     for yy, kind, task, sys in g_rows:
         if kind == "header":
@@ -610,8 +643,18 @@ def build_supp_fig1() -> None:
         for ax in (ax_c, ax_d):
             ax.axhline(sy, color=HAIRLINE, lw=0.4, zorder=1)
 
-    panel_letters(fig, [(ax_a, "a", 0), (ax_b_top, "b", 0)], 4.8)
-    panel_letters(fig, [(ax_c, "c", 0), (ax_d, "d", -2.0)], R2_Y - 3.8)
+    fw, fh = fig.get_size_inches() * 25.4
+    for lx_mm, ly_mm, letter in [
+        (2.0, 4.8, "a"),
+        (101.5, 4.8, "b"),
+        (2.0, R2_Y - 3.8, "c"),
+        (101.5, R2_Y - 3.8, "d"),
+    ]:
+        fig.text(
+            lx_mm / fw, 1 - ly_mm / fh, letter,
+            **{**PANEL_LABEL_FONT, "color": INK},
+            va="baseline", ha="left",
+        )
 
     save_fig(fig, FIG_DIR / "supp_fig1")
     plt.close(fig)

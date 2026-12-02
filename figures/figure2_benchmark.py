@@ -56,13 +56,16 @@ FS_SMALL = 5.2
 INK_SOFT = "#5A5A5A"
 HAIRLINE = "#D0D0D0"
 
-COBALT = "#2E5B88"
-COBALT_MID = "#6F95B8"
-COBALT_LIGHT = "#BFD2E3"
-RUST = "#B86B4B"
+COBALT = "#1F5A96"
+COBALT_MID = "#6E97C4"
+COBALT_LIGHT = "#C9DAEC"
+RUST = "#B4513A"
 SLATE = "#6B6B6B"
 TEAL = "#5E9AAE"
-GREY_LIGHT = "#D4D4D4"
+GOLD = "#C2913A"
+NAVY_METHOD = "#2E4A6B"
+GREY_METHOD = "#8C9BA5"
+GREY_LIGHT = "#D9D9D9"
 
 plt.rcParams.update({
     "font.size": FS_AXIS,
@@ -79,19 +82,19 @@ plt.rcParams.update({
 
 SYSTEM_COLORS = {
     "chatspatial": COBALT,
-    "chatspatial_single": COBALT,
+    "chatspatial_single": COBALT_MID,
     "stagent": RUST,
     "spatialagent": SLATE,
 }
 SYSTEM_FILL = {
     "chatspatial": COBALT,
-    "chatspatial_single": "#FFFFFF",
+    "chatspatial_single": COBALT_MID,
     "stagent": RUST,
     "spatialagent": SLATE,
 }
 SYSTEM_MARKERS = {
     "chatspatial": "o",
-    "chatspatial_single": "o",
+    "chatspatial_single": "D",
     "stagent": "s",
     "spatialagent": "^",
 }
@@ -111,7 +114,7 @@ ABL_TASK_DISPLAY = {
 ABL_CONC_METRIC_LABEL = {
     "spatial_domains": "ARI",
     "svg_detection": "Jaccard@100",
-    "deconvolution": "Pearson r",
+    "deconvolution": "Pearson $r$",
 }
 
 # Anatomical layer palette for Panel c (L1 -> L6 + WM, plus extra clusters k > 7)
@@ -339,10 +342,12 @@ def build_figure2() -> None:
             v = d["ari"].values
             off = ((np.arange(len(v)) % 4) - 1.5) * 0.055
             xs = i + PT_X + off
+            pt_fc = SYSTEM_COLORS[sys] if is_left else "#FFFFFF"
             sub_ax.scatter(
-                xs, v, s=11, marker=SYSTEM_MARKERS[sys], facecolor=SYSTEM_FILL[sys],
+                xs, v, s=10 if sys == "chatspatial_single" else 11,
+                marker=SYSTEM_MARKERS[sys], facecolor=pt_fc,
                 edgecolor=SYSTEM_COLORS[sys],
-                linewidth=0.6 if SYSTEM_FILL[sys] == "#FFFFFF" else 0.3,
+                linewidth=0.65 if not is_left else 0.3,
                 alpha=0.88, zorder=3,
             )
             m, lo, hi = summ_df.loc[sys, ["mean_ari", "mean_ari_ci_lo", "mean_ari_ci_hi"]]
@@ -353,15 +358,18 @@ def build_figure2() -> None:
                 solid_capstyle="butt", zorder=4,
             )
             sub_ax.plot(
-                [xm], [m], marker=SYSTEM_MARKERS[sys], ms=5.0, mfc=SYSTEM_FILL[sys],
-                mec=SYSTEM_COLORS[sys], mew=1.0, zorder=5,
+                [xm], [m], marker=SYSTEM_MARKERS[sys],
+                ms=4.6 if sys == "chatspatial_single" else 5.0,
+                mfc=SYSTEM_COLORS[sys] if is_left else "#FFFFFF",
+                mec=SYSTEM_COLORS[sys], mew=1.05, zorder=5,
             )
+            txt_y = m + 0.016 if (not is_left and sys == "chatspatial_single") else m
             sub_ax.text(
-                xm + 0.08, m, f"{m:.3f}", fontsize=5.5, va="center",
-                ha="left", color=SYSTEM_COLORS[sys] if sys != "chatspatial_single" else COBALT,
+                xm + 0.08, txt_y, f"{m:.3f}", fontsize=5.5, va="center",
+                ha="left", color=SYSTEM_COLORS[sys],
                 fontweight="bold" if sys in ("chatspatial", "chatspatial_single") else "normal",
             )
-            badge_col = "#B5473A" if n_ok < 115 else (COBALT if sys.startswith("chatspatial") else INK_SOFT)
+            badge_col = RUST if n_ok < 115 else (COBALT if sys == "chatspatial" else (COBALT_MID if sys == "chatspatial_single" else INK_SOFT))
             sub_ax.text(
                 i, 0.605, f"{n_ok}/{n_tot}", fontsize=5.2,
                 fontweight="bold" if n_ok < 115 or sys.startswith("chatspatial") else "normal",
@@ -370,28 +378,29 @@ def build_figure2() -> None:
         sub_ax.set_xlim(-0.48, len(H2H_SYSTEMS) - 0.32)
         sub_ax.set_ylim(0.0, 0.64)
         sub_ax.set_yticks([0.0, 0.2, 0.4, 0.6])
+        sub_ax.spines["left"].set_bounds(0.0, 0.6)
         sub_ax.set_xticks(range(len(H2H_SYSTEMS)))
         sub_ax.set_xticklabels([A_TICK[s] for s in H2H_SYSTEMS])
         for t, s in zip(sub_ax.get_xticklabels(), H2H_SYSTEMS):
             t.set_color(SYSTEM_COLORS[s])
             t.set_fontsize(5.5)
-            if s == "chatspatial":
+            if s in ("chatspatial", "chatspatial_single"):
                 t.set_fontweight("bold")
         sub_ax.tick_params(axis="x", length=0, pad=2.5)
         finish_axis(sub_ax)
         sub_ax.tick_params(axis="x", labelsize=5.5)
         if is_left:
             sub_ax.set_ylabel("ARI against expert layers (per section)")
+            sub_ax.plot([0.62, 1.55], [0.3808, 0.3808], color=COBALT_MID, lw=0.65, ls=(0, (2.2, 1.6)), zorder=1)
         else:
             sub_ax.set_yticklabels([])
             sub_ax.spines["left"].set_color(HAIRLINE)
-            sub_ax.axhline(0.3791, color=COBALT, lw=0.5, ls=(0, (2.2, 1.8)), alpha=0.65, zorder=1)
+            sub_ax.plot([0.62, 3.45], [0.3791, 0.3791], color=COBALT_MID, lw=0.65, ls=(0, (2.2, 1.6)), zorder=1)
             sub_ax.text(
-                2.55, 0.388, "Single-call LLM concordance\n(0.381 vs 0.379)",
+                2.55, 0.390, "Single-call LLM concordance\n(0.381 vs 0.379)",
                 fontsize=5.0, color=COBALT, style="italic", ha="center", va="bottom",
                 linespacing=1.1, zorder=2,
             )
-    ax_a1.axhline(0.3808, color=COBALT, lw=0.5, ls=(0, (2.2, 1.8)), alpha=0.65, zorder=1)
 
     # ═════════════════════════════════════════════════════════════════
     # Panel b: Accuracy vs. Cross-replicate ARI (redesigned, zero crossing lines)
@@ -399,10 +408,10 @@ def build_figure2() -> None:
     ax_b = ax_mm(fig, 123.5, R1_Y, 54.0, R1_H)
 
     # Subtle shaded zone for high cross-replicate reproducibility (>= 0.75)
-    ax_b.axhspan(0.75, 1.05, color="#F0F5FA", alpha=0.75, zorder=0)
+    ax_b.axhspan(0.75, 1.00, color="#F0F5FA", alpha=0.75, zorder=0)
     ax_b.axhline(0.75, color=COBALT_LIGHT, lw=0.5, ls=(0, (3, 2)), zorder=1)
     ax_b.text(
-        0.085, 0.765, "High-reproducibility regime",
+        0.085, 0.765, "Cross-replicate ARI \u2265 0.75",
         fontsize=5.0, color=COBALT, style="italic", ha="left", va="bottom", zorder=2,
     )
 
@@ -410,6 +419,11 @@ def build_figure2() -> None:
         r_son = b_summary.loc[sys]
         r_qwn = b_summary_qwen.loc[sys]
         col = SYSTEM_COLORS[sys]
+        ms_son = 4.8 if sys == "chatspatial_single" else 5.5
+        ms_qwn = 4.5 if sys == "chatspatial_single" else 4.8
+        # Slight horizontal separation on near-identical single-call x so both filled & open diamonds show clearly
+        dx_son = 0.004 if sys == "chatspatial_single" else 0.0
+        dx_qwn = -0.004 if sys == "chatspatial_single" else 0.0
 
         # Sonnet 5.5 CIs + filled marker
         ax_b.plot(
@@ -417,12 +431,12 @@ def build_figure2() -> None:
             color=col, lw=0.85, solid_capstyle="butt", zorder=3,
         )
         ax_b.plot(
-            [r_son.mean_ari] * 2, [r_son.xrep_ari_ci_lo, r_son.xrep_ari_ci_hi],
+            [r_son.mean_ari + dx_son] * 2, [r_son.xrep_ari_ci_lo, r_son.xrep_ari_ci_hi],
             color=col, lw=0.85, solid_capstyle="butt", zorder=3,
         )
         ax_b.plot(
-            r_son.mean_ari, r_son.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=5.5,
-            mfc=SYSTEM_FILL[sys], mec=col, mew=1.0, zorder=5,
+            r_son.mean_ari + dx_son, r_son.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=ms_son,
+            mfc=col, mec=col, mew=0.95, zorder=6,
         )
 
         # Qwen3.8 27B CIs + open marker
@@ -431,12 +445,12 @@ def build_figure2() -> None:
             color=col, lw=0.65, alpha=0.75, solid_capstyle="butt", zorder=3,
         )
         ax_b.plot(
-            [r_qwn.mean_ari] * 2, [r_qwn.xrep_ari_ci_lo, r_qwn.xrep_ari_ci_hi],
+            [r_qwn.mean_ari + dx_qwn] * 2, [r_qwn.xrep_ari_ci_lo, r_qwn.xrep_ari_ci_hi],
             color=col, lw=0.65, alpha=0.75, solid_capstyle="butt", zorder=3,
         )
         ax_b.plot(
-            r_qwn.mean_ari, r_qwn.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=4.8,
-            mfc="#FFFFFF", mec=col, mew=1.1, ls="none", zorder=4,
+            r_qwn.mean_ari + dx_qwn, r_qwn.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=ms_qwn,
+            mfc="#FFFFFF", mec=col, mew=1.1, ls="none", zorder=5,
         )
 
     # Curved upward arrow 1: Sonnet 5.5 leap from STAgent (0.445, 0.538) -> ChatSpatial agent (0.456, 0.766)
@@ -466,18 +480,17 @@ def build_figure2() -> None:
     )
 
     # Clean, well-separated text labels (zero overlaps)
-    # Leader line from ChatSpatial single call label on upper-left to (0.379, 0.995)
     ax_b.plot(
-        [0.302, 0.368], [0.935, 0.988],
-        color=COBALT, lw=0.45, zorder=4,
+        [0.302, 0.365], [0.935, 0.992],
+        color=COBALT_MID, lw=0.5, zorder=4,
     )
     ax_b.text(
         0.298, 0.945,
         "ChatSpatial single call\n(0.990 Sonnet / 1.000 Qwen)",
-        fontsize=5.1, color=COBALT, fontweight="bold", ha="right", va="top", zorder=6,
+        fontsize=5.1, color=COBALT_MID, fontweight="bold", ha="right", va="top", zorder=6,
     )
     ax_b.text(
-        0.442, 0.785,
+        0.432, 0.785,
         "ChatSpatial agent\n(0.766)",
         fontsize=5.2, color=COBALT, fontweight="bold", ha="right", va="bottom", zorder=6,
     )
@@ -497,7 +510,7 @@ def build_figure2() -> None:
         fontsize=5.1, color=RUST, ha="center", va="top", zorder=6,
     )
     ax_b.text(
-        0.228, 0.340,
+        0.232, 0.330,
         "SpatialAgent Qwen (0.361)",
         fontsize=5.0, color=SLATE, ha="left", va="top", zorder=6,
     )
@@ -530,6 +543,7 @@ def build_figure2() -> None:
     ax_b.set_ylim(0.18, 1.05)
     ax_b.set_xticks([0.1, 0.2, 0.3, 0.4, 0.5])
     ax_b.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
+    ax_b.spines["left"].set_bounds(0.2, 1.0)
     ax_b.set_xlabel("Mean ARI against expert layers")
     ax_b.set_ylabel("Cross-replicate ARI")
     finish_axis(ax_b)
@@ -599,13 +613,22 @@ def build_figure2() -> None:
         ax.axis("off")
 
     plot_cortex_map(ax_gt, maps_df["gt_code"].values, pt_size=1.45)
+    # Physical 1 mm scale bar (20.0 Visium array_col units = 10 horizontal 100-um pitches = 1.0 mm)
+    sb_x1 = float(sx.max()) - 1.0
+    sb_x0 = sb_x1 - 20.0
+    sb_y = float(sy.min()) - 4.5
+    ax_gt.plot([sb_x0, sb_x1], [sb_y, sb_y], color=INK, lw=1.1, solid_capstyle="butt", clip_on=False, zorder=5)
+    ax_gt.text(
+        (sb_x0 + sb_x1) / 2.0, sb_y - 2.2, "1 mm",
+        fontsize=5.0, color=INK, ha="center", va="top", clip_on=False,
+    )
     ax_gt.text(
         0.5, 1.04, "Ground truth\n(DLPFC 151673)",
         transform=ax_gt.transAxes, fontsize=5.5, fontweight="bold",
         color=INK, ha="center", va="bottom",
     )
     ax_gt.text(
-        0.5, -0.05, "7 cortical layers (L1–WM)",
+        0.34, -0.05, "L1\u2013L6, WM",
         transform=ax_gt.transAxes, fontsize=5.0, color=INK_SOFT,
         ha="center", va="top",
     )
@@ -620,7 +643,7 @@ def build_figure2() -> None:
                 ("cs_rep2", "Rep 2 (STAGATE)", "k = 7 · ARI = 0.64"),
                 ("cs_rep3", "Rep 3 (GraphST)", "k = 7 · ARI = 0.38"),
             ],
-            "Preserved laminar strips across replicates\nSingle-call cross-rep ARI = 1.00 (120/120 Qwen)",
+            "Preserved laminar strips across replicates",
         ),
         (
             "STAgent (code-generating)",
@@ -631,7 +654,7 @@ def build_figure2() -> None:
                 ("st_rep2", "Rep 2 (r = 0.6)", "k = 8 · ARI = 0.29"),
                 ("st_rep3", "Rep 3 (KMeans)", "k = 7 · ARI = 0.19"),
             ],
-            "Merged L2–L4 / fragmented boundaries\nQwen3.8 27B: 58/120 completed across DLPFC",
+            "Merged L2\u2013L4 / fragmented boundaries",
         ),
         (
             "SpatialAgent (code-generating)",
@@ -642,7 +665,7 @@ def build_figure2() -> None:
                 ("sa_rep2", "Rep 2 (r = 0.8)", "k = 9 · ARI = 0.34"),
                 ("sa_rep3", "Rep 3 (r = 0.3)", "k = 5 · ARI = 0.32"),
             ],
-            "Geometric distortion / over-split (k=9) or lost (k=5)\nQwen3.8 27B: 98/120 completed across DLPFC",
+            "Geometric distortion / over-split (k=9) or lost (k=5)",
         ),
     ]
 
@@ -680,33 +703,34 @@ def build_figure2() -> None:
                 fontweight="bold" if grp_col == COBALT else "normal",
                 ha="center", va="top",
             )
-        # Group 2-line footer callout placed tightly (~3.0 mm) beneath k = 7 · ARI
+        # Single-line summary callout beneath k = 7 · ARI
         text_mm(
-            fig, x_start + grp_w / 2.0, MAP_Y + MAP_H + 3.8, footer_note,
+            fig, x_start + grp_w / 2.0, MAP_Y + MAP_H + 4.2, footer_note,
             fontsize=5.4, color=grp_col, ha="center", va="top",
             fontweight="bold" if grp_col == COBALT else "normal",
-            linespacing=1.18,
         )
 
-    # Compact 2-row x 4-column horizontal layer color legend directly beneath Ground Truth map
+    # Compact 2-row horizontal layer color legend directly beneath Ground Truth map (including Unannotated)
     leg_items = [
-        (0, "L1"), (1, "L2"), (2, "L3"), (3, "L4"),
-        (4, "L5"), (5, "L6"), (6, "WM"), (7, "k>7"),
+        (0, "L1"), (1, "L2"), (2, "L3"), (3, "L4"), (4, "L5"),
+        (5, "L6"), (6, "WM"), (7, "k>7"), (-1, "NA"),
     ]
     for k_i, (idx_code, l_name) in enumerate(leg_items):
-        row_i = k_i // 4
-        col_i = k_i % 4
-        lx = 2.6 + col_i * 5.6
-        ly = MAP_Y + MAP_H + 3.8 + row_i * 2.8
+        row_i = 0 if k_i < 5 else 1
+        col_i = k_i if k_i < 5 else (k_i - 5)
+        lx = 2.2 + col_i * 4.6
+        ly = MAP_Y + MAP_H + 4.0 + row_i * 2.7
         fig.add_artist(
             Rectangle(
                 (lx / fw, 1 - (ly + 1.5) / fh),
-                1.6 / fw, 1.5 / fh,
-                transform=fig.transFigure, fc=LAYER_COLORS[idx_code], ec="none",
+                1.5 / fw, 1.45 / fh,
+                transform=fig.transFigure, fc=LAYER_COLORS[idx_code],
+                ec="#BDBDBD" if idx_code == -1 else "none",
+                lw=0.35 if idx_code == -1 else 0,
             )
         )
         text_mm(
-            fig, lx + 1.9, ly + 0.75, l_name,
+            fig, lx + 1.75, ly + 0.72, l_name,
             fontsize=5.0, color=INK, va="center", ha="left",
         )
 
@@ -726,11 +750,11 @@ def build_figure2() -> None:
         ("Qwen3.8 27B\n(single tool call)", qwen_sum["systems"]["chatspatial_single"]["method_counts"]),
     ]
     method_order = [
-        ("spagcn", "SpaGCN (schema default)", COBALT),
-        ("stagate", "STAGATE", "#5B8EC4"),
-        ("graphst", "GraphST", "#9CC0E3"),
-        ("banksy", "BANKSY", TEAL),
-        ("leiden", "Leiden (non-spatial)", "#D99B82"),
+        ("spagcn", "SpaGCN (default)", NAVY_METHOD),
+        ("stagate", "STAGATE", TEAL),
+        ("graphst", "GraphST", GOLD),
+        ("banksy", "BANKSY", RUST),
+        ("leiden", "Leiden", GREY_METHOD),
         ("none", "No domain call", GREY_LIGHT),
     ]
 
@@ -749,7 +773,7 @@ def build_figure2() -> None:
                 color=col, edgecolor="white", linewidth=0.5, zorder=3,
             )
             if pct >= 4.5:
-                txt_col = "white" if m_key in ("spagcn", "stagate", "banksy") else INK
+                txt_col = "white" if m_key in ("spagcn", "stagate", "banksy", "leiden") else INK
                 ax_d.text(
                     left + pct / 2.0, yi, f"{c}",
                     ha="center", va="center", fontsize=5.3,
@@ -771,14 +795,14 @@ def build_figure2() -> None:
     ax_d.invert_yaxis()
     ax_d.set_xlim(0, 100)
     ax_d.set_xticks([0, 25, 50, 75, 100])
-    ax_d.set_xlabel("Share of 120 DLPFC runs (% ; run count inside bar)")
+    ax_d.set_xlabel("Share of 120 DLPFC runs (%; run count inside bar)")
     finish_axis(ax_d)
     ax_d.tick_params(axis="y", length=0, pad=2.5)
 
     handles_d = [
-        Patch(facecolor=col, edgecolor="white", linewidth=0.4, label=m_disp)
+        Patch(facecolor=col, edgecolor="#BDBDBD" if m_key == "none" else "white",
+              linewidth=0.4, label=m_disp)
         for m_key, m_disp, col in method_order
-        if m_key != "none"
     ]
     ax_d.legend(
         handles=handles_d, loc="lower left", bbox_to_anchor=(-0.06, 1.02),
@@ -867,6 +891,7 @@ def build_figure2() -> None:
     ax_e.set_ylim(0, 1.15)
     ax_e.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax_e.set_yticklabels(["0", "0.25", "0.50", "0.75", "1.00"])
+    ax_e.spines["left"].set_bounds(0, 1.0)
     ax_e.set_ylabel("Cross-model concordance")
     finish_axis(ax_e)
     ax_e.tick_params(axis="x", length=0)
@@ -893,10 +918,22 @@ def build_figure2() -> None:
         )
         text_mm(fig, kx + 3.1, ky, label, fontsize=5.3, color=INK, va="center", ha="left")
 
-    # ── Panel letters ───────────────────────────────────────────────
-    panel_letters(fig, [(ax_a, "a", 0), (ax_b, "b", 0)], 4.2)
-    panel_letters(fig, [(ax_c, "c", -2.5)], R2_Y - 0.5)
-    panel_letters(fig, [(ax_d, "d", 0), (ax_e, "e", 0)], R3_Y - 4.8)
+    # ── Panel letters (aligned left-column plumb line at x = 2.0 mm) ──
+    for lx_mm, ly_mm, letter in [
+        (2.0, 4.2, "a"),
+        (114.0, 4.2, "b"),
+        (2.0, R2_Y - 0.5, "c"),
+        (2.0, R3_Y - 4.8, "d"),
+        (100.5, R3_Y - 4.8, "e"),
+    ]:
+        fig.text(
+            lx_mm / fw,
+            1 - ly_mm / fh,
+            letter,
+            **{**PANEL_LABEL_FONT, "color": INK},
+            va="baseline",
+            ha="left",
+        )
 
     sizes = [
         t.get_fontsize() for t in fig.findobj(plt.Text)

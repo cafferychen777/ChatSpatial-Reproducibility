@@ -50,10 +50,10 @@ W, H = 1800, 1220
 VW, VH = W + 2 * PAD_X, H + 2 * PAD_Y
 PT = VW / (180 / 25.4 * 72)        # units per pt at 180 mm full print width
 F_LET, F_TITLE, F_HEAD, F_BODY, F_SMALL, F_MICRO = (
-    8.2 * PT, 7.1 * PT, 6.6 * PT, 6.1 * PT, 5.7 * PT, 5.3 * PT
+    8.0 * PT, 7.0 * PT, 6.5 * PT, 6.0 * PT, 5.6 * PT, 5.2 * PT
 )
 SW_BOX, SW_ACC, SW_ICON, SW_ARROW, SW_THIN = 1.4, 1.8, 2.0, 1.8, 1.4
-MONO = "Menlo, monospace"
+MONO = "Courier New, Courier, monospace"
 
 METHOD_COLORS = {
     "SpaGCN": "#2E4A6B",
@@ -195,17 +195,17 @@ def ic_clipboard(x, y, s=1.0, c=COBALT):
 
 
 def ic_dual_runtime(x, y, s=1.0):
-    """Vivid dual-language (Py / R) + atomic state cylinder icon for C3."""
+    """Dual-language (Py / R) runtime icon for C3."""
     g_open(x, y, s)
     # Left badge (Py)
-    rect(0, 6, 26, 22, stroke=COBALT, fill=ACCENT_FILL, sw=1.5 / s, rx=5)
-    text(13, 21, "Py", size=11.5, weight="bold", fill=COBALT, anchor="middle")
+    rect(-2, 4, 29, 25, stroke=COBALT, fill=ACCENT_FILL, sw=1.5 / s, rx=5)
+    text(12.5, 21.5, "Py", size=4.6 * PT, weight="bold", fill=COBALT, anchor="middle")
     # Right badge (R)
-    rect(34, 6, 26, 22, stroke=COBALT_MID, fill="#FFFFFF", sw=1.5 / s, rx=5)
-    text(47, 21, "R", size=11.5, weight="bold", fill=NAVY, anchor="middle")
+    rect(33, 4, 29, 25, stroke=COBALT_MID, fill="#FFFFFF", sw=1.5 / s, rx=5)
+    text(47.5, 21.5, "R", size=4.6 * PT, weight="bold", fill=NAVY, anchor="middle")
     # Connecting bridge + central state node
-    path("M26 17H34", stroke=COBALT, sw=1.8 / s)
-    circle(30, 17, 3.2, stroke="#FFFFFF", fill=COBALT, sw=1.0 / s)
+    path("M27 16.5H33", stroke=COBALT, sw=1.8 / s)
+    circle(30, 16.5, 3.0, stroke="#FFFFFF", fill=COBALT, sw=1.0 / s)
     g_close()
 
 
@@ -516,8 +516,8 @@ text(mid(C5), BT + 137, "without LLM", size=5.9 * PT, fill=INK_SOFT, anchor="mid
 BLY = 412
 badge(C1[0] + 12, BLY - 7, 1)
 lines(C1[0] + 32, BLY, ["Typed interface constrains", "method and parameters"], size=F_BODY, lh=25, fill=INK)
-badge(C2[0] + 54, BLY - 7, 2)
-lines(C2[0] + 74, BLY, ["Tool layer verifies", "data preconditions"], size=F_BODY, lh=25, fill=INK)
+badge(C2[0] + 38, BLY - 7, 2)
+lines(C2[0] + 58, BLY, ["Tool layer validates schema", "and data preconditions"], size=F_BODY, lh=25, fill=INK)
 
 # recorded calls re-execute without any LLM (no badge: not one of the three properties)
 ic_container(C4[0] + 12 - 13, BLY - 7 - 13, 0.65, COBALT)
@@ -582,8 +582,8 @@ text(cx0 + 14, fy2, "n_domains", size=5.6 * PT, mono=True, weight="bold", fill=I
 text(cx0 + cw - 14, fy2, "integer, 1 to 50", size=5.2 * PT, fill=INK_SOFT, anchor="end")
 sx0, sx1, sy_ = cx0 + 34, cx0 + cw - 38, fy2 + 21
 add(f'<rect x="{sx0}" y="{sy_ - 3.5}" width="{sx1 - sx0}" height="7" rx="3.5" fill="{TRACK_FILL}"/>')
-add(f'<rect x="{sx0}" y="{sy_ - 3.5}" width="{(sx1 - sx0) * 0.24:.1f}" height="7" rx="3.5" fill="{COBALT_MID}"/>')
-circle(sx0 + (sx1 - sx0) * 0.24, sy_, 5.8, stroke="#FFFFFF", fill=COBALT, sw=1.4)
+add(f'<rect x="{sx0}" y="{sy_ - 3.5}" width="{(sx1 - sx0) * 0.14:.1f}" height="7" rx="3.5" fill="{COBALT_MID}"/>')
+circle(sx0 + (sx1 - sx0) * 0.14, sy_, 5.8, stroke="#FFFFFF", fill=COBALT, sw=1.4)
 text(cx0 + 14, sy_ + 5, "1", size=5.2 * PT, fill=INK_SOFT)
 text(cx0 + cw - 14, sy_ + 5, "50", size=5.2 * PT, fill=INK_SOFT, anchor="end")
 
@@ -591,12 +591,12 @@ text(cx0 + cw - 14, sy_ + 5, "50", size=5.2 * PT, fill=INK_SOFT, anchor="end")
 fy3 = fy2 + 64
 add(f'<path d="M{cx0 + 14} {fy3 - 20}H{cx0 + cw - 14}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.0"/>')
 text(cx0 + 14, fy3, "resolution", size=5.5 * PT, mono=True, weight="bold", fill=INK)
-text(cx0 + cw - 14, fy3, "continuous, 0 to 5.0", size=5.1 * PT, fill=INK_SOFT, anchor="end")
+text(cx0 + cw - 14, fy3, "float, >0 to 5.0", size=5.2 * PT, fill=INK_SOFT, anchor="end")
 sy2_ = fy3 + 21
 add(f'<rect x="{sx0}" y="{sy2_ - 3.5}" width="{sx1 - sx0}" height="7" rx="3.5" fill="{TRACK_FILL}"/>')
 add(f'<rect x="{sx0}" y="{sy2_ - 3.5}" width="{(sx1 - sx0) * 0.20:.1f}" height="7" rx="3.5" fill="{COBALT_MID}"/>')
 circle(sx0 + (sx1 - sx0) * 0.20, sy2_, 5.8, stroke="#FFFFFF", fill=COBALT, sw=1.4)
-text(cx0 + 14, sy2_ + 5, "0", size=5.2 * PT, fill=INK_SOFT)
+text(cx0 + 11, sy2_ + 5, ">0", size=5.1 * PT, fill=INK_SOFT)
 text(cx0 + cw - 14, sy2_ + 5, "5.0", size=5.2 * PT, fill=INK_SOFT, anchor="end")
 
 # 4. refine_domains (boolean toggle pills!)
@@ -608,7 +608,7 @@ pill(cx0 + cw - 122, fy4 - 10, 52, 23, "true", stroke=COBALT, fill=ACCENT_FILL, 
 pill(cx0 + cw - 64, fy4 - 10, 52, 23, "false", stroke=NEUTRAL_LIGHT, fill="#FFFFFF", text_fill=INK_SOFT,
      size=5.1 * PT, mono=False)
 
-# Proportional Waffle Chart: horizontal 3x10 grid per method (1 dot = 30 configurations, max 30 dots = 900)
+# Proportional Waffle Chart: horizontal 3x10 grid per method (1 dot ≈ 30 configurations, max 30 dots = 900)
 N_CONF = {"SpaGCN": 210, "STAGATE": 210, "GraphST": 504, "BANKSY": 900, "Leiden": 450, "Louvain": 450}
 assert sum(N_CONF.values()) == 2724
 assert N_CONF == dict(zip(FIG1B_CONF["method"], FIG1B_CONF["configurations_per_section"]))
@@ -618,7 +618,7 @@ rect(LX0, cy0, LX1 - LX0, ch, stroke=EDGE, fill="#FFFFFF", sw=SW_BOX, rx=8, shad
 top_band(LX0, cy0, LX1 - LX0, 42, CARD_BG, rx=8)
 add(f'<path d="M{LX0} {cy0 + 42}H{LX1}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.2"/>')
 text(mid((LX0, LX1)), cy0 + 28, "Valid configuration grid", size=F_BODY, weight="bold", anchor="middle")
-text(mid((LX0, LX1)), cy0 + 62, "1 dot = 30 configurations", size=5.2 * PT, fill=INK_SOFT, anchor="middle")
+text(mid((LX0, LX1)), cy0 + 62, "1 dot \u2248 30 configurations", size=5.2 * PT, fill=INK_SOFT, anchor="middle")
 
 ROW_Y0, ROW_STEP = cy0 + 91, 38.5
 DOT_X0, DOT_DX, DOT_DY, DOT_R = LX0 + 114, 9.6, 7.2, 2.85
@@ -626,7 +626,7 @@ for m, (meth, n) in enumerate(N_CONF.items()):
     ry_ = ROW_Y0 + m * ROW_STEP
     text(LX0 + 12, ry_ + 5, meth, size=5.3 * PT, weight="bold", fill=INK)
     nd = round(n / PER_DOT)
-    # Proportional waffle dots (10 columns x 3 rows, filled column-by-column left to right; 1 dot = 30 configs)
+    # Proportional waffle dots (10 columns x 3 rows, filled column-by-column left to right; 1 dot ≈ 30 configs)
     for d in range(nd):
         col_i, row_i = divmod(d, 3)
         dcx = DOT_X0 + col_i * DOT_DX
@@ -637,7 +637,7 @@ for m, (meth, n) in enumerate(N_CONF.items()):
 add(f'<path d="M{LX0 + 12} {cy0 + 314}H{LX1 - 12}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.0"/>')
 arrow(f"M{cx0 + cw} {cy0 + ch / 2}H{LX0 - 2}", color=COBALT)
 text(mid((LX0, LX1)), cy0 + 340, "2,724 configurations", size=5.8 * PT, weight="bold", anchor="middle", fill=INK)
-text(mid((LX0, LX1)), cy0 + 363, "per section across 6 methods", size=5.3 * PT, anchor="middle", fill=INK_SOFT)
+text(mid((LX0, LX1)), cy0 + 363, "per section · 6 spatial methods", size=5.1 * PT, anchor="middle", fill=INK_SOFT)
 
 # badge 3
 B3Y = cy0 + ch + 40
@@ -662,9 +662,9 @@ text(14, PB_Y + 20.5, "398 constrained (83.1%)", size=5.7 * PT, fill="#FFFFFF", 
 text(right_mid_x, PB_Y + 20.5, "81 IDs", size=5.3 * PT, fill=INK, weight="bold", anchor="middle")
 add('</g>')
 
-# ------------------------------------------------------------------- panel c (678-1210)
+# ------------------------------------------------------------------- panel c (672-1214)
 add('<g id="panel_c">')
-PC = (678, 1210)
+PC = (666, 1222)
 panel_header(PC[0], TY, "c", ["One recorded workflow", "across Python and R"])
 XC = mid(PC)
 GAP_C = 28
@@ -680,7 +680,7 @@ SV = (PC[0], CL[1] + CL[3] + GAP_C, PC[1] - PC[0], 54)
 rect(*SV, stroke=COBALT_DARK, fill=COBALT, sw=SW_ACC, rx=8, shadow=True)
 text(XC, SV[1] + 35, "ChatSpatial server", size=F_HEAD, weight="bold", fill="#FFFFFF", anchor="middle")
 # environments (equal vertical gaps above and below!)
-EW = 240
+EW = 250
 PX = (PC[0], PC[0] + EW)
 RX = (PC[1] - EW, PC[1])
 RR = (PC[0], CY1 - 54, PC[1] - PC[0], 54)
@@ -698,13 +698,13 @@ def env_card(col, title, state_obj, routes, pkgs):
     text(mid(col), EY + 26, title, size=F_BODY, weight="bold", anchor="middle")
     add(f'<path d="M{x0} {EY + 38}H{x1}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.2"/>')
     # Multi-scale expression-routing box (bridged by rpy2)
-    rect(x0 + 6, EY + 43, w - 12, 106, stroke=COBALT, fill=ACCENT_FILL, sw=1.4, rx=6)
-    text(mid(col), EY + 63, state_obj, size=4.65 * PT, weight="bold", fill=COBALT, anchor="middle")
-    add(f'<path d="M{x0 + 12} {EY + 71}H{x1 - 12}" stroke="{COBALT_LIGHT}" stroke-width="1.0"/>')
+    rect(x0 + 5, EY + 43, w - 10, 106, stroke=COBALT, fill=ACCENT_FILL, sw=1.4, rx=6)
+    text(mid(col), EY + 63, state_obj, size=5.1 * PT, weight="bold", fill=COBALT, anchor="middle")
+    add(f'<path d="M{x0 + 11} {EY + 71}H{x1 - 11}" stroke="{COBALT_LIGHT}" stroke-width="1.0"/>')
     for r_i, (lhs, rhs) in enumerate(routes):
         ry_ = EY + 91 + r_i * 23.5
-        text(x0 + 11, ry_, lhs, size=4.55 * PT, weight="bold", fill=NAVY, mono=True)
-        text(x1 - 11, ry_, f"→ {rhs}", size=4.55 * PT, weight="bold", fill=INK, anchor="end")
+        text(x0 + 6, ry_, f"{lhs} →", size=5.02 * PT, weight="bold", fill=NAVY)
+        text(x1 - 6, ry_, rhs, size=5.02 * PT, weight="bold", fill=INK, anchor="end")
     # 6 package pills (3 rows x 2 columns) below expression-routing box
     pw = (w - 22) / 2
     for idx, pkg in enumerate(pkgs):
@@ -714,18 +714,18 @@ def env_card(col, title, state_obj, routes, pkgs):
         pill(px_, py_, pw, 25, pkg, stroke=NEUTRAL_LIGHT, fill=CARD_BG, text_fill=INK, size=5.3 * PT, bold=True)
 
 
-env_card(PX, "Python runtime", "AnnData · Multi-scale state",
+env_card(PX, "Python runtime", "AnnData · Multi-scale",
          [("counts", "Deconv · SVG"), ("log1p", "Markers · CCC"), ("Pearson", "PCA · Moran's I")],
          ["Scanpy", "Squidpy", "STAGATE", "GraphST", "scVelo", "CellRank"])
-env_card(RX, "R runtime", "Seurat / SCE · Assay state",
-         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("counts", "SPARK-X · SVG")],
+env_card(RX, "R runtime", "Seurat / SCE · Assays",
+         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("Pearson", "sctransform")],
          ["Seurat", "CellChat", "CARD", "RCTD", "SPARK-X", "SPOTlight"])
 
 # rpy2: two-way link directly between AnnData and Seurat/SCE state boxes!
 BRY = EY + 95
 arrow(f"M{PX[1] + 2} {BRY}H{RX[0] - 2}", color=COBALT, both=True)
-pill(XC - 21, BRY - 28, 42, 20, "rpy2", stroke=COBALT_LIGHT, fill="#FFFFFF",
-     text_fill=COBALT, size=5.0 * PT, mono=True, bold=True)
+pill(XC - 22, BRY - 30, 44, 21, "rpy2", stroke=COBALT_LIGHT, fill="#FFFFFF",
+     text_fill=COBALT, size=5.1 * PT, mono=True, bold=True)
 
 # run record strip; each environment records its own calls
 arrow(f"M{mid(PX)} {EY + EH}V{RR[1] - 2}", color=COBALT)
@@ -739,7 +739,7 @@ add('</g>')
 # ------------------------------------------------------------------- panel d (1250-1800)
 add('<g id="panel_d">')
 PD = (1250, 1800)
-panel_header(PD[0], TY, "d", ["67 methods in 13 categories"], sub="exposed via 21 typed tools")
+panel_header(PD[0], TY, "d", ["67 methods in 13 categories", "exposed via 21 typed tools"])
 cats = [
     ("Spatial statistics", 13), ("Deconvolution", 8), ("Cell type annotation", 8),
     ("Spatial domain identification", 7), ("Differential expression", 6), ("Enrichment analysis", 5),

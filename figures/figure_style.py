@@ -260,27 +260,28 @@ COBALT_MID = "#6E97C4"
 COBALT_LIGHT = "#C9DAEC"
 RUST = "#B4513A"
 
-# ── systems (Fig. 2) ──
+# ── systems (Fig. 2 & Supp Fig. 2) ──
 SYSTEM_COLORS = {
     "ChatSpatial agent": COBALT,
-    "ChatSpatial single call": COBALT,   # same hue, drawn hollow
+    "ChatSpatial single call": COBALT_MID,
+    "ChatSpatial": COBALT,
     "STAgent": RUST,
     "SpatialAgent": "#6B6B6B",
 }
 SYSTEM_FILL = {  # face colour of markers / bars
     "ChatSpatial agent": COBALT,
-    "ChatSpatial single call": "#FFFFFF",
+    "ChatSpatial single call": COBALT_MID,
     "STAgent": RUST,
     "SpatialAgent": "#6B6B6B",
 }
-SYSTEM_MARKERS = {"ChatSpatial agent": "o", "ChatSpatial single call": "o",
+SYSTEM_MARKERS = {"ChatSpatial agent": "o", "ChatSpatial single call": "D",
                   "STAgent": "s", "SpatialAgent": "^"}
 
 # ── schema levels: single-hue cobalt ramp (full schema = ChatSpatial's own setting) ──
-SCHEMA_COLORS = {"Full": COBALT, "Bare": COBALT_MID, "None": COBALT_LIGHT}
+SCHEMA_COLORS = {"Full": COBALT, "Bare": COBALT_MID, "None": COBALT_LIGHT, "No schema": COBALT_LIGHT, "Minimal": COBALT_LIGHT}
 
 # ── LLMs in the ablation ──
-MODEL_COLORS = {"Claude Haiku 4.5": "#1A1A1A", "Gemini 2.5 Flash": "#7A7A7A", "GPT-5.4": "#B5B5B5"}
+MODEL_COLORS = {"Claude Haiku 4.5": "#1A1A1A", "Gemini 2.5 Flash": "#6E6E6E", "GPT-5.4": "#969696"}
 MODEL_MARKERS = {"Claude Haiku 4.5": "s", "Gemini 2.5 Flash": "o", "GPT-5.4": "D"}
 
 # ── backend access (Fig. 3) ──

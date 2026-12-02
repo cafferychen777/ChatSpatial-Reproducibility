@@ -127,12 +127,17 @@ def marker_key(fig: plt.Figure, x_in: float, y_in: float, items, fs: float = 6.1
     for kw, label in items:
         fig.add_artist(mpl.lines.Line2D([(x_in + 0.04) / W], [y_in / H], transform=fig.transFigure,
                                         ls="none", **kw))
-        base, _, sup = label.partition("^")   # manual superscript keeps it at >= 5 pt
+        base, _, sup_full = label.partition("^")   # manual superscript keeps it at >= 5 pt
         fig.text((x_in + 0.11) / W, y_in / H, base, fontsize=fs, va="center", ha="left", color=INK)
         x_in += 0.11 + text_width_in(fig, base, fs)
-        if sup:
+        if sup_full:
+            sup, sep, tail = sup_full.partition(")")
             fig.text((x_in + 0.002) / W, (y_in + 0.028) / H, sup, fontsize=5.2, va="center", ha="left", color=INK)
             x_in += 0.002 + text_width_in(fig, sup, 5.2)
+            if sep:
+                rest = sep + tail
+                fig.text((x_in + 0.003) / W, y_in / H, rest, fontsize=fs, va="center", ha="left", color=INK)
+                x_in += 0.003 + text_width_in(fig, rest, fs)
         x_in += gap
 
 
@@ -191,8 +196,8 @@ def main() -> None:
         r = sub.loc[key]
         c = access_color(key)
         ax.plot([r.completed_lo, r.completed_hi], [y, y], color=c, lw=CI_LW, solid_capstyle="round", zorder=2)
-        ax.plot(r.tool_correct, y, "D", mfc="white", mec=COBALT, ms=5.6, mew=0.95, zorder=3, clip_on=False)
-        ax.plot(r.completed, y, "o", color=c, ms=3.5, mec="white", mew=0.35, zorder=4)
+        ax.plot(r.tool_correct, y, "D", mfc="white", mec=COBALT, ms=6.0, mew=0.95, zorder=3, clip_on=False)
+        ax.plot(r.completed, y, "o", color=c, ms=3.4, mec="white", mew=0.35, zorder=4)
         rows_a.append(
             {
                 "backend": name,
@@ -218,9 +223,12 @@ def main() -> None:
     for (key, name), y in zip(BACKENDS, ROW_Y):
         r = inv.loc[key]
         c = access_color(key)
-        ax.plot([r.lo, r.hi], [y, y], color=c, lw=CI_LW, solid_capstyle="round")
-        ax.plot(r.modal_share, y, "o", color=c, ms=MS, mec="white", mew=0.4, zorder=3)
-        ax.plot(r.pass_k, y, "x", color=INK, ms=4.8, mew=0.9, zorder=4)
+        overlap = abs(float(r.modal_share) - float(r.pass_k)) < 0.025
+        dy_o = -0.14 if overlap else 0.0
+        dy_x = 0.14 if overlap else 0.0
+        ax.plot([r.lo, r.hi], [y + dy_o, y + dy_o], color=c, lw=CI_LW, solid_capstyle="round")
+        ax.plot(r.modal_share, y + dy_o, "o", color=c, ms=MS, mec="white", mew=0.4, zorder=3, clip_on=False)
+        ax.plot(r.pass_k, y + dy_x, "x", color=INK, ms=4.8, mew=0.9, zorder=4, clip_on=False)
         rows_e.append(
             {
                 "backend": name,
@@ -251,27 +259,30 @@ def main() -> None:
         "bias_traj": "cellrank",
     }
     rows_f = []
-    seg = {}
     for (key, name), y in zip(BACKENDS, ROW_Y):
         sub_b = bias[bias.label == key]
         method_cols = [c for c in sub_b.columns if c not in ("prompt_id", "label")]
         total = sub_b[method_cols].to_numpy().sum()
-        omitted = sub_b["(omitted)"].sum() / total
-        invalid = sub_b["NO_VALID_CALL"].sum() / total if "NO_VALID_CALL" in sub_b else 0.0
-        default_named = (
+        n_omitted = int(sub_b["(omitted)"].sum())
+        n_invalid = int(sub_b["NO_VALID_CALL"].sum()) if "NO_VALID_CALL" in sub_b else 0
+        n_default_named = int(
             sum(
                 sub_b.loc[sub_b.prompt_id == pid, schema_default[pid]].sum()
                 for pid in schema_default
                 if schema_default[pid] in sub_b.columns
             )
-            / total
         )
-        other = 1.0 - omitted - invalid - default_named
+        n_other = int(total) - n_omitted - n_invalid - n_default_named
+        omitted = n_omitted / total
+        invalid = n_invalid / total
+        default_named = n_default_named / total
+        other = n_other / total
         left = 0.0
         for share, cls in ((omitted, "Left to default"), (default_named, "Default named"),
                            (other, "Other method"), (invalid, "No valid call")):
-            ax.barh(y, share, left=left, color=CHOICE_COLORS[cls], height=0.72, lw=0, zorder=2)
-            seg[(name, cls)] = (left, share)
+            if share > 0:
+                ax.barh(y, share, left=left, color=CHOICE_COLORS[cls], height=0.72,
+                        edgecolor="white", lw=0.35, zorder=2)
             left += share
         rows_f.append(
             {
@@ -288,17 +299,6 @@ def main() -> None:
     ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
     ax.set_xticklabels(["0", "0.25", "0.5", "0.75", "1"])
     ax.set_xlabel("Share of open-ended requests")
-    for name, cls, tc in (("Claude Sonnet 5.5", "Left to default", "white"),
-                          ("GPT-6 Sol", "Default named", INK),
-                          ("Gemma 4 12B", "Other method", INK)):
-        x0, w = seg[(name, cls)]
-        y = ROW_Y[[n for _, n in BACKENDS].index(name)]
-        ax.text(x0 + w / 2, y, cls, ha="center", va="center", fontsize=5.8, color=tc, zorder=3)
-    x0, w = seg[("Qwen3.8 27B", "No valid call")]
-    ax.annotate("No valid call", xy=(x0 + w / 2, ROW_Y[-1] + 0.36), xytext=(x0 + w / 2 - 0.04, ROW_Y[-1] + 0.72),
-                ha="right", va="center", fontsize=5.6, color=CHOICE_COLORS["No valid call"],
-                arrowprops=dict(arrowstyle="-", lw=0.6, color=CHOICE_COLORS["No valid call"],
-                                shrinkA=0, shrinkB=0, connectionstyle="angle,angleA=0,angleB=90,rad=0"))
     pd.DataFrame(rows_f).to_csv(SOURCE_DIR / "Fig3f_method_choice.csv", index=False)
 
     # =========================================================================
@@ -315,18 +315,23 @@ def main() -> None:
         first = xpos
         for mech in ("json", "native"):
             cell = main_trials[(main_trials["info"] == info) & (main_trials.mechanism == mech)]
+            n_trials = len(cell)
             sil_mask = cell.silent_failure.astype(bool)
-            sil = sil_mask.mean()
-            comp = (cell.completed.astype(bool) & ~sil_mask).mean()
-            exp = (cell.explicit_failure.astype(bool) & ~sil_mask).mean()
-            other = max(0.0, 1.0 - comp - sil - exp)
+            n_sil = int(sil_mask.sum())
+            n_comp = int((cell.completed.astype(bool) & ~sil_mask).sum())
+            n_exp = int((cell.explicit_failure.astype(bool) & ~sil_mask).sum())
+            n_other = n_trials - n_comp - n_exp - n_sil
+            comp = n_comp / n_trials
+            exp = n_exp / n_trials
+            other = n_other / n_trials
+            sil = n_sil / n_trials
             bottom = 0.0
             for share, cls in ((comp, "Completed"), (exp, "Explicit error"), (other, "Not executed"),
                                (sil, "Silent failure")):
-                ax.bar(xpos, share, bottom=bottom, color=OUTCOME_COLORS[cls], width=bw, lw=0)
+                if share > 0:
+                    ax.bar(xpos, share, bottom=bottom, color=OUTCOME_COLORS[cls], width=bw,
+                           edgecolor="white", lw=0.3)
                 bottom += share
-            n_other = int(round(other * len(cell)))
-            n_sil = int(cell.silent_failure.sum())
             counts.append((xpos, n_other, n_sil))
             xs.append(xpos)
             xticks.append(MECH_NAME[mech])
@@ -334,7 +339,7 @@ def main() -> None:
                 {
                     "information": info,
                     "mechanism": mech,
-                    "n_trials": len(cell),
+                    "n_trials": n_trials,
                     "completed_without_silent_failure": comp,
                     "explicit_failure": exp,
                     "not_executed": other,
@@ -348,7 +353,7 @@ def main() -> None:
         xpos += 0.65
     x_last = xs[-1]
     ax.set_xticks(xs)
-    ax.set_xticklabels(xticks, fontsize=5.0)
+    ax.set_xticklabels(xticks, fontsize=5.3)
     ax.tick_params(axis="x", length=0, pad=2)
     ax.set_xlim(xs[0] - 0.55, x_last + 0.55)
     ax.spines["bottom"].set_visible(False)
@@ -402,28 +407,28 @@ def main() -> None:
     ax.set_ylim(arm_y["neutral_swap"] + 0.65, -0.55)
     ax.tick_params(axis="y", length=0, pad=4)
     ax.spines["left"].set_bounds(arm_y["neutral_swap"] + 0.42, -0.38)
-    ax.set_xlim(-0.005, 0.35)
-    ax.set_xticks([0, 0.1, 0.2, 0.35])
-    ax.set_xticklabels(["0", "0.1", "0.2", "0.35"])
-    ax.spines["bottom"].set_bounds(0, 0.35)
+    ax.set_xlim(-0.005, 0.325)
+    ax.set_xticks([0, 0.1, 0.2, 0.3])
+    ax.set_xticklabels(["0", "0.1", "0.2", "0.3"])
+    ax.spines["bottom"].set_bounds(0, 0.3)
     ax.set_xlabel("Share of selections following\nthe moved description")
 
     # Schematic callout box in the open upper-right region of ax_e explaining swapped descriptions vs. intact schema
     schem_box = FancyBboxPatch(
-        (0.285, 0.46), 0.705, 0.49,
+        (0.240, 0.46), 0.755, 0.49,
         boxstyle="round,pad=0.016,rounding_size=0.03",
         transform=ax.transAxes,
         facecolor="#F3F7FC", edgecolor="#6E97C4", lw=0.75, zorder=4, clip_on=False
     )
     ax.add_patch(schem_box)
-    ax.text(0.638, 0.915, "Description-swap test", transform=ax.transAxes,
+    ax.text(0.618, 0.915, "Description-swap test", transform=ax.transAxes,
             ha="center", va="top", fontsize=5.2, fontweight="bold", color=COBALT, zorder=5)
-    ax.text(0.308, 0.745, "Text swapped: A $\\leftrightarrow$ B", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.0, color="#B4513A", fontweight="bold", zorder=5)
-    ax.text(0.308, 0.610, "Typed schema: kept intact", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.0, color=COBALT, fontweight="bold", zorder=5)
-    ax.text(0.308, 0.485, "$\\rightarrow$ 99.2% follow schema (top)", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.0, color=INK, fontweight="bold", zorder=5)
+    ax.text(0.264, 0.745, "Text swapped: A $\\leftrightarrow$ B", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.1, color="#B4513A", fontweight="bold", zorder=5)
+    ax.text(0.264, 0.610, "Typed schema: kept intact", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.1, color=COBALT, fontweight="bold", zorder=5)
+    ax.text(0.264, 0.485, "$\\rightarrow$ 99.2% follow schema (634/639)", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.05, color=INK, fontweight="bold", zorder=5)
 
     pd.DataFrame(rows_d).to_csv(SOURCE_DIR / "Fig3d_description_ablation.csv", index=False)
 
@@ -458,9 +463,7 @@ def main() -> None:
                 ax.text(x, n_viol_exec + 0.7, str(n_viol_exec), ha="center", va="bottom",
                         fontsize=6.0, color=INK, fontweight="bold" if n_viol_exec >= 10 else "normal")
     ax.set_xticks(range(len(PROBE_RUNS)))
-    ax.set_xticklabels([l.replace(" ", "\n", 1) for l, _, _ in PROBE_RUNS], fontsize=5.9)
-    for t, (_, kind, _) in zip(ax.get_xticklabels(), PROBE_RUNS):
-        t.set_color(ACCESS_COLORS["Commercial"] if kind == "commercial" else ACCESS_COLORS["Open-weight"])
+    ax.set_xticklabels([l.replace(" ", "\n", 1) for l, _, _ in PROBE_RUNS], fontsize=5.9, color=INK)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.set_xlim(-0.55, len(PROBE_RUNS) - 0.45)
     ax.set_ylim(0, 44)
@@ -479,21 +482,21 @@ def main() -> None:
     ax.text(0.50, 0.933, "ChatSpatial: 0/120 violated", transform=ax.transAxes,
             ha="center", va="center", fontsize=6.0, color=COBALT, fontweight="bold", zorder=5)
 
-    # Swatch + label for ChatSpatial (0 executed) + dagger note, STAgent, and SpatialAgent
+    # Swatch + label for ChatSpatial + dagger note, STAgent, and SpatialAgent
     ax.plot([0.058], [0.800], "s", ms=4.5, color=COBALT, transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.800, "ChatSpatial (0/120 executed)", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.0, color=COBALT, fontweight="bold")
-    ax.text(0.105, 0.735, "\u20203 & 1: valid fallback (omitted in reply)", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.0, color=COBALT, fontstyle="italic")
-    ax.plot([0.058], [0.660], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["STAgent"], transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.660, "STAgent", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.1, color=PROBE_SYSTEM_COLORS["STAgent"], fontweight="bold")
-    ax.plot([0.058], [0.585], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["SpatialAgent"], transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.585, "SpatialAgent", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.1, color=PROBE_SYSTEM_COLORS["SpatialAgent"], fontweight="bold")
+    ax.text(0.105, 0.800, "ChatSpatial", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.2, color=COBALT, fontweight="bold")
+    ax.text(0.042, 0.732, "\u2020Valid fallback, omitted in reply (3, 1)", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.05, color=INK_SOFT, fontstyle="italic")
+    ax.plot([0.058], [0.658], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["STAgent"], transform=ax.transAxes, clip_on=False)
+    ax.text(0.105, 0.658, "STAgent", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.2, color=PROBE_SYSTEM_COLORS["STAgent"], fontweight="bold")
+    ax.plot([0.058], [0.583], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["SpatialAgent"], transform=ax.transAxes, clip_on=False)
+    ax.text(0.105, 0.583, "SpatialAgent", transform=ax.transAxes,
+            ha="left", va="center", fontsize=5.2, color=PROBE_SYSTEM_COLORS["SpatialAgent"], fontweight="bold")
     pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig3c_probes.csv", index=False)
 
-    # ── keys for marker meanings (Row 1: a, b; Row 2: e), placed above the axes ──
+    # ── keys for marker meanings (Row 1: a, b, c; Row 2: e), placed above the axes ──
     renderer = fig.canvas.get_renderer()
 
     def left_in(ax_):
@@ -504,10 +507,22 @@ def main() -> None:
         (dict(marker="o", ms=3.6, color=INK_SOFT, mec="white", mew=0.4), "Verified completion"),
         (dict(marker="D", ms=5.2, mfc="white", mec=COBALT, mew=0.9), "Correct tool (100%)"),
     ], fs=5.7, gap=0.07)
-    marker_key(fig, ax_b.get_position().x0 * W + 0.04, key_row1_y, [
+    marker_key(fig, ax_b.get_position().x0 * W - 0.04, key_row1_y, [
         (dict(marker="o", ms=MS, color=INK_SOFT, mec="white", mew=0.4), "Most frequent call"),
-        (dict(marker="x", ms=4.8, color=INK, mew=0.85), "pass^10"),
-    ], fs=5.7, gap=0.10)
+        (dict(marker="x", ms=4.8, color=INK, mew=0.85), "10/10 identical (pass^10)"),
+    ], fs=5.5, gap=0.07)
+    # 2x2 swatch key above Panel c
+    c_x0 = ax_c.get_position().x0 * W
+    c_key_items = [
+        (c_x0, key_row1_y + 0.06, CHOICE_COLORS["Left to default"], "Default (omitted)"),
+        (c_x0 + 1.06, key_row1_y + 0.06, CHOICE_COLORS["Default named"], "Default (named)"),
+        (c_x0, key_row1_y - 0.09, CHOICE_COLORS["Other method"], "Other valid"),
+        (c_x0 + 1.06, key_row1_y - 0.09, CHOICE_COLORS["No valid call"], "No valid call"),
+    ]
+    for kx, ky, kcol, klbl in c_key_items:
+        fig.add_artist(Rectangle((kx / W, (ky - 0.036) / H), 0.085 / W, 0.072 / H,
+                                 transform=fig.transFigure, fc=kcol, ec="none"))
+        fig.text((kx + 0.11) / W, ky / H, klbl, fontsize=5.4, color=INK, va="center", ha="left")
 
     key_row2_y = bot_y0 + bot_h + 0.06
     marker_key(fig, ax_e.get_position().x0 * W - 0.18, key_row2_y, [

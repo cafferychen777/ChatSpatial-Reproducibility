@@ -8,8 +8,8 @@
 </defs>
 <rect x="-56" y="-48" width="1912" height="1316" fill="#FFFFFF"/>
 <g id="panel_a">
-<text x="0.0" y="24.0" font-size="30.73" font-weight="bold" fill="#1A1A1A" text-anchor="start">a</text>
-<text x="30.0" y="24.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">From request to recorded result</text>
+<text x="0.0" y="24.0" font-size="29.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">a</text>
+<text x="30.0" y="24.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">From request to recorded result</text>
 <rect x="262.0" y="56.0" width="1330.0" height="106.0" rx="12" fill="#FDF6F4" stroke="#ECCEC6" stroke-width="1.0"/>
 <rect x="262.0" y="206.0" width="1550.0" height="178.0" rx="12" fill="#F3F7FC" stroke="#D4E2F1" stroke-width="1.0"/>
 <g transform="translate(90.0 156.0) scale(1.0)">
@@ -20,9 +20,9 @@
 <rect x="0.0" y="216.0" width="220.0" height="158.0" rx="9" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
 <path d="M102.0 216 110.0 206 118.0 216" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.40" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M103.5 217h13" stroke="#FFFFFF" stroke-width="2.6"/>
-<text x="110.0" y="245.0" font-size="22.86" fill="#1A1A1A" text-anchor="middle">“Identify spatial</text>
-<text x="110.0" y="267.0" font-size="22.86" fill="#1A1A1A" text-anchor="middle">domains in this</text>
-<text x="110.0" y="289.0" font-size="22.86" fill="#1A1A1A" text-anchor="middle">section.”</text>
+<text x="110.0" y="245.0" font-size="22.48" fill="#1A1A1A" text-anchor="middle">“Identify spatial</text>
+<text x="110.0" y="267.0" font-size="22.48" fill="#1A1A1A" text-anchor="middle">domains in this</text>
+<text x="110.0" y="289.0" font-size="22.48" fill="#1A1A1A" text-anchor="middle">section.”</text>
 <path d="M14 302H206" stroke="#E4E4E4" stroke-width="1.0"/>
 <rect x="16.5" y="317.7" width="51.0" height="40.6" rx="4" fill="#FFFFFF" stroke="#C9DAEC" stroke-width="1.1"/>
 <circle cx="21.0" cy="322.2" r="2.0" fill="none" stroke="#D89A8B" stroke-width="0.90"/>
@@ -78,7 +78,7 @@
 <g transform="translate(288.0 77.0) scale(0.64)">
 <path d="M13 11 4 20l9 9M27 11l9 9-9 9M23 7l-6 26" fill="none" stroke="#B4513A" stroke-width="3.12" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="320.0" y="101.0" font-size="22.86" font-weight="bold" fill="#B4513A" text-anchor="start">LLM writes free-form code</text>
+<text x="320.0" y="101.0" font-size="22.48" font-weight="bold" fill="#B4513A" text-anchor="start">LLM writes free-form code</text>
 <text x="290.0" y="132.0" font-size="22.11" fill="#444444" text-anchor="start">package APIs · imports · syntax</text>
 <path d="M642 109.0H692" fill="none" stroke="#B4513A" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrR)"/>
 <rect x="694.0" y="66.0" width="312.0" height="86.0" rx="8" fill="#FFFFFF" stroke="#D89A8B" stroke-width="1.3"/>
@@ -87,11 +87,11 @@
 <path d="M15 2v6M20 2v6M25 2v6M15 32v6M20 32v6M25 32v6M2 15h6M2 20h6M2 25h6M32 15h6M32 20h6M32 25h6" fill="none" stroke="#B4513A" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M20 13.5c.7 4.3 1.9 5.6 6 6.5-4.1.9-5.3 2.2-6 6.5-.7-4.3-1.9-5.6-6-6.5 4.1-.9 5.3-2.2 6-6.5Z" fill="#B4513A" stroke="#B4513A" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="742.0" y="101.0" font-size="22.86" font-weight="bold" fill="#B4513A" text-anchor="start">Unchecked execution</text>
+<text x="742.0" y="101.0" font-size="22.48" font-weight="bold" fill="#B4513A" text-anchor="start">Unchecked execution</text>
 <text x="710.0" y="132.0" font-size="22.11" fill="#444444" text-anchor="start">no schema or state checks</text>
 <path d="M1006 109.0H1060" fill="none" stroke="#B4513A" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrR)"/>
 <rect x="1062.0" y="66.0" width="236.0" height="86.0" rx="8" fill="#FFFFFF" stroke="#D89A8B" stroke-width="1.3"/>
-<text x="1180.0" y="92.0" font-size="22.86" font-weight="bold" fill="#B4513A" text-anchor="middle">Variable partitions</text>
+<text x="1180.0" y="92.0" font-size="22.48" font-weight="bold" fill="#B4513A" text-anchor="middle">Variable partitions</text>
 <circle cx="1103.1" cy="113.0" r="1.9" fill="#B4513A" stroke="none" stroke-width="0.00"/>
 <circle cx="1107.7" cy="113.0" r="1.9" fill="#B4513A" stroke="none" stroke-width="0.00"/>
 <circle cx="1112.3" cy="113.0" r="1.9" fill="#9E9E9E" stroke="none" stroke-width="0.00"/>
@@ -221,7 +221,7 @@
 <circle cx="20.0" cy="20.0" r="15.0" fill="#FFFFFF" stroke="#B4513A" stroke-width="2.86"/>
 <path d="M14 14l12 12M26 14 14 26" fill="none" stroke="#B4513A" stroke-width="2.86" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="1392.0" y="101.0" font-size="22.86" font-weight="bold" fill="#B4513A" text-anchor="start">Unverified run</text>
+<text x="1392.0" y="101.0" font-size="22.48" font-weight="bold" fill="#B4513A" text-anchor="start">Unverified run</text>
 <text x="1464.0" y="132.0" font-size="21.73" fill="#444444" text-anchor="middle">silent errors · no record</text>
 <rect x="276.0" y="219.0" width="368.0" height="158.0" rx="9" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="274.0" y="216.0" width="368.0" height="158.0" rx="9" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.8"/>
@@ -232,23 +232,23 @@
 <path d="M15 2v6M20 2v6M25 2v6M15 32v6M20 32v6M25 32v6M2 15h6M2 20h6M2 25h6M32 15h6M32 20h6M32 25h6" fill="none" stroke="#1F5A96" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M20 13.5c.7 4.3 1.9 5.6 6 6.5-4.1.9-5.3 2.2-6 6.5-.7-4.3-1.9-5.6-6-6.5 4.1-.9 5.3-2.2 6-6.5Z" fill="#1F5A96" stroke="#1F5A96" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="318.0" y="244.0" font-size="22.86" font-weight="bold" fill="#1F5A96" text-anchor="start">LLM selects a typed tool call</text>
+<text x="318.0" y="244.0" font-size="22.48" font-weight="bold" fill="#1F5A96" text-anchor="start">LLM selects a typed tool call</text>
 <rect x="288.0" y="268.0" width="340.0" height="92.0" rx="6" fill="#F8FAFC" stroke="#C9DAEC" stroke-width="1.2"/>
-<text x="296.0" y="294.0" font-size="21.36" font-family="Menlo, monospace" font-weight="bold" fill="#1F5A96">identify_spatial_domains<tspan font-weight="normal" fill="#1A1A1A">(</tspan></text>
-<text x="316.0" y="320.0" font-size="21.36" font-family="Menlo, monospace" fill="#444444">method=<tspan fill="#B4513A" font-weight="bold">&quot;spagcn&quot;</tspan>,</text>
-<text x="316.0" y="346.0" font-size="21.36" font-family="Menlo, monospace" fill="#444444">n_domains=<tspan fill="#1F5A96" font-weight="bold">7</tspan><tspan fill="#1A1A1A">)</tspan></text>
+<text x="296.0" y="294.0" font-size="20.98" font-family="Courier New, Courier, monospace" font-weight="bold" fill="#1F5A96">identify_spatial_domains<tspan font-weight="normal" fill="#1A1A1A">(</tspan></text>
+<text x="316.0" y="320.0" font-size="20.98" font-family="Courier New, Courier, monospace" fill="#444444">method=<tspan fill="#B4513A" font-weight="bold">&quot;spagcn&quot;</tspan>,</text>
+<text x="316.0" y="346.0" font-size="20.98" font-family="Courier New, Courier, monospace" fill="#444444">n_domains=<tspan fill="#1F5A96" font-weight="bold">7</tspan><tspan fill="#1A1A1A">)</tspan></text>
 <path d="M642 295.0H692" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
 <rect x="696.0" y="219.0" width="312.0" height="158.0" rx="9" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="694.0" y="216.0" width="312.0" height="158.0" rx="9" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.8"/>
 <path d="M694.8 258.0V225.0Q694.8 216.8 703.0 216.8H997.0Q1005.2 216.8 1005.2 225.0V258.0Z" fill="#EAF1F8" stroke="none"/>
 <path d="M694 258H1006" stroke="#C9DAEC" stroke-width="1.1"/>
-<text x="710.0" y="244.0" font-size="22.86" font-weight="bold" fill="#1F5A96" text-anchor="start">ChatSpatial tool layer</text>
+<text x="710.0" y="244.0" font-size="22.48" font-weight="bold" fill="#1F5A96" text-anchor="start">ChatSpatial tool layer</text>
 <rect x="708.0" y="268.0" width="284.0" height="42.0" rx="6" fill="#F8FAFC" stroke="#6E97C4" stroke-width="1.2"/>
 <g transform="translate(714.0 274.0) scale(0.74)">
 <path d="M20 3 34 8v11c0 9-6 15-14 18C12 34 6 28 6 19V8Z" fill="#EAF1F8" stroke="#1F5A96" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="m13 20 5 5 9-10" fill="none" stroke="#1F5A96" stroke-width="2.97" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="748.0" y="296.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">Schema validation</text>
+<text x="748.0" y="296.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">Schema validation</text>
 <circle cx="978.0" cy="289.0" r="7.5" fill="#1F5A96" stroke="none" stroke-width="0.00"/>
 <path d="M974.2 289.2l2.6 2.8 5.2-5.6" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="708.0" y="317.0" width="284.0" height="42.0" rx="6" fill="#F8FAFC" stroke="#6E97C4" stroke-width="1.2"/>
@@ -257,7 +257,7 @@
 <path d="M14 3h12v6H14Z" fill="#FFFFFF" stroke="#1F5A96" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="m13 18 3 3 5-6M24 18h5M13 29l3 3 5-6M24 29h5" fill="none" stroke="#1F5A96" stroke-width="2.70" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="748.0" y="345.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">Precondition checks</text>
+<text x="748.0" y="345.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">Precondition checks</text>
 <circle cx="978.0" cy="338.0" r="7.5" fill="#1F5A96" stroke="none" stroke-width="0.00"/>
 <path d="M974.2 338.2l2.6 2.8 5.2-5.6" fill="none" stroke="#FFFFFF" stroke-width="1.60" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M1006 295.0H1060" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
@@ -265,14 +265,14 @@
 <rect x="1064.0" y="219.0" width="236.0" height="158.0" rx="9" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="1062.0" y="216.0" width="236.0" height="158.0" rx="9" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
 <g transform="translate(1145.0 227.0) scale(1.16)">
-<rect x="0.0" y="6.0" width="26.0" height="22.0" rx="5" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.293103448275862"/>
-<text x="13.0" y="21.0" font-size="11.50" font-weight="bold" fill="#1F5A96" text-anchor="middle">Py</text>
-<rect x="34.0" y="6.0" width="26.0" height="22.0" rx="5" fill="#FFFFFF" stroke="#6E97C4" stroke-width="1.293103448275862"/>
-<text x="47.0" y="21.0" font-size="11.50" font-weight="bold" fill="#2E4A6B" text-anchor="middle">R</text>
-<path d="M26 17H34" fill="none" stroke="#1F5A96" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="30.0" cy="17.0" r="3.2" fill="#1F5A96" stroke="#FFFFFF" stroke-width="0.86"/>
+<rect x="-2.0" y="4.0" width="29.0" height="25.0" rx="5" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.293103448275862"/>
+<text x="12.5" y="21.5" font-size="17.24" font-weight="bold" fill="#1F5A96" text-anchor="middle">Py</text>
+<rect x="33.0" y="4.0" width="29.0" height="25.0" rx="5" fill="#FFFFFF" stroke="#6E97C4" stroke-width="1.293103448275862"/>
+<text x="47.5" y="21.5" font-size="17.24" font-weight="bold" fill="#2E4A6B" text-anchor="middle">R</text>
+<path d="M27 16.5H33" fill="none" stroke="#1F5A96" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="30.0" cy="16.5" r="3.0" fill="#1F5A96" stroke="#FFFFFF" stroke-width="0.86"/>
 </g>
-<text x="1180.0" y="289.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Python/R wrapper</text>
+<text x="1180.0" y="289.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Python/R wrapper</text>
 <path d="M1076 301H1284" stroke="#E4E4E4" stroke-width="1.1"/>
 <text x="1180.0" y="327.0" font-size="20.61" fill="#444444" text-anchor="middle">expression-scale routing</text>
 <text x="1180.0" y="353.0" font-size="21.36" fill="#444444" text-anchor="middle">validated output save</text>
@@ -321,12 +321,12 @@
 <circle cx="1425.4" cy="259.5" r="2.1" fill="#B4513A" stroke="none" stroke-width="0.00"/>
 <circle cx="1430.6" cy="259.5" r="2.1" fill="#B4513A" stroke="none" stroke-width="0.00"/>
 <circle cx="1435.8" cy="259.5" r="2.1" fill="#B4513A" stroke="none" stroke-width="0.00"/>
-<text x="1470.0" y="254.0" font-size="24.73" font-weight="bold" fill="#1F5A96" text-anchor="middle">+</text>
+<text x="1470.0" y="254.0" font-size="24.36" font-weight="bold" fill="#1F5A96" text-anchor="middle">+</text>
 <g transform="translate(1482.0 228.0) scale(0.84)">
 <path d="M8 3h17l8 8v26H8Z" fill="#FFFFFF" stroke="#1F5A96" stroke-width="2.38" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M25 3v8h8M13 18h15M13 24h15M13 30h10" fill="none" stroke="#1F5A96" stroke-width="2.38" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="1464.0" y="289.0" font-size="22.86" font-weight="bold" fill="#1F5A96" text-anchor="middle">Result + run record</text>
+<text x="1464.0" y="289.0" font-size="22.48" font-weight="bold" fill="#1F5A96" text-anchor="middle">Result + run record</text>
 <path d="M1348 301H1580" stroke="#C9DAEC" stroke-width="1.1"/>
 <text x="1464.0" y="327.0" font-size="22.11" fill="#444444" text-anchor="middle">tool · parameters ·</text>
 <text x="1464.0" y="353.0" font-size="22.11" fill="#444444" text-anchor="middle">data · versions</text>
@@ -337,45 +337,45 @@
 <path d="M3 11h34v22H3Z" fill="#F5F7FA" stroke="#444444" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M10 15v14M16 15v14M22 15v14M28 15v14M3 7h34" fill="none" stroke="#444444" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="1714.0" y="289.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Re-execution</text>
+<text x="1714.0" y="289.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Re-execution</text>
 <path d="M1640 301H1788" stroke="#E4E4E4" stroke-width="1.1"/>
 <text x="1714.0" y="327.0" font-size="22.11" fill="#444444" text-anchor="middle">from run record</text>
 <text x="1714.0" y="353.0" font-size="22.11" fill="#444444" text-anchor="middle">without LLM</text>
 <circle cx="286.0" cy="405.0" r="11.5" fill="#1F5A96" stroke="#1F5A96" stroke-width="0.80"/>
-<text x="286.0" y="411.8" font-size="21.36" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
-<text x="306.0" y="412.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">Typed interface constrains</text>
-<text x="306.0" y="437.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">method and parameters</text>
-<circle cx="748.0" cy="405.0" r="11.5" fill="#1F5A96" stroke="#1F5A96" stroke-width="0.80"/>
-<text x="748.0" y="411.8" font-size="21.36" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
-<text x="768.0" y="412.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">Tool layer verifies</text>
-<text x="768.0" y="437.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">data preconditions</text>
+<text x="286.0" y="411.8" font-size="20.98" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="306.0" y="412.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">Typed interface constrains</text>
+<text x="306.0" y="437.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">method and parameters</text>
+<circle cx="732.0" cy="405.0" r="11.5" fill="#1F5A96" stroke="#1F5A96" stroke-width="0.80"/>
+<text x="732.0" y="411.8" font-size="20.98" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="752.0" y="412.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">Tool layer validates schema</text>
+<text x="752.0" y="437.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">and data preconditions</text>
 <g transform="translate(1347.0 392.0) scale(0.65)">
 <path d="M3 11h34v22H3Z" fill="#F5F7FA" stroke="#1F5A96" stroke-width="3.08" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M10 15v14M16 15v14M22 15v14M28 15v14M3 7h34" fill="none" stroke="#1F5A96" stroke-width="3.08" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="1380.0" y="412.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">Public container image; reproducibility</text>
-<text x="1380.0" y="437.0" font-size="22.86" fill="#1A1A1A" text-anchor="start">verified on every release</text>
+<text x="1380.0" y="412.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">Public container image; reproducibility</text>
+<text x="1380.0" y="437.0" font-size="22.48" fill="#1A1A1A" text-anchor="start">verified on every release</text>
 <path d="M720 374V466Q720 478 708 478H122.0Q110.0 478 110.0 466V376" fill="none" stroke="#444444" stroke-width="1.4" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrG)"/>
-<text x="710.0" y="402.0" font-size="21.36" fill="#444444" text-anchor="end">fail</text>
+<text x="710.0" y="402.0" font-size="20.98" fill="#444444" text-anchor="end">fail</text>
 <rect x="268.0" y="459.0" width="396.0" height="38.0" rx="19" fill="#FFFFFF" stroke="#C8C8C8" stroke-width="1.2"/>
 <g transform="translate(286.0 465.0) scale(0.65)">
 <circle cx="20.0" cy="20.0" r="15.0" fill="#FFFFFF" stroke="#444444" stroke-width="3.08"/>
 <path d="M14 14l12 12M26 14 14 26" fill="none" stroke="#444444" stroke-width="3.08" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="324.0" y="485.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="start">Explicit refusal with reason</text>
+<text x="324.0" y="485.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="start">Explicit refusal with reason</text>
 </g>
 <path d="M0 526H1800" stroke="#E4E4E4" stroke-width="1.2"/>
 <path d="M658 554V1220" stroke="#E4E4E4" stroke-width="1.2"/>
 <path d="M1226 554V1220" stroke="#E4E4E4" stroke-width="1.2"/>
 <g id="panel_b">
-<text x="0.0" y="590.0" font-size="30.73" font-weight="bold" fill="#1A1A1A" text-anchor="start">b</text>
-<text x="30.0" y="590.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">Typed schemas define an</text>
-<text x="30.0" y="620.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">enumerable parameter space</text>
+<text x="0.0" y="590.0" font-size="29.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">b</text>
+<text x="30.0" y="590.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">Typed schemas define an</text>
+<text x="30.0" y="620.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">enumerable parameter space</text>
 <rect x="2.0" y="653.0" width="322.0" height="380.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="0.0" y="650.0" width="322.0" height="380.0" rx="8" fill="#FFFFFF" stroke="#1F5A96" stroke-width="1.8"/>
 <path d="M0.8 692.0V658.0Q0.8 650.8 8.0 650.8H314.0Q321.2 650.8 321.2 658.0V692.0Z" fill="#1F5A96" stroke="none"/>
-<text x="14.0" y="678.0" font-size="20.61" font-weight="bold" font-family="Menlo, monospace" fill="#FFFFFF" text-anchor="start">identify_spatial_domains</text>
-<text x="14.0" y="718.0" font-size="20.98" font-weight="bold" font-family="Menlo, monospace" fill="#1A1A1A" text-anchor="start">method</text>
+<text x="14.0" y="678.0" font-size="20.61" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#FFFFFF" text-anchor="start">identify_spatial_domains</text>
+<text x="14.0" y="718.0" font-size="20.98" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#1A1A1A" text-anchor="start">method</text>
 <text x="308.0" y="718.0" font-size="19.49" fill="#444444" text-anchor="end">enum · 7 methods</text>
 <rect x="11.0" y="728.0" width="94.0" height="22.0" rx="11.0" fill="#F8FAFC" stroke="#C9DAEC" stroke-width="1.1"/>
 <circle cx="20.5" cy="739.0" r="3.3" fill="#2E4A6B" stroke="none" stroke-width="0.00"/>
@@ -399,23 +399,23 @@
 <circle cx="20.5" cy="793.0" r="3.3" fill="#94A3B8" stroke="none" stroke-width="0.00"/>
 <text x="61.5" y="799.5" font-size="19.11" fill="#444444" text-anchor="middle">aestetik</text>
 <path d="M14 814H308" stroke="#E4E4E4" stroke-width="1.0"/>
-<text x="14.0" y="832.0" font-size="20.98" font-weight="bold" font-family="Menlo, monospace" fill="#1A1A1A" text-anchor="start">n_domains</text>
+<text x="14.0" y="832.0" font-size="20.98" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#1A1A1A" text-anchor="start">n_domains</text>
 <text x="308.0" y="832.0" font-size="19.49" fill="#444444" text-anchor="end">integer, 1 to 50</text>
 <rect x="34" y="849.5" width="250" height="7" rx="3.5" fill="#EEF2F6"/>
-<rect x="34" y="849.5" width="60.0" height="7" rx="3.5" fill="#6E97C4"/>
-<circle cx="94.0" cy="853.0" r="5.8" fill="#1F5A96" stroke="#FFFFFF" stroke-width="1.40"/>
+<rect x="34" y="849.5" width="35.0" height="7" rx="3.5" fill="#6E97C4"/>
+<circle cx="69.0" cy="853.0" r="5.8" fill="#1F5A96" stroke="#FFFFFF" stroke-width="1.40"/>
 <text x="14.0" y="858.0" font-size="19.49" fill="#444444" text-anchor="start">1</text>
 <text x="308.0" y="858.0" font-size="19.49" fill="#444444" text-anchor="end">50</text>
 <path d="M14 876H308" stroke="#E4E4E4" stroke-width="1.0"/>
-<text x="14.0" y="896.0" font-size="20.61" font-weight="bold" font-family="Menlo, monospace" fill="#1A1A1A" text-anchor="start">resolution</text>
-<text x="308.0" y="896.0" font-size="19.11" fill="#444444" text-anchor="end">continuous, 0 to 5.0</text>
+<text x="14.0" y="896.0" font-size="20.61" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#1A1A1A" text-anchor="start">resolution</text>
+<text x="308.0" y="896.0" font-size="19.49" fill="#444444" text-anchor="end">float, &gt;0 to 5.0</text>
 <rect x="34" y="913.5" width="250" height="7" rx="3.5" fill="#EEF2F6"/>
 <rect x="34" y="913.5" width="50.0" height="7" rx="3.5" fill="#6E97C4"/>
 <circle cx="84.0" cy="917.0" r="5.8" fill="#1F5A96" stroke="#FFFFFF" stroke-width="1.40"/>
-<text x="14.0" y="922.0" font-size="19.49" fill="#444444" text-anchor="start">0</text>
+<text x="11.0" y="922.0" font-size="19.11" fill="#444444" text-anchor="start">&gt;0</text>
 <text x="308.0" y="922.0" font-size="19.49" fill="#444444" text-anchor="end">5.0</text>
 <path d="M14 940H308" stroke="#E4E4E4" stroke-width="1.0"/>
-<text x="14.0" y="966.0" font-size="20.24" font-weight="bold" font-family="Menlo, monospace" fill="#1A1A1A" text-anchor="start">refine_domains</text>
+<text x="14.0" y="966.0" font-size="20.24" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#1A1A1A" text-anchor="start">refine_domains</text>
 <rect x="200.0" y="950.0" width="52.0" height="23.0" rx="11.5" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.1"/>
 <text x="226.0" y="968.0" font-size="19.11" font-weight="bold" fill="#1F5A96" text-anchor="middle">true</text>
 <rect x="258.0" y="950.0" width="52.0" height="23.0" rx="11.5" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1.1"/>
@@ -424,8 +424,8 @@
 <rect x="354.0" y="650.0" width="284.0" height="380.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
 <path d="M354.8 692.0V658.0Q354.8 650.8 362.0 650.8H630.0Q637.2 650.8 637.2 658.0V692.0Z" fill="#F8FAFC" stroke="none"/>
 <path d="M354 692H638" stroke="#E4E4E4" stroke-width="1.2"/>
-<text x="496.0" y="678.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Valid configuration grid</text>
-<text x="496.0" y="712.0" font-size="19.49" fill="#444444" text-anchor="middle">1 dot = 30 configurations</text>
+<text x="496.0" y="678.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Valid configuration grid</text>
+<text x="496.0" y="712.0" font-size="19.49" fill="#444444" text-anchor="middle">1 dot ≈ 30 configurations</text>
 <text x="366.0" y="746.0" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="start">SpaGCN</text>
 <circle cx="468.0" cy="733.8" r="2.85" fill="#2E4A6B"/>
 <circle cx="468.0" cy="741.0" r="2.85" fill="#2E4A6B"/>
@@ -532,9 +532,9 @@
 <path d="M366 964H626" stroke="#E4E4E4" stroke-width="1.0"/>
 <path d="M322 840.0H352" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
 <text x="496.0" y="990.0" font-size="21.73" font-weight="bold" fill="#1A1A1A" text-anchor="middle">2,724 configurations</text>
-<text x="496.0" y="1013.0" font-size="19.86" fill="#444444" text-anchor="middle">per section across 6 methods</text>
+<text x="496.0" y="1013.0" font-size="19.11" fill="#444444" text-anchor="middle">per section · 6 spatial methods</text>
 <circle cx="12.0" cy="1063.0" r="11.5" fill="#1F5A96" stroke="#1F5A96" stroke-width="0.80"/>
-<text x="12.0" y="1069.8" font-size="21.36" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="12.0" y="1069.8" font-size="20.98" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
 <text x="32.0" y="1070.0" font-size="22.11" fill="#1A1A1A" text-anchor="start">Enumerable schema enables systematic robustness testing</text>
 <text x="0.0" y="1176.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="start">479 parameters across 21 tools</text>
 <text x="638.0" y="1176.0" font-size="20.61" font-weight="bold" fill="#444444" text-anchor="end">81 data identifiers (16.9%)</text>
@@ -547,9 +547,9 @@
 <text x="584.1" y="1208.5" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">81 IDs</text>
 </g>
 <g id="panel_c">
-<text x="678.0" y="590.0" font-size="30.73" font-weight="bold" fill="#1A1A1A" text-anchor="start">c</text>
-<text x="708.0" y="590.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">One recorded workflow</text>
-<text x="708.0" y="620.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">across Python and R</text>
+<text x="666.0" y="590.0" font-size="29.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">c</text>
+<text x="696.0" y="590.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">One recorded workflow</text>
+<text x="696.0" y="620.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">across Python and R</text>
 <rect x="791.0" y="653.0" width="310.0" height="64.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
 <rect x="789.0" y="650.0" width="310.0" height="64.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
 <g transform="translate(807.0 662.0) scale(1.0)">
@@ -557,135 +557,135 @@
 <path d="M15 2v6M20 2v6M25 2v6M15 32v6M20 32v6M25 32v6M2 15h6M2 20h6M2 25h6M32 15h6M32 20h6M32 25h6" fill="none" stroke="#444444" stroke-width="2.00" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M20 13.5c.7 4.3 1.9 5.6 6 6.5-4.1.9-5.3 2.2-6 6.5-.7-4.3-1.9-5.6-6-6.5 4.1-.9 5.3-2.2 6-6.5Z" fill="#444444" stroke="#444444" stroke-width="1.00" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="857.0" y="678.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="start">MCP client + LLM</text>
+<text x="857.0" y="678.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="start">MCP client + LLM</text>
 <text x="857.0" y="701.0" font-size="21.73" font-style="italic" fill="#444444" text-anchor="start">Model-agnostic</text>
 <path d="M944.0 714V740" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
-<rect x="680.0" y="745.0" width="532.0" height="54.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
-<rect x="678.0" y="742.0" width="532.0" height="54.0" rx="8" fill="#1F5A96" stroke="#154270" stroke-width="1.8"/>
-<text x="944.0" y="777.0" font-size="24.73" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatSpatial server</text>
-<path d="M798.0 796V822" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
-<path d="M1090.0 796V822" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
-<rect x="680.0" y="827.0" width="240.0" height="314.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
-<rect x="678.0" y="824.0" width="240.0" height="314.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
-<path d="M678.8 862.0V832.0Q678.8 824.8 686.0 824.8H910.0Q917.2 824.8 917.2 832.0V862.0Z" fill="#F8FAFC" stroke="none"/>
-<text x="798.0" y="850.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Python runtime</text>
-<path d="M678 862H918" stroke="#E4E4E4" stroke-width="1.2"/>
-<rect x="684.0" y="867.0" width="228.0" height="106.0" rx="6" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.4"/>
-<text x="798.0" y="887.0" font-size="17.42" font-weight="bold" fill="#1F5A96" text-anchor="middle">AnnData · Multi-scale state</text>
-<path d="M690 895H906" stroke="#C9DAEC" stroke-width="1.0"/>
-<text x="689.0" y="915.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">counts</text>
-<text x="907.0" y="915.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ Deconv · SVG</text>
-<text x="689.0" y="938.5" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">log1p</text>
-<text x="907.0" y="938.5" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ Markers · CCC</text>
-<text x="689.0" y="962.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">Pearson</text>
-<text x="907.0" y="962.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ PCA · Moran's I</text>
-<rect x="685.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="739.5" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Scanpy</text>
-<rect x="802.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="856.5" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Squidpy</text>
-<rect x="685.0" y="1013.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="739.5" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">STAGATE</text>
-<rect x="802.0" y="1013.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="856.5" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">GraphST</text>
-<rect x="685.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="739.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">scVelo</text>
-<rect x="802.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="856.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CellRank</text>
-<rect x="972.0" y="827.0" width="240.0" height="314.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
-<rect x="970.0" y="824.0" width="240.0" height="314.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
-<path d="M970.8 862.0V832.0Q970.8 824.8 978.0 824.8H1202.0Q1209.2 824.8 1209.2 832.0V862.0Z" fill="#F8FAFC" stroke="none"/>
-<text x="1090.0" y="850.0" font-size="22.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">R runtime</text>
-<path d="M970 862H1210" stroke="#E4E4E4" stroke-width="1.2"/>
-<rect x="976.0" y="867.0" width="228.0" height="106.0" rx="6" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.4"/>
-<text x="1090.0" y="887.0" font-size="17.42" font-weight="bold" fill="#1F5A96" text-anchor="middle">Seurat / SCE · Assay state</text>
-<path d="M982 895H1198" stroke="#C9DAEC" stroke-width="1.0"/>
-<text x="981.0" y="915.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">counts</text>
-<text x="1199.0" y="915.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ RCTD · CARD</text>
-<text x="981.0" y="938.5" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">log1p</text>
-<text x="1199.0" y="938.5" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ CellChat · Seurat</text>
-<text x="981.0" y="962.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">counts</text>
-<text x="1199.0" y="962.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ SPARK-X · SVG</text>
-<rect x="977.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1031.5" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Seurat</text>
-<rect x="1094.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1148.5" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CellChat</text>
-<rect x="977.0" y="1013.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1031.5" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CARD</text>
-<rect x="1094.0" y="1013.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1148.5" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">RCTD</text>
-<rect x="977.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1031.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPARK-X</text>
-<rect x="1094.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1148.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPOTlight</text>
-<path d="M920 919H968" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)" marker-start="url(#arrC)"/>
-<rect x="923.0" y="891.0" width="42.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#C9DAEC" stroke-width="1.1"/>
-<text x="944.0" y="907.4" font-size="18.74" font-weight="bold" font-family="Menlo, monospace" fill="#1F5A96" text-anchor="middle">rpy2</text>
-<path d="M798.0 1138V1164" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
-<path d="M1090.0 1138V1164" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
-<rect x="680.0" y="1169.0" width="532.0" height="54.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
-<rect x="678.0" y="1166.0" width="532.0" height="54.0" rx="8" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.8"/>
-<g transform="translate(702.0 1175.0) scale(0.88)">
+<rect x="668.0" y="745.0" width="556.0" height="54.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
+<rect x="666.0" y="742.0" width="556.0" height="54.0" rx="8" fill="#1F5A96" stroke="#154270" stroke-width="1.8"/>
+<text x="944.0" y="777.0" font-size="24.36" font-weight="bold" fill="#FFFFFF" text-anchor="middle">ChatSpatial server</text>
+<path d="M791.0 796V822" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
+<path d="M1097.0 796V822" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
+<rect x="668.0" y="827.0" width="250.0" height="314.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
+<rect x="666.0" y="824.0" width="250.0" height="314.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
+<path d="M666.8 862.0V832.0Q666.8 824.8 674.0 824.8H908.0Q915.2 824.8 915.2 832.0V862.0Z" fill="#F8FAFC" stroke="none"/>
+<text x="791.0" y="850.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Python runtime</text>
+<path d="M666 862H916" stroke="#E4E4E4" stroke-width="1.2"/>
+<rect x="671.0" y="867.0" width="240.0" height="106.0" rx="6" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.4"/>
+<text x="791.0" y="887.0" font-size="19.11" font-weight="bold" fill="#1F5A96" text-anchor="middle">AnnData · Multi-scale</text>
+<path d="M677 895H905" stroke="#C9DAEC" stroke-width="1.0"/>
+<text x="672.0" y="915.0" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">counts →</text>
+<text x="910.0" y="915.0" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">Deconv · SVG</text>
+<text x="672.0" y="938.5" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">log1p →</text>
+<text x="910.0" y="938.5" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">Markers · CCC</text>
+<text x="672.0" y="962.0" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">Pearson →</text>
+<text x="910.0" y="962.0" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">PCA · Moran's I</text>
+<rect x="673.0" y="980.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="730.0" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Scanpy</text>
+<rect x="795.0" y="980.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="852.0" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Squidpy</text>
+<rect x="673.0" y="1013.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="730.0" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">STAGATE</text>
+<rect x="795.0" y="1013.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="852.0" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">GraphST</text>
+<rect x="673.0" y="1046.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="730.0" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">scVelo</text>
+<rect x="795.0" y="1046.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="852.0" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CellRank</text>
+<rect x="974.0" y="827.0" width="250.0" height="314.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
+<rect x="972.0" y="824.0" width="250.0" height="314.0" rx="8" fill="#FFFFFF" stroke="#A6A6A6" stroke-width="1.4"/>
+<path d="M972.8 862.0V832.0Q972.8 824.8 980.0 824.8H1214.0Q1221.2 824.8 1221.2 832.0V862.0Z" fill="#F8FAFC" stroke="none"/>
+<text x="1097.0" y="850.0" font-size="22.48" font-weight="bold" fill="#1A1A1A" text-anchor="middle">R runtime</text>
+<path d="M972 862H1222" stroke="#E4E4E4" stroke-width="1.2"/>
+<rect x="977.0" y="867.0" width="240.0" height="106.0" rx="6" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.4"/>
+<text x="1097.0" y="887.0" font-size="19.11" font-weight="bold" fill="#1F5A96" text-anchor="middle">Seurat / SCE · Assays</text>
+<path d="M983 895H1211" stroke="#C9DAEC" stroke-width="1.0"/>
+<text x="978.0" y="915.0" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">counts →</text>
+<text x="1216.0" y="915.0" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">RCTD · CARD</text>
+<text x="978.0" y="938.5" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">log1p →</text>
+<text x="1216.0" y="938.5" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">CellChat · Seurat</text>
+<text x="978.0" y="962.0" font-size="18.81" font-weight="bold" fill="#2E4A6B" text-anchor="start">Pearson →</text>
+<text x="1216.0" y="962.0" font-size="18.81" font-weight="bold" fill="#1A1A1A" text-anchor="end">sctransform</text>
+<rect x="979.0" y="980.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1036.0" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Seurat</text>
+<rect x="1101.0" y="980.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1158.0" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CellChat</text>
+<rect x="979.0" y="1013.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1036.0" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">CARD</text>
+<rect x="1101.0" y="1013.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1158.0" y="1032.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">RCTD</text>
+<rect x="979.0" y="1046.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1036.0" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPARK-X</text>
+<rect x="1101.0" y="1046.0" width="114.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
+<text x="1158.0" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPOTlight</text>
+<path d="M918 919H970" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)" marker-start="url(#arrC)"/>
+<rect x="922.0" y="889.0" width="44.0" height="21.0" rx="10.5" fill="#FFFFFF" stroke="#C9DAEC" stroke-width="1.1"/>
+<text x="944.0" y="906.0" font-size="19.11" font-weight="bold" font-family="Courier New, Courier, monospace" fill="#1F5A96" text-anchor="middle">rpy2</text>
+<path d="M791.0 1138V1164" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
+<path d="M1097.0 1138V1164" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)"/>
+<rect x="668.0" y="1169.0" width="556.0" height="54.0" rx="8" fill="#0F2942" fill-opacity="0.065" stroke="none"/>
+<rect x="666.0" y="1166.0" width="556.0" height="54.0" rx="8" fill="#EAF1F8" stroke="#1F5A96" stroke-width="1.8"/>
+<g transform="translate(690.0 1175.0) scale(0.88)">
 <path d="M8 3h17l8 8v26H8Z" fill="#FFFFFF" stroke="#1F5A96" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M25 3v8h8M13 18h15M13 24h15M13 30h10" fill="none" stroke="#1F5A96" stroke-width="2.27" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="740.0" y="1201.0" font-size="22.86" font-weight="bold" fill="#1F5A96" text-anchor="start">Run record</text>
-<text x="866.0" y="1201.0" font-size="21.73" font-weight="bold" fill="#444444" text-anchor="start">·  logs all calls in Python and R</text>
+<text x="728.0" y="1201.0" font-size="22.48" font-weight="bold" fill="#1F5A96" text-anchor="start">Run record</text>
+<text x="854.0" y="1201.0" font-size="21.73" font-weight="bold" fill="#444444" text-anchor="start">·  logs all calls in Python and R</text>
 </g>
 <g id="panel_d">
-<text x="1250.0" y="590.0" font-size="30.73" font-weight="bold" fill="#1A1A1A" text-anchor="start">d</text>
-<text x="1280.0" y="590.0" font-size="26.61" font-weight="bold" fill="#1A1A1A" text-anchor="start">67 methods in 13 categories</text>
-<text x="1280.0" y="620.0" font-size="22.86" font-weight="bold" fill="#1F5A96" text-anchor="start">exposed via 21 typed tools</text>
-<text x="1530.0" y="668.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Spatial statistics</text>
+<text x="1250.0" y="590.0" font-size="29.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">d</text>
+<text x="1280.0" y="590.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">67 methods in 13 categories</text>
+<text x="1280.0" y="620.0" font-size="26.23" font-weight="bold" fill="#1A1A1A" text-anchor="start">exposed via 21 typed tools</text>
+<text x="1530.0" y="668.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Spatial statistics</text>
 <rect x="1542" y="653.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="653.0" width="210.0" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="668.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">13</text>
-<text x="1530.0" y="714.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">Deconvolution</text>
+<text x="1764.0" y="668.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">13</text>
+<text x="1530.0" y="714.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">Deconvolution</text>
 <rect x="1542" y="698.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="698.5" width="129.2" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="714.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">8</text>
-<text x="1530.0" y="759.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Cell type annotation</text>
+<text x="1764.0" y="714.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">8</text>
+<text x="1530.0" y="759.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Cell type annotation</text>
 <rect x="1542" y="744.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="744.0" width="129.2" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="759.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">8</text>
-<text x="1530.0" y="805.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">Spatial domain identification</text>
+<text x="1764.0" y="759.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">8</text>
+<text x="1530.0" y="805.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">Spatial domain identification</text>
 <rect x="1542" y="789.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="789.5" width="113.1" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="805.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">7</text>
-<text x="1530.0" y="850.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Differential expression</text>
+<text x="1764.0" y="805.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">7</text>
+<text x="1530.0" y="850.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Differential expression</text>
 <rect x="1542" y="835.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="835.0" width="96.9" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="850.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">6</text>
-<text x="1530.0" y="896.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">Enrichment analysis</text>
+<text x="1764.0" y="850.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">6</text>
+<text x="1530.0" y="896.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">Enrichment analysis</text>
 <rect x="1542" y="880.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="880.5" width="80.8" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="896.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">5</text>
-<text x="1530.0" y="941.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Multi-sample integration</text>
+<text x="1764.0" y="896.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">5</text>
+<text x="1530.0" y="941.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Multi-sample integration</text>
 <rect x="1542" y="926.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="926.0" width="64.6" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="941.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">4</text>
-<text x="1530.0" y="987.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">Cell–cell communication</text>
+<text x="1764.0" y="941.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">4</text>
+<text x="1530.0" y="987.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">Cell–cell communication</text>
 <rect x="1542" y="971.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="971.5" width="64.6" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="987.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">4</text>
-<text x="1530.0" y="1032.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Spatially variable genes</text>
+<text x="1764.0" y="987.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">4</text>
+<text x="1530.0" y="1032.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Spatially variable genes</text>
 <rect x="1542" y="1017.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="1017.0" width="48.5" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="1032.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">3</text>
-<text x="1530.0" y="1078.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">Trajectory inference</text>
+<text x="1764.0" y="1032.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">3</text>
+<text x="1530.0" y="1078.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">Trajectory inference</text>
 <rect x="1542" y="1062.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="1062.5" width="48.5" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="1078.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">3</text>
-<text x="1530.0" y="1123.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">Spatial registration</text>
+<text x="1764.0" y="1078.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">3</text>
+<text x="1530.0" y="1123.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">Spatial registration</text>
 <rect x="1542" y="1108.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="1108.0" width="32.3" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="1123.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
-<text x="1530.0" y="1169.3" font-size="22.86" fill="#1A1A1A" text-anchor="end">CNV analysis</text>
+<text x="1764.0" y="1123.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
+<text x="1530.0" y="1169.3" font-size="22.48" fill="#1A1A1A" text-anchor="end">CNV analysis</text>
 <rect x="1542" y="1153.5" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="1153.5" width="32.3" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="1169.3" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
-<text x="1530.0" y="1214.8" font-size="22.86" fill="#1A1A1A" text-anchor="end">RNA velocity</text>
+<text x="1764.0" y="1169.3" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
+<text x="1530.0" y="1214.8" font-size="22.48" fill="#1A1A1A" text-anchor="end">RNA velocity</text>
 <rect x="1542" y="1199.0" width="210" height="18" rx="4" fill="#EEF2F6"/>
 <rect x="1542" y="1199.0" width="32.3" height="18" rx="4" fill="#1F5A96"/>
-<text x="1764.0" y="1214.8" font-size="21.36" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
+<text x="1764.0" y="1214.8" font-size="20.98" font-weight="bold" fill="#1A1A1A" text-anchor="start">2</text>
 </g>
 </svg>

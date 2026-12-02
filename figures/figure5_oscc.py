@@ -247,8 +247,9 @@ def _map_colorbar(fig: plt.Figure, ax: plt.Axes, sc, label: str, ticks) -> None:
     pos = ax.get_position()
     W, H = fig.get_size_inches()
     w_in, h_in = 0.54, 0.055
-    cax = fig.add_axes([pos.x1 - w_in / W, pos.y0 - 0.075 / H - h_in / H, w_in / W, h_in / H])
+    cax = fig.add_axes([pos.x1 - (w_in + 0.03) / W, pos.y0 - 0.075 / H - h_in / H, w_in / W, h_in / H])
     cb = fig.colorbar(sc, cax=cax, orientation="horizontal", ticks=ticks)
+    cb.ax.set_xticklabels([f"{t:g}" for t in ticks])
     cb.outline.set_visible(False)
     cb.ax.tick_params(labelsize=FS_TICK, length=1.5, width=0.4, pad=1)
     if isinstance(label, tuple):  # (italic gene symbol, plain remainder)
@@ -307,9 +308,9 @@ def draw_panel_c(fig: plt.Figure, ax: plt.Axes) -> None:
     merged = merged.sort_values("Fibroblast")
     vals = merged["Fibroblast"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
-                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, float(np.nanmax(vals))))
+                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, 1.0))
     _identifier(ax, "Sample 9")
-    _map_colorbar(fig, ax, sc, "Fibroblast proportion", [0, 0.4, 0.8])
+    _map_colorbar(fig, ax, sc, "Fibroblast proportion", [0, 0.5, 1])
 
 
 # ── Panel d: per-sample enrichment heatmap ────────────────────────
@@ -321,11 +322,20 @@ def draw_panel_d(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
     df = pd.read_csv(LLM_DIR / "case" / "per_sample_tc_le_enrichment.csv")
     mat = (df.pivot(index="cell_type", columns="sample", values="log2fc")
            .reindex(index=CELLTYPE_ORDER, columns=SAMPLES).to_numpy(float))
+    enr_mat = (df.pivot(index="cell_type", columns="sample", values="enriched_in")
+               .reindex(index=CELLTYPE_ORDER, columns=SAMPLES).to_numpy(object))
     n_r, n_c = mat.shape
     cmap = CMAP_DIVERGING.copy()
     cmap.set_bad(NA_COLOR)
     mesh = ax.pcolormesh(np.ma.masked_invalid(np.clip(mat, -VLIM, VLIM)), cmap=cmap,
                          vmin=-VLIM, vmax=VLIM, edgecolors="white", linewidth=0.5)
+
+    # Overlay centered significance dots on cells counted as enriched in panel e (q < 0.05 & |log2FC| > 0.25)
+    for r_i in range(n_r):
+        for c_j in range(n_c):
+            if enr_mat[r_i, c_j] in ("LE", "TC") and not np.isnan(mat[r_i, c_j]):
+                dot_col = "white" if abs(mat[r_i, c_j]) >= 2.4 else INK
+                ax.scatter([c_j + 0.5], [r_i + 0.5], s=5.5, color=dot_col, linewidths=0, zorder=3.5)
 
     # Samples without any value (Sample 6: no LE spots) are hatched as not evaluable
     na_cols = [j for j in range(n_c) if np.all(np.isnan(mat[:, j]))]
@@ -347,30 +357,42 @@ def draw_panel_d(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
     for s in ax.spines.values():
         s.set_visible(False)
 
-    # Key band above the heatmap: colour bar (left) and NA chip (right)
+    # Key band above the heatmap: colour bar (left), significance dot (middle), and NA chip (right)
     W, H = fig.get_size_inches()
     pos = ax.get_position()
-    cb_w, cb_h = 0.62, 0.055
-    x_lab = pos.x0
-    lab = fig.text(x_lab, 1 - key_y_in / H, "log$_2$FC (LE/TC)", fontsize=FS_LABEL,
-                   ha="left", va="center", color=INK)
+    cb_w, cb_h = 0.46, 0.055
+    x_cur = pos.x0
+    t1 = fig.text(x_cur, 1 - key_y_in / H, "log", fontsize=6.2, ha="left", va="center", color=INK)
     fig.canvas.draw()
-    lab_w = lab.get_window_extent().width / fig.dpi
-    cax = fig.add_axes([pos.x0 + (lab_w + 0.08) / W, 1 - (key_y_in + cb_h / 2) / H,
-                        cb_w / W, cb_h / H])
+    x_cur += t1.get_window_extent().width / (fig.dpi * W)
+    t2 = fig.text(x_cur, 1 - (key_y_in + 0.018) / H, "2", fontsize=5.2, ha="left", va="center", color=INK)
+    fig.canvas.draw()
+    x_cur += t2.get_window_extent().width / (fig.dpi * W)
+    t3 = fig.text(x_cur, 1 - key_y_in / H, "FC (LE/TC)", fontsize=6.2, ha="left", va="center", color=INK)
+    fig.canvas.draw()
+    x_cur += t3.get_window_extent().width / (fig.dpi * W)
+
+    cax = fig.add_axes([x_cur + 0.07 / W, 1 - (key_y_in + cb_h / 2) / H, cb_w / W, cb_h / H])
     cb = fig.colorbar(mesh, cax=cax, orientation="horizontal", extend="both",
                       extendfrac=0.10, ticks=[-5, 0, 5])
     cb.outline.set_visible(False)
     cb.ax.xaxis.set_ticks_position("top")
     cb.ax.set_xticklabels(["−5", "0", "5"])
     cb.ax.tick_params(labelsize=FS_SMALL, length=1.5, width=0.4, pad=1)
+
+    sig_x = x_cur + (0.07 + cb_w + 0.13) / W
+    fig.add_artist(mpl.lines.Line2D([sig_x], [1 - key_y_in / H], marker="o", ms=2.5,
+                                    color=INK, ls="none", transform=fig.transFigure))
+    fig.text(sig_x + 0.035 / W, 1 - key_y_in / H, "$q$ < 0.05", fontsize=FS_SMALL,
+             ha="left", va="center", color=INK)
+
     if na_cols:
-        chip_w, chip_h = 0.075, 0.075
-        cx = pos.x1 - (chip_w + 0.55) / W
+        chip_w, chip_h = 0.072, 0.072
+        cx = pos.x1 - (chip_w + 0.58) / W
         fig.add_artist(mpatches.Rectangle(
             (cx, 1 - (key_y_in + chip_h / 2) / H), chip_w / W, chip_h / H, transform=fig.transFigure,
             facecolor=NA_COLOR, edgecolor="#9A9A9A", hatch="//////", linewidth=0.4))
-        fig.text(cx + (chip_w + 0.04) / W, 1 - key_y_in / H, "No LE spots", fontsize=FS_SMALL,
+        fig.text(cx + (chip_w + 0.035) / W, 1 - key_y_in / H, "No LE spots", fontsize=FS_SMALL,
                  ha="left", va="center", color=INK)
 
 
@@ -407,20 +429,20 @@ def draw_panel_e(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
 
     # Subtle row-separator hairlines aligned with panel d so d and e read as one continuous table
     for r_idx in range(1, n_r - 1):
-        ax.plot([-12, 12], [r_idx, r_idx], color="#EDEDED", lw=0.4, zorder=1)
-    # 75% threshold (>= 9 of 12 samples) in both directions
+        ax.plot([-11.5, 11.5], [r_idx, r_idx], color="#EDEDED", lw=0.4, zorder=1)
+    # >= 9 of 11 evaluable sections threshold in both directions
     for xv in (-9, 9):
         ax.plot([xv, xv], [0, n_r], color=INK_SOFT, lw=0.5, ls=(0, (2, 1.6)), zorder=2)
-    ax.text(9, -0.12, "75%", fontsize=FS_SMALL, ha="center", va="bottom", color=INK_SOFT)
+    ax.text(8.8, -0.10, "\u22659/11", fontsize=5.2, ha="center", va="bottom", color=INK_SOFT)
     ax.axvline(0, color=INK, lw=0.5, zorder=5)
-    ax.plot([-12.5, 12], [n_r - 1, n_r - 1], color=INK, lw=0.5, clip_on=False, zorder=4)
+    ax.plot([-11.5, 11.5], [n_r - 1, n_r - 1], color=INK, lw=0.5, clip_on=False, zorder=4)
 
     ax.set_ylim(n_r, 0)
-    ax.set_xlim(-12, 12)
+    ax.set_xlim(-11.5, 11.5)
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
-    ax.set_xticks([-10, -5, 0, 5, 10])
-    ax.set_xticklabels(["10", "5", "0", "5", "10"])
+    ax.set_xticks([-11, -5, 0, 5, 11])
+    ax.set_xticklabels(["11", "5", "0", "5", "11"])
     ax.tick_params(axis="x", labelsize=FS_TICK, pad=1.5)
     ax.set_xlabel("Samples enriched\n(← TC | LE →)", fontsize=FS_LABEL, labelpad=2,
                   linespacing=1.1)
@@ -498,9 +520,9 @@ def draw_panel_g(fig: plt.Figure, ax: plt.Axes) -> None:
     merged = pos.merge(expr, left_on="barcode", right_index=True, how="inner").sort_values("FN1_lognorm")
     vals = merged["FN1_lognorm"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
-                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, float(np.nanmax(vals))))
+                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, max(5.4, float(np.nanmax(vals)))))
     _identifier(ax, "Sample 9")
-    _map_colorbar(fig, ax, sc, ("FN1", " (log-normalized)"), [0, 2, 4])
+    _map_colorbar(fig, ax, sc, ("FN1", " (log-normalized)"), [0, 2.5, 5])
 
 
 # ── Panel h: Moran's I grouped by programme ───────────────────────
@@ -612,12 +634,15 @@ def write_source_data() -> None:
 # ── Panel letters ─────────────────────────────────────────────────
 
 def _row_letters(fig: plt.Figure, items, top_in: float, dx_in: float = 0.04) -> None:
-    """8-pt bold letters on one top line per row, at the left edge of each panel's decorations."""
+    """8-pt bold letters on one top line per row, with left-column letters aligned to x = 0.04 in."""
     renderer = fig.canvas.get_renderer()
     W, H = fig.get_size_inches()
     for ax, letter in items:
-        x_in = ax.get_tightbbox(renderer).x0 / fig.dpi
-        fig.text(max(x_in - dx_in, 0.0) / W, 1 - top_in / H, letter,
+        if letter in ("a", "d", "g"):
+            x_pos = 0.04
+        else:
+            x_pos = max(ax.get_tightbbox(renderer).x0 / fig.dpi - dx_in, 0.04)
+        fig.text(x_pos / W, 1 - top_in / H, letter,
                  **PANEL_LABEL_FONT, ha="left", va="top")
 
 
@@ -633,11 +658,11 @@ def main() -> None:
         x0, x1, y0, y1, _ = _tissue_extent(sid)
         asp[sid] = (x1 - x0) / (y1 - y0)
     gap = 0.22
-    left, right = 0.12, 0.04
+    left, right = 0.14, 0.04
     hmap = (W - left - right - 2 * gap) / (asp["s1"] + 2 * asp["s9"])
     wa, wb = asp["s1"] * hmap, asp["s9"] * hmap
 
-    r1 = 0.17                     # top of row-1 maps
+    r1 = 0.24                     # top of row-1 maps (with safe top margin for panel letters)
     r2 = r1 + hmap + 0.70         # top of row-2 plot area (key band above it)
     h2 = 1.55
     r3 = r2 + h2 + 0.62           # top of row-3 axes
@@ -653,8 +678,8 @@ def main() -> None:
     ax_b = axin(left + wa + gap, r1, wb, hmap)
     ax_c = axin(left + wa + wb + 2 * gap, r1, wb, hmap)
 
-    ax_d = axin(0.62, r2, 2.55, h2)
-    ax_e = axin(3.21, r2, 1.06, h2)
+    ax_d = axin(0.62, r2, 2.52, h2)
+    ax_e = axin(3.26, r2, 1.04, h2)
     ax_f = axin(5.30, r2, 1.20, h2)
 
     ax_g = axin(left, r3, asp["s9"] * g_h, g_h)
@@ -678,7 +703,7 @@ def main() -> None:
     _finalize_spot_sizes(fig)
     _region_key(ax_a)
 
-    _row_letters(fig, [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")], top_in=0.02, dx_in=0.10)
+    _row_letters(fig, [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")], top_in=0.07, dx_in=0.10)
     _row_letters(fig, [(ax_d, "d"), (ax_e, "e"), (ax_f, "f")], top_in=r2 - 0.40, dx_in=0.06)
     _row_letters(fig, [(ax_g, "g"), (ax_h, "h")], top_in=r3 - 0.22, dx_in=0.10)
 

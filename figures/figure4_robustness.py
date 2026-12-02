@@ -69,7 +69,7 @@ PLOT_METHODS = [
     ("leiden", "Leiden"),
     ("louvain", "Louvain"),
 ]
-METHOD_GROUPS = [(0, 3, "Spatial methods"), (4, 5, "Graph clustering")]
+METHOD_GROUPS = [(0, 3, "Spatial-embedding models"), (4, 5, "Neighborhood-graph\nclustering")]
 # key, display name, marker, filled, marker size
 STRATEGIES = [
     ("expert", "Publication settings", "s", True, 3.6),
@@ -131,7 +131,7 @@ def group_brackets(ax, fig, spans, y_pt: float, text_pt: float, inset: float = 0
                 solid_capstyle="butt")
         ax.annotate(name, xy=((x0 + x1) / 2, 0), xycoords=("data", "axes fraction"),
                     xytext=(0, text_pt), textcoords="offset points", ha="center", va="top",
-                    fontsize=6, linespacing=1.0)
+                    fontsize=5.7, linespacing=1.05)
 
 
 def main() -> None:
@@ -149,11 +149,11 @@ def main() -> None:
     vardec = pd.read_csv(EXPA / "variance_decomposition_dlpfc_v170.csv")
 
     fig = plt.figure(figsize=(W, H))
-    top_y0, top_h = 4.60, 1.38
-    bot_y0, bot_h = 2.42, 1.34
-    row3_y0, row3_h = 0.48, 1.22
-    left_x0, left_w = 0.68, 2.38
-    right_x0 = 3.74
+    top_y0, top_h = 4.62, 1.36
+    bot_y0, bot_h = 2.44, 1.32
+    row3_y0, row3_h = 0.48, 1.20
+    left_x0, left_w = 0.68, 2.34
+    right_x0 = 3.58
     letters = []
 
     # ── a: ARI range across schema-valid configurations, per method and DLPFC section ──
@@ -204,13 +204,13 @@ def main() -> None:
         pd.DataFrame([vis_mean]),
         by.set_index("label").loc[["STARmap", "MERFISH"]].reset_index(),
     ], ignore_index=True)
-    xb = np.r_[np.arange(12), [12.7], [13.85, 14.85]]
+    xb = np.r_[np.arange(12) * 1.05, [13.55], [15.20, 16.75]]
     dodge = np.linspace(-0.26, 0.26, len(STRATEGIES))
     for (key, _, _, _, _), dx in zip(STRATEGIES, dodge):
         ax.plot(xb + dx, by_full[key], linestyle="none", zorder=3, clip_on=False, **strategy_marker(key))
     # Highlight Visium mean column and single-cell platform reversal (Schema default > Publication setting)
-    ax.axvline(12.35, color=INK_SOFT, lw=0.75, ls=(0, (3, 2)))
-    ax.axvline(13.30, color=HAIRLINE, lw=0.7, ls=(0, (1.5, 1.5)))
+    ax.axvline(12.55, color=INK_SOFT, lw=0.75, ls=(0, (3, 2)))
+    ax.axvline(14.38, color=HAIRLINE, lw=0.7, ls=(0, (1.5, 1.5)))
     for idx_plat in (13, 14):
         v_def = float(by_full.loc[idx_plat, "default"])
         v_exp = float(by_full.loc[idx_plat, "expert"])
@@ -220,16 +220,16 @@ def main() -> None:
         ax.plot([x_exp, x_def], [v_exp, v_exp], color=COBALT, lw=0.6, ls=":", zorder=2)
         ax.annotate(
             "",
-            xy=(x_def, v_def - 0.010),
+            xy=(x_def, v_def - 0.004),
             xytext=(x_def, v_exp),
-            arrowprops=dict(arrowstyle="->", mutation_scale=5.5, color=COBALT, lw=0.75, shrinkA=0, shrinkB=0),
+            arrowprops=dict(arrowstyle="->", mutation_scale=4.6, color=COBALT, lw=0.75, shrinkA=0, shrinkB=0),
             zorder=2,
         )
-        ax.text(x_def, v_def + 0.022, f"+{diff:.2f}", ha="center", va="bottom",
+        ax.text(x_def + 0.04, v_def + 0.020, f"+{diff:.2f}", ha="center", va="bottom",
                 fontsize=5.3, fontweight="bold", color=COBALT)
     ax.set_xticks(xb)
     xt_labels = list(by_full.label)
-    ax.set_xticklabels(xt_labels, rotation=45, ha="right", rotation_mode="anchor", fontsize=5.6)
+    ax.set_xticklabels(xt_labels, rotation=55, ha="right", rotation_mode="anchor", fontsize=5.4)
     for tick_i, t_lbl in enumerate(ax.get_xticklabels()):
         if xt_labels[tick_i] in ("Visium mean", "STARmap", "MERFISH"):
             t_lbl.set_fontweight("bold")
@@ -237,8 +237,9 @@ def main() -> None:
     ax.set_xlim(-0.6, xb[-1] + 0.55)
     ax.spines["bottom"].set_bounds(-0.4, xb[-1] + 0.4)
     ax.set_ylabel("Mean ARI over six methods")
-    ax.set_ylim(0.2, 0.72)
-    ax.set_yticks([0.2, 0.3, 0.4, 0.5, 0.6, 0.7])
+    ax.set_ylim(0.2, 0.80)
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
+    ax.spines["left"].set_bounds(0.2, 0.8)
     # Marker key above the axes
     renderer = fig.canvas.get_renderer()
     kx0 = kx = ax.get_tightbbox(renderer).x0 / fig.dpi
@@ -297,7 +298,7 @@ def main() -> None:
     spans = []
     for g, gname in NOISE_GROUPS:
         idx = [k for k, (_, _, grp) in enumerate(NOISE) if grp == g]
-        spans.append((xs[idx].min(), xs[idx].max(), gname.split("\n")[0]))
+        spans.append((xs[idx].min(), xs[idx].max(), gname))
     group_brackets(ax, fig, spans, y_pt=-12.5, text_pt=-14.0, inset=0.3)
     ax.set_ylabel("ARI retained\n(degraded / original)")
     ax.set_ylim(0.40, 1.05)
@@ -307,9 +308,9 @@ def main() -> None:
     pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig4c_noise.csv", index=False)
 
     # ── d: mean ARI of each method on each platform with the schema defaults; ranks annotated ──
-    hx0, hw = right_x0 + 0.46, 2.42
+    hx0, hw = right_x0 + 0.44, 2.38
     ax_d = ax = add_axes(fig, hx0, bot_y0 + 0.08, hw, bot_h - 0.08)
-    cax = add_axes(fig, hx0 + hw + 0.12, bot_y0 + 0.08, 0.06, bot_h - 0.08)
+    cax = add_axes(fig, hx0 + hw + 0.10, bot_y0 + 0.08, 0.06, bot_h - 0.08)
     sub = plat[plat.strategy == "default"].pivot(index="platform", columns="method", values="ari")
     sub = sub.loc[PLATFORMS, [k for k, _ in PLOT_METHODS]]
     cmap, norm = CMAP_SEQUENTIAL, Normalize(vmin=0.2, vmax=0.6)
@@ -325,8 +326,9 @@ def main() -> None:
             ax.text(k, i + 0.22, f"#{ranks.values[i, k]}", ha="center", va="center", fontsize=5.2,
                     color=tc, alpha=0.92 if tc == "white" else 0.85,
                     fontweight="bold" if ranks.values[i, k] in (1, 2) else "normal")
-            if ranks.values[i, k] == 1:   # outline the top-ranked method on each platform
-                ax.add_patch(Rectangle((k - 0.47, i - 0.47), 0.94, 0.94, fill=False, ec=INK, lw=0.9, zorder=3))
+            if ranks.values[i, k] == 1:   # high-contrast double border on top-ranked method per platform
+                ax.add_patch(Rectangle((k - 0.47, i - 0.47), 0.94, 0.94, fill=False, ec=INK, lw=1.0, zorder=3))
+                ax.add_patch(Rectangle((k - 0.43, i - 0.43), 0.86, 0.86, fill=False, ec="white", lw=0.6, zorder=3))
     ax.set_xticks(range(len(PLOT_METHODS)))
     ax.set_xticklabels([n for _, n in PLOT_METHODS], fontsize=5.8, color=INK)
     ax.set_yticks(range(len(PLATFORMS)))
@@ -390,7 +392,7 @@ def main() -> None:
         for _, val, col, txt, tcol in segs:
             ax.barh(yi, val, left=left, height=bar_h_e, color=col, edgecolor="white", linewidth=0.6, zorder=2)
             if txt:
-                fs = 5.0 if val < 26.0 else 5.2
+                fs = 5.1 if val < 26.0 else 5.3
                 ax.text(left + val / 2.0, yi, txt, ha="center", va="center", fontsize=fs, color=tcol, zorder=3)
             left += val
     ax.set_yticks(range(len(bars_e)))
@@ -400,7 +402,7 @@ def main() -> None:
     ax.set_ylim(len(bars_e) - 0.45, -0.55)
     ax.set_xlim(0, 100)
     ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_xlabel(r"Share of total ARI variance ($\eta^2$, %)")
+    ax.set_xlabel(r"Share of total ARI variance ($\eta^2$, %)", fontsize=7.3)
 
     # Compact swatch key above Panel e (all 5 variance components across DLPFC and Cross-platform!)
     renderer = fig.canvas.get_renderer()
@@ -416,19 +418,19 @@ def main() -> None:
     for ename, ecol in E_KEY:
         fig.add_artist(Rectangle((ekx / W, (eky - 0.030) / H), 0.060 / W, 0.060 / H,
                                  transform=fig.transFigure, facecolor=ecol, edgecolor="none"))
-        te = fig.text((ekx + 0.072) / W, eky / H, ename, fontsize=5.0, va="center", ha="left", color=INK_SOFT)
-        ekx += 0.072 + te.get_window_extent(renderer).width / fig.dpi + 0.065
+        te = fig.text((ekx + 0.072) / W, eky / H, ename, fontsize=5.1, va="center", ha="left", color=INK_SOFT)
+        ekx += 0.072 + te.get_window_extent(renderer).width / fig.dpi + 0.060
     letters.append((ax, "e", 3))
 
     # ── f: within-method parameter main-effect variance explained (eta^2, %) ──
-    fx0 = right_x0 + 0.46
+    fx0 = right_x0 + 0.44
     fw = W - fx0 - 0.06
     ax_f = ax = add_axes(fig, fx0, row3_y0, fw, row3_h)
     FAMILIES = [
         ("res", r"Resolution ($\gamma$)", COBALT),
         ("k", r"Domain count ($k$)", COBALT_MID),
         ("spatial", r"Spatial ($\lambda, r, p, w$)", RUST),
-        ("other", "Refinement / backend", "#C2C2C2"),
+        ("other", "Neighbors / backend / refine", "#C2C2C2"),
     ]
     def method_family_eta2(mkey: str) -> tuple[dict[str, float], str]:
         sub_m = vardec[vardec.level == f"method_{mkey}"].set_index("factor")["eta2"].to_dict()
@@ -446,7 +448,7 @@ def main() -> None:
         elif mkey == "banksy":
             other = g("banksy_max_m") + g("banksy_pca_dims") + g("banksy_num_neighbours") + g("spatial_refinement")
             fams = {"res": g("banksy_cluster_resolution"), "k": 0.0, "spatial": g("banksy_lambda"), "other": other}
-            note = rf"$\gamma$ {fams['res']:.1f}% · $\lambda$ {fams['spatial']:.1f}%"
+            note = rf"$\gamma$ {fams['res']:.1f}% · $\lambda$ {fams['spatial']:.1f}% · nbrs {g('banksy_num_neighbours'):.1f}%"
         elif mkey == "leiden":
             other = g("cluster_n_neighbors") + g("spatial_refinement")
             fams = {"res": g("resolution"), "k": 0.0, "spatial": g("cluster_spatial_weight"), "other": other}
@@ -466,36 +468,37 @@ def main() -> None:
             if val > 0:
                 ax.barh(yi, val, left=left, height=bar_h_f, color=fcol, edgecolor="white", linewidth=0.5, zorder=2)
                 left += val
-        ax.text(left + 1.8, yi, note, ha="left", va="center", fontsize=5.3, color=INK_SOFT, zorder=3)
+        ax.text(left + 1.8, yi, note, ha="left", va="center", fontsize=5.2, color=INK_SOFT, zorder=3)
     ax.set_yticks(range(len(PLOT_METHODS)))
     ax.set_yticklabels([n for _, n in PLOT_METHODS], fontsize=5.8, color=INK)
     ax.tick_params(axis="y", length=0, pad=2.5)
     ax.spines["left"].set_visible(False)
     ax.set_ylim(len(PLOT_METHODS) - 0.45, -0.55)
-    ax.set_xlim(0, 114)
+    ax.set_xlim(0, 126)
     ax.set_xticks([0, 20, 40, 60, 80])
     ax.spines["bottom"].set_bounds(0, 85)
-    ax.set_xlabel(r"Within-method parameter variance ($\eta^2$, %)")
+    ax.set_xlabel(r"Within-method parameter variance ($\eta^2$, %)", fontsize=7.3)
 
-    # Compact swatch key above Panel f
-    renderer = fig.canvas.get_renderer()
-    fkx = ax_f.get_position().x0 * W - 0.10
-    fky = row3_y0 + row3_h + 0.12
-    for fkey, fname, fcol in FAMILIES:
-        fig.add_artist(Rectangle(((fkx) / W, (fky - 0.032) / H), 0.065 / W, 0.065 / H,
+    # Compact 2x2 swatch key above Panel f (zero overflow risk)
+    f_key_coords = [
+        (fx0 - 0.04, row3_y0 + row3_h + 0.22),
+        (fx0 + 1.38, row3_y0 + row3_h + 0.22),
+        (fx0 - 0.04, row3_y0 + row3_h + 0.09),
+        (fx0 + 1.38, row3_y0 + row3_h + 0.09),
+    ]
+    for (fkey, fname, fcol), (fkx, fky) in zip(FAMILIES, f_key_coords):
+        fig.add_artist(Rectangle((fkx / W, (fky - 0.032) / H), 0.065 / W, 0.065 / H,
                                  transform=fig.transFigure, facecolor=fcol, edgecolor="none"))
-        tf = fig.text((fkx + 0.082) / W, fky / H, fname, fontsize=5.3, va="center", ha="left", color=INK_SOFT)
-        fkx += 0.082 + tf.get_window_extent(renderer).width / fig.dpi + 0.095
+        fig.text((fkx + 0.082) / W, fky / H, fname, fontsize=5.3, va="center", ha="left", color=INK_SOFT)
 
     letters.append((ax, "f", 3))
     vardec.to_csv(SOURCE_DIR / "Fig4ef_variance.csv", index=False)
 
-    # ── panel letters: one top line per row, left of each panel's left-most element ──
-    renderer = fig.canvas.get_renderer()
-    row_line = {1: ky + 0.15, 2: bot_y0 + bot_h + 0.22, 3: row3_y0 + row3_h + 0.25}
-    for ax_, letter, row in letters:
-        x_in = max(ax_.get_tightbbox(renderer).x0 / fig.dpi - 0.12, 0.12)
-        fig.text(x_in / W, row_line[row] / H, letter, va="top", ha="left", **PANEL_LABEL_FONT)
+    # ── panel letters: aligned left-column (0.10 in) and right-column (3.16 in) plumb lines ──
+    row_line = {1: ky + 0.15, 2: bot_y0 + bot_h + 0.22, 3: row3_y0 + row3_h + 0.30}
+    col_x = {"a": 0.10, "c": 0.10, "e": 0.10, "b": 3.14, "d": 3.14, "f": 3.14}
+    for _, letter, row in letters:
+        fig.text(col_x[letter] / W, row_line[row] / H, letter, va="top", ha="left", **PANEL_LABEL_FONT)
 
     fig.savefig(FIG_DIR / "figure4.pdf")
     fig.savefig(FIG_DIR / "figure4.png", dpi=300)

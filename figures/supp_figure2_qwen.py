@@ -27,8 +27,8 @@ from figure_style import (
     DOUBLE_COL,
     HAIRLINE,
     INK,
+    PANEL_LABEL_FONT,
     RUST,
-    add_panel_label,
     apply_style,
 )
 
@@ -49,12 +49,13 @@ def despine(ax: plt.Axes) -> None:
 def save_fig(fig: plt.Figure, stem: Path) -> None:
     for ext in ("pdf", "png"):
         out = stem.with_suffix(f".{ext}")
-        fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.02, facecolor="white")
+        fig.savefig(out, dpi=300, facecolor="white")
         print(f"Saved: {out.name}")
 
 
 def build_supp_fig2() -> None:
     apply_style()
+    plt.rcParams["savefig.bbox"] = "standard"
 
     expbx_dir = ROOT / "experiments" / "refusals_and_head_to_head" / "results"
     qwen_live_dir = expbx_dir / "h2h_qwen38_audit2"
@@ -81,12 +82,12 @@ def build_supp_fig2() -> None:
     qwen_sum["systems"]["chatspatial_single"]["ari_mean"] = float(qwen_runs_single["ari"].mean())
     qwen_sum["systems"]["chatspatial_single"]["ari_itt_mean"] = float(qwen_runs_single["ari"].mean())
 
-    fig = plt.figure(figsize=(DOUBLE_COL, 2.85))
+    fig = plt.figure(figsize=(DOUBLE_COL, 2.95))
     gs = gridspec.GridSpec(
         1, 2, figure=fig,
         width_ratios=[0.95, 1.25],
-        wspace=0.30,
-        left=0.07, right=0.98, top=0.84, bottom=0.19,
+        wspace=0.28,
+        left=0.095, right=0.985, top=0.81, bottom=0.20,
     )
 
     # ── Panel a: Overall (failed = 0) vs. Completed runs only ARI ──
@@ -95,7 +96,7 @@ def build_supp_fig2() -> None:
 
     sys_order = [
         ("chatspatial", "ChatSpatial\nagent", COBALT),
-        ("chatspatial_single", "ChatSpatial\nsingle call", COBALT),
+        ("chatspatial_single", "ChatSpatial\nsingle call", COBALT_MID),
         ("stagent", "STAgent", RUST),
         ("spatialagent", "SpatialAgent", SLATE),
     ]
@@ -144,10 +145,10 @@ def build_supp_fig2() -> None:
 
         is_cs = sys_key.startswith("chatspatial")
         ax_a.text(
-            xi, 0.485, scorable_str,
+            xi, 0.490, scorable_str,
             ha="center", va="center", fontsize=5.4,
             fontweight="bold" if is_cs else "normal",
-            color=COBALT if is_cs else (RUST if sys_key == "stagent" else SLATE),
+            color=col,
         )
 
         source_a_rows.append({
@@ -166,7 +167,8 @@ def build_supp_fig2() -> None:
     for tick, (_, _, col) in zip(ax_a.get_xticklabels(), sys_order):
         tick.set_color(col)
     ax_a.set_ylim(0, 0.52)
-    ax_a.set_yticks([0.0, 0.1, 0.2, 0.3, 0.4])
+    ax_a.set_yticks([0.0, 0.1, 0.2, 0.3, 0.4, 0.5])
+    ax_a.spines["left"].set_bounds(0, 0.5)
     ax_a.set_ylabel("Mean ARI against expert layers\n(Qwen3.8 27B, 12 DLPFC sections)", fontsize=6.4)
 
     handles_a = [
@@ -190,8 +192,8 @@ def build_supp_fig2() -> None:
     series_b = [
         ("chatspatial", "ChatSpatial agent", COBALT, -1.5 * bw),
         ("chatspatial_single", "ChatSpatial single call", COBALT_MID, -0.5 * bw),
-        ("spatialagent", "SpatialAgent", SLATE, +0.5 * bw),
-        ("stagent", "STAgent", RUST, +1.5 * bw),
+        ("stagent", "STAgent", RUST, +0.5 * bw),
+        ("spatialagent", "SpatialAgent", SLATE, +1.5 * bw),
     ]
 
     source_b_rows = []
@@ -219,6 +221,7 @@ def build_supp_fig2() -> None:
     ax_b.set_xticklabels(sections, fontsize=5.4, rotation=35, ha="right", color=INK)
     ax_b.set_ylim(0, 11.2)
     ax_b.set_yticks([0, 2, 4, 6, 8, 10])
+    ax_b.spines["left"].set_bounds(0, 10)
     ax_b.set_ylabel("Completed runs per section (of 10)", fontsize=6.4)
     ax_b.set_xlabel("DLPFC Visium section (Qwen3.8 27B local execution)", fontsize=6.4)
     ax_b.legend(
@@ -227,8 +230,9 @@ def build_supp_fig2() -> None:
         columnspacing=0.8,
     )
 
-    add_panel_label(ax_a, "a", x=-0.12, y=1.14)
-    add_panel_label(ax_b, "b", x=-0.10, y=1.14)
+    fw, fh = fig.get_size_inches() * 25.4
+    fig.text(2.0 / fw, 1 - 4.5 / fh, "a", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
+    fig.text(80.5 / fw, 1 - 4.5 / fh, "b", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
 
     save_fig(fig, FIG_DIR / "supp_fig2")
     plt.close(fig)

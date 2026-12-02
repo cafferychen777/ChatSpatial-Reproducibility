@@ -70,20 +70,19 @@ CELLTYPES = [
     ("Myofibroblasts", "Myofibroblast", "Myofibroblast"),
 ]
 
-# CNV clusters are defined within each sample, so they get their own muted set (greens, violets, rose,
-# greys) that shares no tone with CELLTYPE_COLORS or the cobalt accent. Defined locally (not in
-# figure_style.py). Index = cluster rank by size within the sample (Leiden labels are size-ordered).
+# CNV clusters are defined within each sample; colorblind-safe Okabe-Ito / Paul Tol palette ordered by
+# size rank within the sample (Leiden labels are size-ordered).
 CNV_CLUSTER_COLORS = [
-    "#1F7850",  # 1: deep emerald green
-    "#C94A7C",  # 2: vivid berry rose
-    "#E09F1F",  # 3: warm amber gold
-    "#6A4C93",  # 4: royal purple
-    "#2B8CBE",  # 5: cerulean teal
-    "#7FB800",  # 6: bright olive-lime
-    "#3D3D3D",  # 7: deep charcoal
-    "#BDB2DD",  # 8: lavender
-    "#EBC6D1",  # 9: pale pink
-    "#D3E5C6",  # 10: pale mint
+    "#0072B2",  # 1: Okabe-Ito blue
+    "#E69F00",  # 2: Okabe-Ito orange-gold
+    "#882255",  # 3: Paul Tol deep wine
+    "#56B4E9",  # 4: Okabe-Ito sky blue
+    "#009E73",  # 5: Okabe-Ito bluish green
+    "#D55E00",  # 6: Okabe-Ito vermillion
+    "#CC79A7",  # 7: Okabe-Ito reddish purple
+    "#332288",  # 8: Paul Tol indigo
+    "#DDCC77",  # 9: Paul Tol sand
+    "#44AA99",  # 10: Paul Tol teal
 ]
 
 BG_GREY = "#C9C9C9"      # points of the other genes (e, f)
@@ -288,7 +287,7 @@ def plot_morans_comparison(ax, svg_df, cnv_markers):
     ax.set_xlim(-0.5, 1.95)
     ax.set_ylim(-0.1, 1.05)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
-    ax.spines["left"].set_bounds(-0.1, 0.8)
+    ax.spines["left"].set_bounds(0, 0.8)
     ax.set_ylabel("Moran's $I$")
 
     # Source data of panel f: every gene of the two groups with its Moran's I, the cell type markers
@@ -410,7 +409,8 @@ def main():
         fig_text(fig, sx + j * dx + 2.9, ly, str(j + 1), fontsize=5.5, color=INK, ha="left", va="center")
     rx = sx + max_k * dx + 2.0
     fig.patches.append(plt.Rectangle((rx / W_MM, 1 - (ly + 1.1) / H_MM), 2.2 / W_MM, 2.2 / H_MM,
-                                     transform=fig.transFigure, facecolor=REF_SPOT_GREY, edgecolor="none"))
+                                     transform=fig.transFigure, facecolor=REF_SPOT_GREY,
+                                     edgecolor="#BDBDBD", linewidth=0.35))
     fig_text(fig, rx + 2.9, ly, "low-tumor reference", fontsize=5.5, color=INK, ha="left",
              va="center")
 
@@ -454,7 +454,7 @@ def main():
 
     xd, wd = 113.0, 64.0
     hd = 14.5
-    panel_letter(fig, 100.0, yr3 - 3.4, "d")
+    panel_letter(fig, 103.0, yr3 - 3.4, "d")
     ax_d1 = ax_mm(fig, xd, yr3, wd, hd)
     ax_d1.bar(xpos, tumour_pct, width=0.62, color=cols, edgecolor="none")
     for i, v in enumerate(tumour_pct):
@@ -466,24 +466,31 @@ def main():
     ax_d1.set_xticklabels([])
     ax_d1.tick_params(axis="x", length=0)
     ax_d1.spines["bottom"].set_visible(False)
-    ax_d1.set_ylabel("Tumor-enriched\nspots (%)", linespacing=1.1)
+    ax_d1.set_ylabel("Tumor-enriched\nspots (%)", linespacing=1.20)
 
     ax_d2 = ax_mm(fig, xd, yr3 + hd + 5.0, wd, hd)
     mean_cnv = cnv_stats["mean_cnv_score"].values
     sd_cnv = cnv_stats["sd_cnv_score"].values
     assert np.allclose(mean_cnv, summ["mean_cnv_score"].values)
-    # Dashed threshold line highlighting that P1, P4, P7 have the highest mean CNV scores (>0.012)
-    ax_d2.axhline(0.0118, color=HAIRLINE, lw=0.5, ls=(0, (2, 2)), zorder=1)
+    # Dashed cohort-mean line separating P1, P4, P7 (> cohort mean) from the remaining 5 patients
+    cohort_mean = float(np.mean(mean_cnv))
+    ax_d2.axhline(cohort_mean, color="#9A9A9A", lw=0.55, ls=(0, (2.5, 1.8)), zorder=1)
+    ax_d2.annotate(
+        f"Cohort mean ({cohort_mean:.3f})",
+        xy=(4.5, cohort_mean), xytext=(4.5, 0.0185),
+        fontsize=5.1, color=INK_SOFT, ha="center", va="bottom", zorder=5,
+        arrowprops=dict(arrowstyle="-", color="#9A9A9A", lw=0.45, shrinkA=1.0, shrinkB=0.5),
+    )
     for i in range(len(PATIENTS)):
         is_top = i in top3
-        ecol = TOP_GREY if is_top else "#C8C8C8"
+        ecol = TOP_GREY if is_top else "#8C8C8C"
         ax_d2.errorbar(
             i, mean_cnv[i], yerr=sd_cnv[i], fmt="o",
             ms=4.5 if is_top else 3.4,
             mfc=TOP_GREY if is_top else REST_GREY,
             mec="white", mew=0.45,
-            ecolor=ecol, elinewidth=0.85 if is_top else 0.5,
-            capsize=1.8 if is_top else 1.3, capthick=0.7 if is_top else 0.45,
+            ecolor=ecol, elinewidth=0.85 if is_top else 0.6,
+            capsize=1.8 if is_top else 1.3, capthick=0.7 if is_top else 0.5,
             zorder=4 if is_top else 2,
         )
         if is_top:
@@ -492,7 +499,7 @@ def main():
                 fontsize=5.2, fontweight="bold", color=TOP_GREY,
                 ha="left", va="bottom", zorder=5,
             )
-    ax_d2.set_ylim(0, 0.021)
+    ax_d2.set_ylim(0, 0.022)
     ax_d2.set_yticks([0, 0.01, 0.02])
     ax_d2.set_yticklabels(["0", "0.01", "0.02"])
     ax_d2.set_xlim(-0.55, len(PATIENTS) - 0.45)
@@ -504,7 +511,7 @@ def main():
             tick_lbl.set_color(INK)
     ax_d2.tick_params(axis="x", length=0, pad=2)
     ax_d2.spines["bottom"].set_visible(False)
-    ax_d2.set_ylabel("CNV score\n(mean ± s.d.)", linespacing=1.1)
+    ax_d2.set_ylabel("CNV score\n(mean \u00b1 SD)", linespacing=1.20)
     for a in (ax_d1, ax_d2):
         a.tick_params(axis="y", pad=1.5)
 
@@ -543,14 +550,14 @@ def main():
         sp.set_linewidth(0.55)
         sp.set_linestyle((0, (2.2, 1.5)))
     # Title above the P3 zoomed inset and proportionally scaled 1 mm (1000 um) bar inside bottom-left
-    ax_p3_in.text(0.5, 1.04, "P3 zoom: 3 CNV clusters", transform=ax_p3_in.transAxes,
+    ax_p3_in.text(0.5, 1.04, "P3 (3 CNV subclones)", transform=ax_p3_in.transAxes,
                   fontsize=5.6, fontweight="bold", color=COBALT, ha="center", va="bottom")
     sb_x0, sb_y0 = -p3_xlim * 0.90, p3_ylim * 0.88
     ax_p3_in.plot([sb_x0, sb_x0 + 1000.0], [sb_y0, sb_y0], color=INK, lw=0.9, solid_capstyle="butt", zorder=6)
     ax_p3_in.text(sb_x0 + 500.0, sb_y0 - 150.0, "1 mm", fontsize=5.2, color=INK, ha="center", va="bottom", zorder=6)
 
-    panel_letter(fig, 109.0, yr4 - 3.4, "f")
-    ax_f = ax_mm(fig, 122.0, yr4, 55.0, h4)
+    panel_letter(fig, 103.0, yr4 - 3.4, "f")
+    ax_f = ax_mm(fig, 117.0, yr4, 59.0, h4)
     plot_morans_comparison(ax_f, svg_df, cnv_markers)
     write_source_data(svg_df, cnv_markers)
 

@@ -1,13 +1,13 @@
 condition,method,runs,total_runs,percentage
-Claude Sonnet 5.5 (open-ended agent),SpaGCN (schema default),66,120,55.0
+Claude Sonnet 5.5 (open-ended agent),SpaGCN (default),66,120,55.0
 Claude Sonnet 5.5 (open-ended agent),STAGATE,53,120,44.17
 Claude Sonnet 5.5 (open-ended agent),GraphST,1,120,0.83
-Qwen3.8 27B (open-ended agent),SpaGCN (schema default),4,120,3.33
+Qwen3.8 27B (open-ended agent),SpaGCN (default),4,120,3.33
 Qwen3.8 27B (open-ended agent),STAGATE,33,120,27.5
 Qwen3.8 27B (open-ended agent),GraphST,24,120,20.0
 Qwen3.8 27B (open-ended agent),BANKSY,22,120,18.33
-Qwen3.8 27B (open-ended agent),Leiden (non-spatial),36,120,30.0
+Qwen3.8 27B (open-ended agent),Leiden,36,120,30.0
 Qwen3.8 27B (open-ended agent),No domain call,1,120,0.83
-Claude Sonnet 5.5 (single tool call),SpaGCN (schema default),119,120,99.17
+Claude Sonnet 5.5 (single tool call),SpaGCN (default),119,120,99.17
 Claude Sonnet 5.5 (single tool call),STAGATE,1,120,0.83
-Qwen3.8 27B (single tool call),SpaGCN (schema default),120,120,100.0
+Qwen3.8 27B (single tool call),SpaGCN (default),120,120,100.0

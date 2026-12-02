@@ -26,8 +26,8 @@ from figure_style import (
     DOUBLE_COL,
     HAIRLINE,
     INK,
+    PANEL_LABEL_FONT,
     RUST,
-    add_panel_label,
     apply_style,
 )
 
@@ -52,7 +52,7 @@ def despine(ax: plt.Axes) -> None:
 def save_fig(fig: plt.Figure, stem: Path) -> None:
     for ext in ("pdf", "png"):
         out = stem.with_suffix(f".{ext}")
-        fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.02, facecolor="white")
+        fig.savefig(out, dpi=300, facecolor="white")
         print(f"Saved: {out.name}")
 
 
@@ -61,13 +61,14 @@ def save_fig(fig: plt.Figure, stem: Path) -> None:
 # =============================================================================
 def build_supp_fig3() -> None:
     apply_style()
+    plt.rcParams["savefig.bbox"] = "standard"
 
-    fig = plt.figure(figsize=(DOUBLE_COL, 2.85))
+    fig = plt.figure(figsize=(DOUBLE_COL, 2.95))
     gs = gridspec.GridSpec(
         1, 2, figure=fig,
         width_ratios=[1.12, 1.0],
-        wspace=0.34,
-        left=0.08, right=0.98, top=0.86, bottom=0.18,
+        wspace=0.32,
+        left=0.10, right=0.985, top=0.82, bottom=0.19,
     )
 
     # ── Panel a: OSCC 3-method deconvolution triangulation ──
@@ -102,7 +103,7 @@ def build_supp_fig3() -> None:
                 if m_name == "RCTD" and ct in ("CAF (Myofibroblast)", "Myocyte"):
                     ax_a.text(
                         0.15, yi + dy, "n.e. (<25 ref. cells)",
-                        fontsize=5.0, color=GREY, va="center", ha="left", style="italic",
+                        fontsize=5.2, color=GREY, va="center", ha="left", style="italic",
                     )
                 continue
             lfc = float(row["median_log2fc"].iloc[0])
@@ -126,7 +127,7 @@ def build_supp_fig3() -> None:
     ax_a.invert_yaxis()
     ax_a.set_xlim(-1.2, 4.2)
     ax_a.set_xticks([-1, 0, 1, 2, 3, 4])
-    ax_a.set_xlabel(r"Median $\log_2$ fold change (LE / TC; filled, $q < 0.05$)", fontsize=6.5)
+    ax_a.set_xlabel(r"Median $\log_2$ fold change (LE / TC; filled, $q < 0.05$)", fontsize=7.3)
     ax_a.text(-0.6, -0.75, r"$\leftarrow$ TC enriched", fontsize=5.3, color=COBALT, ha="center", va="bottom")
     ax_a.text(2.0, -0.75, r"LE enriched $\rightarrow$", fontsize=5.3, color=RUST, ha="center", va="bottom")
 
@@ -177,24 +178,28 @@ def build_supp_fig3() -> None:
         )
         ax_b.text(px[i], 99.5, f"{eps2[i]:.2f}", ha="center", va="center", fontsize=5.1, color=SLATE)
 
-    ax_b.text(-0.42, 99.5, r"$\varepsilon^2$:", ha="right", va="center", fontsize=5.2, fontweight="bold", color=SLATE)
+    t_eps = ax_b.text(-0.46, 99.5, r"$\varepsilon$", ha="right", va="center", fontsize=6.4, fontweight="bold", color=SLATE)
+    ax_b.annotate("2", xy=(1, 0.55), xycoords=t_eps, xytext=(0.4, 0), textcoords="offset points",
+                  fontsize=5.2, fontweight="bold", color=SLATE, ha="left", va="bottom")
     ax_b.axhline(93.5, color=HAIRLINE, lw=0.5, ls=(0, (2, 2)), zorder=2)
 
     ax_b.set_xlim(-0.82, len(patients) - 0.35)
     ax_b.set_xticks(px)
-    ax_b.set_xticklabels([f"{p}\n({k} cl.)" for p, k in zip(patients, hgsoc["n_clusters"])], fontsize=5.6, color=INK)
+    ax_b.set_xticklabels([f"{p}\n($k$ = {k})" for p, k in zip(patients, hgsoc["n_clusters"])], fontsize=5.4, color=INK)
     ax_b.set_ylim(0, 106)
     ax_b.set_yticks([0, 20, 40, 60, 80])
+    ax_b.spines["left"].set_bounds(0, 80)
     ax_b.set_ylabel("Same-cluster 6-nearest neighbors (%)", fontsize=6.5)
-    ax_b.set_xlabel("HGSOC patient (number of CNV clusters)", fontsize=6.5)
+    ax_b.set_xlabel("HGSOC patient ($k$, number of CNV clusters)", fontsize=6.5)
 
     ax_b.legend(
         loc="lower left", bbox_to_anchor=(-0.04, 1.02),
         ncol=1, frameon=False, fontsize=5.4, handlelength=1.0, handletextpad=0.4,
     )
 
-    add_panel_label(ax_a, "a", x=-0.12, y=1.14)
-    add_panel_label(ax_b, "b", x=-0.12, y=1.14)
+    fw, fh = fig.get_size_inches() * 25.4
+    fig.text(2.0 / fw, 1 - 4.5 / fh, "a", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
+    fig.text(92.0 / fw, 1 - 4.5 / fh, "b", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
 
     save_fig(fig, FIG_DIR / "supp_fig3")
     plt.close(fig)
