@@ -248,28 +248,43 @@ def plot_morans_comparison(ax, svg_df, cnv_markers):
     print(f"    CNV markers: n={len(cnv_I)}, median={np.median(cnv_I):.4f}")
     print(f"    Other genes: n={len(bg_I)}, median={np.median(bg_I):.4f}")
 
-    bp = ax.boxplot([cnv_I, bg_I], positions=[0, 1], widths=0.42, patch_artist=True, showfliers=False,
+    bp = ax.boxplot([cnv_I, bg_I], positions=[0, 1], widths=0.36, patch_artist=True, showfliers=False,
                     medianprops=dict(color=INK, lw=0.9), whiskerprops=dict(lw=0.5, color=INK),
                     capprops=dict(lw=0.5, color=INK), boxprops=dict(lw=0.5, color=INK), zorder=2)
     bp["boxes"][0].set_facecolor(COBALT_LIGHT)
     bp["boxes"][1].set_facecolor("#ECECEC")
 
-    rng = np.random.default_rng(42)
-    ax.scatter(rng.normal(0, 0.07, len(cnv_I)), cnv_I, s=5, c=COBALT, edgecolors="white",
-               linewidths=0.2, alpha=0.9, rasterized=True, zorder=3)
-    rng = np.random.default_rng(42)
-    n_show = min(200, len(bg_I))
-    bg_sample = rng.choice(bg_I, n_show, replace=False)
-    ax.scatter(rng.normal(1, 0.07, n_show), bg_sample, s=2, c="#9A9A9A", edgecolors="none",
-               alpha=0.6, rasterized=True, zorder=3)
+    # Right-side half-violin density envelope for all 19,125 other genes + 200 order-statistic quantiles
+    # spanning minimum to maximum (0.79), preserving exact upper-tail consistency with panel e!
+    hist_cnt, hist_edges = np.histogram(bg_I, bins=np.linspace(float(bg_I.min()), float(bg_I.max()), 48))
+    hist_y = 0.5 * (hist_edges[:-1] + hist_edges[1:])
+    # Sqrt-scaled width so both the sharp mode near 0.02 and the upper tail up to 0.79 are visible
+    violin_w = 0.24 * np.sqrt(hist_cnt / max(hist_cnt.max(), 1))
+    ax.fill_betweenx(hist_y, 1.0, 1.0 + violin_w, facecolor="#DCDCDC", edgecolor="#B0B0B0",
+                     linewidth=0.35, alpha=0.75, zorder=1.5)
 
-    label_y = {"KRT7": 0.30, "CD14": 0.17, "CDH5": 0.06}
+    rng = np.random.default_rng(42)
+    ax.scatter(rng.normal(0, 0.065, len(cnv_I)), cnv_I, s=5, c=COBALT, edgecolors="white",
+               linewidths=0.2, alpha=0.9, rasterized=True, zorder=3)
+    rng_bg = np.random.default_rng(42)
+    n_show = min(200, len(bg_I))
+    sort_order = np.argsort(bg_I, kind="mergesort")
+    q_positions = np.round(np.linspace(0, len(bg_I) - 1, n_show)).astype(int)
+    idx = sort_order[q_positions]
+    bg_sample = bg_I[idx]
+    ax.scatter(1.0 + np.abs(rng_bg.normal(0.03, 0.045, n_show)), bg_sample, s=2.2, c="#8C8C8C",
+               edgecolors="none", alpha=0.68, rasterized=True, zorder=3)
+
+    marker_lineage = {"KRT7": "epithelial", "CD14": "macrophage", "CDH5": "endothelial"}
+    label_y = {"KRT7": 0.33, "CD14": 0.18, "CDH5": 0.05}
     for g in CELLTYPE_MARKER_GENES:
         v = svg_df.loc[g, "I"]
         ax.scatter(1, v, s=14, c=RUST, edgecolors="white", linewidths=0.4, zorder=5)
-        ax.annotate(g, xy=(1, v), xytext=(1.42, label_y[g]), fontsize=6, fontstyle="italic", color=RUST,
-                    ha="left", va="center", zorder=6,
-                    arrowprops=dict(arrowstyle="-", color=RUST, lw=0.4, shrinkA=0.5, shrinkB=2.2))
+        t_g = ax.annotate(g, xy=(1, v), xytext=(1.34, label_y[g]), fontsize=5.6, fontstyle="italic",
+                          color=RUST, ha="left", va="center", zorder=6,
+                          arrowprops=dict(arrowstyle="-", color=RUST, lw=0.4, shrinkA=0.5, shrinkB=2.2))
+        ax.annotate(f" ({marker_lineage[g]})", xy=(1, 0.5), xycoords=t_g, fontsize=5.1,
+                    color=INK_SOFT, ha="left", va="center", zorder=6)
 
     delta_df = pd.read_csv(STATS_DIR / "cliffs_delta_cnv_vs_background.csv")
     d, lo, hi = delta_df[["cliffs_delta", "ci_lower", "ci_upper"]].values[0]
@@ -284,18 +299,16 @@ def plot_morans_comparison(ax, svg_df, cnv_markers):
                         f"Other\ngenes\n$n$ = {len(bg_I):,}"], fontsize=6, linespacing=1.15)
     ax.tick_params(axis="x", length=0, pad=3)
     ax.tick_params(axis="y", pad=1.5)
-    ax.set_xlim(-0.5, 1.95)
+    ax.set_xlim(-0.48, 2.38)
     ax.set_ylim(-0.1, 1.05)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
     ax.spines["left"].set_bounds(0, 0.8)
     ax.set_ylabel("Moran's $I$")
 
     # Source data of panel f: every gene of the two groups with its Moran's I, the cell type markers
-    # marked on the other genes, and the random subset of 200 other genes drawn as points.
+    # marked on the other genes, and the 200 quantile-stratified other genes drawn as points.
     cnv_genes = svg_df.index[svg_df.index.isin(cnv_in)]
     bg_genes = svg_df.index[svg_df.index.isin(genes - cnv_in)]
-    idx = np.random.default_rng(42).choice(len(bg_I), n_show, replace=False)
-    assert np.array_equal(bg_I[idx], bg_sample)
     shown = np.zeros(len(bg_I), bool)
     shown[idx] = True
     sd = pd.concat([
@@ -435,6 +448,7 @@ def main():
     ax_c.set_yticks([0, 0.25, 0.5, 0.75, 1])
     ax_c.set_yticklabels(["0", "0.25", "0.50", "0.75", "1"])
     ax_c.set_ylabel("Mean cell type proportion")
+    ax_c.set_xlabel("HGSOC patient", labelpad=2)
     ax_c.spines["bottom"].set_visible(False)
     # legend in stack order (top of the stack first)
     lx, ly0, dy = 76.5, yr3 + 1.6, h3 / len(CELLTYPES) * 0.98
@@ -466,7 +480,9 @@ def main():
     ax_d1.set_xticklabels([])
     ax_d1.tick_params(axis="x", length=0)
     ax_d1.spines["bottom"].set_visible(False)
-    ax_d1.set_ylabel("Tumor-enriched\nspots (%)", linespacing=1.20)
+    ax_d1.set_ylabel("Tumor-enriched\nspots (\u22650.15, %)", linespacing=1.18)
+    ax_d1.text(4.5, 86, "Dark: top 3 burden", fontsize=5.05, color=TOP_GREY,
+               fontweight="bold", ha="center", va="center")
 
     ax_d2 = ax_mm(fig, xd, yr3 + hd + 5.0, wd, hd)
     mean_cnv = cnv_stats["mean_cnv_score"].values
@@ -512,6 +528,7 @@ def main():
     ax_d2.tick_params(axis="x", length=0, pad=2)
     ax_d2.spines["bottom"].set_visible(False)
     ax_d2.set_ylabel("CNV score\n(mean \u00b1 SD)", linespacing=1.20)
+    ax_d2.set_xlabel("HGSOC patient", labelpad=2)
     for a in (ax_d1, ax_d2):
         a.tick_params(axis="y", pad=1.5)
 

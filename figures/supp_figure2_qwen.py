@@ -19,14 +19,17 @@ import matplotlib.gridspec as gridspec
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import Normalize
 from matplotlib.patches import Patch
 
 from figure_style import (
+    CMAP_SEQUENTIAL,
     COBALT,
     COBALT_MID,
     DOUBLE_COL,
     HAIRLINE,
     INK,
+    INK_SOFT,
     PANEL_LABEL_FONT,
     RUST,
     apply_style,
@@ -85,9 +88,9 @@ def build_supp_fig2() -> None:
     fig = plt.figure(figsize=(DOUBLE_COL, 2.95))
     gs = gridspec.GridSpec(
         1, 2, figure=fig,
-        width_ratios=[0.95, 1.25],
-        wspace=0.28,
-        left=0.095, right=0.985, top=0.81, bottom=0.20,
+        width_ratios=[0.88, 1.32],
+        wspace=0.48,
+        left=0.09, right=0.935, top=0.80, bottom=0.22,
     )
 
     # ── Panel a: Overall (failed = 0) vs. Completed runs only ARI ──
@@ -103,8 +106,8 @@ def build_supp_fig2() -> None:
 
     rng = np.random.default_rng(42)
     x_pos = np.arange(len(sys_order))
-    offset = 0.16
-    bar_w = 0.28
+    offset = 0.175
+    bar_w = 0.27
 
     source_a_rows = []
     for xi, (sys_key, sys_label, col) in enumerate(sys_order):
@@ -123,14 +126,15 @@ def build_supp_fig2() -> None:
         boots_comp = [rng.choice(sec_comp, size=len(sec_comp), replace=True).mean() for _ in range(4000)]
         comp_lo, comp_hi = np.percentile(boots_comp, [2.5, 97.5])
 
+        dx_lbl = 0.032 if sys_key in ("chatspatial", "chatspatial_single") else 0.0
         ax_a.bar(
             xi - offset, all_mean, width=bar_w,
             color=col, edgecolor=col, linewidth=0.6, zorder=3,
         )
         ax_a.plot([xi - offset, xi - offset], [all_lo, all_hi], color=INK, lw=0.8, zorder=4)
         ax_a.text(
-            xi - offset, all_hi + 0.012, f"{all_mean:.3f}",
-            ha="center", va="bottom", fontsize=5.3, fontweight="bold", color=col,
+            xi - offset - dx_lbl, all_hi + 0.012, f"{all_mean:.3f}",
+            ha="center", va="bottom", fontsize=5.2, fontweight="bold", color=col,
         )
 
         ax_a.bar(
@@ -139,8 +143,8 @@ def build_supp_fig2() -> None:
         )
         ax_a.plot([xi + offset, xi + offset], [comp_lo, comp_hi], color=INK, lw=0.8, zorder=4)
         ax_a.text(
-            xi + offset, comp_hi + 0.012, f"{comp_mean:.3f}",
-            ha="center", va="bottom", fontsize=5.3, color=INK,
+            xi + offset + dx_lbl, comp_hi + 0.012, f"{comp_mean:.3f}",
+            ha="center", va="bottom", fontsize=5.2, color=INK,
         )
 
         is_cs = sys_key.startswith("chatspatial")
@@ -181,30 +185,23 @@ def build_supp_fig2() -> None:
         columnspacing=0.9,
     )
 
-    # ── Panel b: Per-section completed run counts (out of 10) across 12 DLPFC sections ──
+    # ── Panel b: 4 x 12 annotated tile matrix of per-section completed runs (of 10) ──
     ax_b = fig.add_subplot(gs[0, 1])
-    despine(ax_b)
 
     sections = sorted(qwen_runs["section"].unique())
-    sx = np.arange(len(sections))
-    bw = 0.20
-
     series_b = [
-        ("chatspatial", "ChatSpatial agent", COBALT, -1.5 * bw),
-        ("chatspatial_single", "ChatSpatial single call", COBALT_MID, -0.5 * bw),
-        ("stagent", "STAgent", RUST, +0.5 * bw),
-        ("spatialagent", "SpatialAgent", SLATE, +1.5 * bw),
+        ("chatspatial", "ChatSpatial\nagent", COBALT),
+        ("chatspatial_single", "ChatSpatial\nsingle call", COBALT_MID),
+        ("stagent", "STAgent", RUST),
+        ("spatialagent", "SpatialAgent", SLATE),
     ]
 
+    mat_counts = np.zeros((len(series_b), len(sections)), dtype=int)
     source_b_rows = []
-    for sys_key, sys_lbl, col, dx in series_b:
+    for r_i, (sys_key, sys_lbl, col) in enumerate(series_b):
         sub = qwen_runs[qwen_runs["system"] == sys_key]
         counts = [int(sub[sub["section"] == sec]["ari"].notna().sum()) for sec in sections]
-        ax_b.bar(
-            sx + dx, counts, width=bw * 0.92,
-            color=col, edgecolor="white", linewidth=0.3, zorder=3,
-            label=sys_lbl,
-        )
+        mat_counts[r_i, :] = counts
         for sec, cnt in zip(sections, counts):
             sec_sub = sub[sub["section"] == sec]
             source_b_rows.append({
@@ -216,23 +213,64 @@ def build_supp_fig2() -> None:
                 "mean_ari_completed": round(float(sec_sub["ari"].dropna().mean()), 4) if cnt > 0 else np.nan,
             })
 
-    ax_b.axhline(10, color=HAIRLINE, lw=0.5, ls=(0, (2, 2)), zorder=2)
-    ax_b.set_xticks(sx)
-    ax_b.set_xticklabels(sections, fontsize=5.4, rotation=35, ha="right", color=INK)
-    ax_b.set_ylim(0, 11.2)
-    ax_b.set_yticks([0, 2, 4, 6, 8, 10])
-    ax_b.spines["left"].set_bounds(0, 10)
-    ax_b.set_ylabel("Completed runs per section (of 10)", fontsize=6.4)
-    ax_b.set_xlabel("DLPFC Visium section (Qwen3.8 27B local execution)", fontsize=6.4)
-    ax_b.legend(
-        loc="lower left", bbox_to_anchor=(-0.02, 1.02),
-        ncol=2, frameon=False, fontsize=5.2, handlelength=0.9, handletextpad=0.35,
-        columnspacing=0.8,
+    norm_b = Normalize(vmin=2.0, vmax=10.0)
+    mesh_b = ax_b.pcolormesh(
+        np.arange(len(sections) + 1) - 0.5,
+        np.arange(len(series_b) + 1) - 0.5,
+        mat_counts,
+        cmap=CMAP_SEQUENTIAL, norm=norm_b,
+        edgecolors="white", linewidth=1.2, zorder=2,
     )
+    for r_i, (sys_key, _, sys_col) in enumerate(series_b):
+        tot_ok = int(mat_counts[r_i].sum())
+        for c_j in range(len(sections)):
+            v = int(mat_counts[r_i, c_j])
+            tc = "white" if v >= 7 else INK
+            ax_b.text(
+                c_j, r_i, str(v), ha="center", va="center",
+                fontsize=5.6, fontweight="bold" if v == 10 else "normal",
+                color=tc, zorder=3,
+            )
+        ax_b.text(
+            len(sections) - 0.30, r_i, f"{tot_ok}/120",
+            ha="left", va="center", fontsize=5.3, fontweight="bold",
+            color=sys_col, clip_on=False,
+        )
+    ax_b.text(
+        len(sections) - 0.30, -0.68, "Total",
+        ha="left", va="bottom", fontsize=5.2, fontweight="bold",
+        color=INK_SOFT, clip_on=False,
+    )
+    ax_b.set_xlim(-0.5, len(sections) - 0.5)
+    ax_b.set_ylim(len(series_b) - 0.5, -0.5)
+    ax_b.set_xticks(np.arange(len(sections)))
+    ax_b.set_xticklabels(sections, fontsize=5.4, rotation=35, ha="right", rotation_mode="anchor", color=INK)
+    ax_b.set_yticks(np.arange(len(series_b)))
+    ax_b.set_yticklabels([s[1] for s in series_b], fontsize=5.5, linespacing=1.05)
+    for tick, (_, _, col) in zip(ax_b.get_yticklabels(), series_b):
+        tick.set_color(col)
+        if col in (COBALT, COBALT_MID):
+            tick.set_fontweight("bold")
+    ax_b.tick_params(axis="y", length=0, pad=3)
+    ax_b.tick_params(axis="x", length=2, pad=1.5)
+    for sp in ax_b.spines.values():
+        sp.set_visible(False)
+    ax_b.set_xlabel("DLPFC Visium section (Qwen3.8 27B local execution)", fontsize=6.4)
+
+    # Compact horizontal colorbar above Panel b
+    pos_b = ax_b.get_position()
+    cax_b = fig.add_axes([pos_b.x0 + 0.19, pos_b.y1 + 0.055, 0.14, 0.024])
+    cb_b = fig.colorbar(mesh_b, cax=cax_b, orientation="horizontal", ticks=[3, 6, 10])
+    cb_b.ax.set_xticklabels(["3", "6", "10"])
+    cb_b.outline.set_visible(False)
+    cb_b.ax.xaxis.set_ticks_position("top")
+    cb_b.ax.tick_params(labelsize=5.1, length=1.5, width=0.4, pad=0.8)
+    fig.text(pos_b.x0, pos_b.y1 + 0.067, "Completed runs (of 10):", fontsize=5.4,
+             color=INK, ha="left", va="center")
 
     fw, fh = fig.get_size_inches() * 25.4
     fig.text(2.0 / fw, 1 - 4.5 / fh, "a", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
-    fig.text(80.5 / fw, 1 - 4.5 / fh, "b", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
+    fig.text(74.5 / fw, 1 - 4.5 / fh, "b", **{**PANEL_LABEL_FONT, "color": INK}, va="baseline", ha="left")
 
     save_fig(fig, FIG_DIR / "supp_fig2")
     plt.close(fig)

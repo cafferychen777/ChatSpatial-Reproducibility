@@ -280,8 +280,8 @@ SYSTEM_MARKERS = {"ChatSpatial agent": "o", "ChatSpatial single call": "D",
 # ── schema levels: single-hue cobalt ramp (full schema = ChatSpatial's own setting) ──
 SCHEMA_COLORS = {"Full": COBALT, "Bare": COBALT_MID, "None": COBALT_LIGHT, "No schema": COBALT_LIGHT, "Minimal": COBALT_LIGHT}
 
-# ── LLMs in the ablation ──
-MODEL_COLORS = {"Claude Haiku 4.5": "#1A1A1A", "Gemini 2.5 Flash": "#6E6E6E", "GPT-5.4": "#969696"}
+# ── LLMs in the ablation (distinct muted colorblind-safe hues, separate from system cobalt/rust) ──
+MODEL_COLORS = {"Claude Haiku 4.5": "#222222", "Gemini 2.5 Flash": "#2A8C82", "GPT-5.4": "#B8862D"}
 MODEL_MARKERS = {"Claude Haiku 4.5": "s", "Gemini 2.5 Flash": "o", "GPT-5.4": "D"}
 
 # ── backend access (Fig. 3) ──

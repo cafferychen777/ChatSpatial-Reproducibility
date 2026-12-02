@@ -394,14 +394,16 @@ C2 = (694, 1006)     # validation / execution check
 C3 = (1062, 1298)    # variable partitions / wrapper
 C4 = (1348, 1580)    # unrecorded result / result + record
 C5 = (1628, 1800)    # re-execution
-UT, UH = 66, 86      # uniform upper-lane card top & height
-A1 = UT + UH / 2     # upper (code-generation) lane axis = 109
-BT, BH = 216, 158    # uniform lower-lane card top & height
-A2 = BT + BH / 2     # lower (ChatSpatial) lane axis = 295
+UT, UH = 72, 84      # uniform upper-lane card top & height
+A1 = UT + UH / 2     # upper (code-generation) lane axis = 114
+BT, BH = 220, 156    # uniform lower-lane card top & height
+A2 = BT + BH / 2     # lower (ChatSpatial) lane axis = 298
 
-# ---- Architectural lane backdrops (subtle grouping bands behind upper and lower lanes)
+# ---- Architectural lane backdrops + explicit lane headers
 rect(C1[0] - 12, UT - 10, C4[1] - C1[0] + 24, UH + 20, stroke=LANE_RUST_EDGE, fill=LANE_RUST_BG, sw=1.0, rx=12)
+text(C1[0] - 4, UT - 16, "Unconstrained code generation", size=5.2 * PT, weight="bold", fill=RUST)
 rect(C1[0] - 12, BT - 10, C5[1] - C1[0] + 24, BH + 20, stroke=LANE_COBALT_EDGE, fill=LANE_COBALT_BG, sw=1.0, rx=12)
+text(C1[0] - 4, BT - 16, "ChatSpatial schema-enforced execution", size=5.2 * PT, weight="bold", fill=COBALT)
 
 # ---- user request + Visium-style spatial tissue capture slide
 ic_person(mid(C0) - 20, 156, 1.0)
@@ -524,16 +526,16 @@ ic_container(C4[0] + 12 - 13, BLY - 7 - 13, 0.65, COBALT)
 lines(C4[0] + 32, BLY, ["Public container image; reproducibility", "verified on every release"],
       size=F_BODY, lh=25, fill=INK)
 
-# fail branch: tool layer -> explicit refusal -> back to the user
+# fail branch: tool layer -> explicit refusal -> back to the request / LLM channel (cleanly clear of tissue icon)
 RX_ = C2[0] + 26
 RY = 478
-arrow(f"M{RX_} {BT + BH}V{RY - 12}Q{RX_} {RY} {RX_ - 12} {RY}H{mid(C0) + 12}"
-      f"Q{mid(C0)} {RY} {mid(C0)} {RY - 12}V{BUB[1] + BUB[3] + 2}", color=INK_SOFT, sw=SW_THIN)
+arrow(f"M{RX_} {BT + BH}V{RY - 12}Q{RX_} {RY} {RX_ - 12} {RY}H{FX + 12}"
+      f"Q{FX} {RY} {FX} {RY - 12}V{A2 + 6}", color=INK_SOFT, sw=SW_THIN)
 text(RX_ - 10, BT + BH + 28, "fail", size=F_SMALL, fill=INK_SOFT, anchor="end")
-LBX = 434
-rect(LBX - 166, RY - 19, 396, 38, stroke=HAIRLINE, fill="#FFFFFF", sw=1.2, rx=19)
-ic_xcircle(LBX - 148, RY - 13, 0.65, c=INK_SOFT)
-text(LBX - 110, RY + 7, "Explicit refusal with reason", size=F_BODY, weight="bold", fill=INK)
+LBX = 486
+rect(LBX - 186, RY - 19, 396, 38, stroke=HAIRLINE, fill="#FFFFFF", sw=1.2, rx=19)
+ic_xcircle(LBX - 168, RY - 13, 0.65, c=INK_SOFT)
+text(LBX - 130, RY + 7, "Explicit refusal with reason", size=F_BODY, weight="bold", fill=INK)
 add('</g>')
 
 # subtle rules separating Row 1 (Panel a) and Row 2 columns (Panels b, c, d)
@@ -572,8 +574,8 @@ for r_idx, row_p in enumerate(mpills_rows):
         pill(px_, fy + 10 + r_idx * 27, pw, 22, mname, stroke=COBALT_LIGHT, fill=CARD_BG, text_fill=INK,
              size=5.1 * PT, mono=False, dot_color=mcol)
         px_ += pw + 9
-pill(cx0 + 11, fy + 10 + 2 * 27, 94, 22, "aestetik", stroke=NEUTRAL_LIGHT, fill=CARD_BG, text_fill=INK_SOFT,
-     size=5.1 * PT, mono=False, dot_color="#94A3B8")
+pill(cx0 + 11, fy + 10 + 2 * 27, 138, 22, "aestetik (H&E)", stroke=NEUTRAL_LIGHT, fill=CARD_BG, text_fill=INK_SOFT,
+     size=5.05 * PT, mono=False, dot_color="#94A3B8")
 
 # 2. n_domains (bounded integer slider!)
 fy2 = fy + 114
@@ -617,7 +619,7 @@ PER_DOT, MAX_DOTS = 30, 30
 rect(LX0, cy0, LX1 - LX0, ch, stroke=EDGE, fill="#FFFFFF", sw=SW_BOX, rx=8, shadow=True)
 top_band(LX0, cy0, LX1 - LX0, 42, CARD_BG, rx=8)
 add(f'<path d="M{LX0} {cy0 + 42}H{LX1}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.2"/>')
-text(mid((LX0, LX1)), cy0 + 28, "Valid configuration grid", size=F_BODY, weight="bold", anchor="middle")
+text(mid((LX0, LX1)), cy0 + 28, "Discretized benchmark grid", size=5.45 * PT, weight="bold", anchor="middle")
 text(mid((LX0, LX1)), cy0 + 62, "1 dot \u2248 30 configurations", size=5.2 * PT, fill=INK_SOFT, anchor="middle")
 
 ROW_Y0, ROW_STEP = cy0 + 91, 38.5
@@ -637,7 +639,7 @@ for m, (meth, n) in enumerate(N_CONF.items()):
 add(f'<path d="M{LX0 + 12} {cy0 + 314}H{LX1 - 12}" stroke="{NEUTRAL_LIGHT}" stroke-width="1.0"/>')
 arrow(f"M{cx0 + cw} {cy0 + ch / 2}H{LX0 - 2}", color=COBALT)
 text(mid((LX0, LX1)), cy0 + 340, "2,724 configurations", size=5.8 * PT, weight="bold", anchor="middle", fill=INK)
-text(mid((LX0, LX1)), cy0 + 363, "per section · 6 spatial methods", size=5.1 * PT, anchor="middle", fill=INK_SOFT)
+text(mid((LX0, LX1)), cy0 + 363, "6 coordinate-based methods", size=5.15 * PT, anchor="middle", fill=INK_SOFT)
 
 # badge 3
 B3Y = cy0 + ch + 40
@@ -703,8 +705,8 @@ def env_card(col, title, state_obj, routes, pkgs):
     add(f'<path d="M{x0 + 11} {EY + 71}H{x1 - 11}" stroke="{COBALT_LIGHT}" stroke-width="1.0"/>')
     for r_i, (lhs, rhs) in enumerate(routes):
         ry_ = EY + 91 + r_i * 23.5
-        text(x0 + 6, ry_, f"{lhs} →", size=5.02 * PT, weight="bold", fill=NAVY)
-        text(x1 - 6, ry_, rhs, size=5.02 * PT, weight="bold", fill=INK, anchor="end")
+        text(x0 + 10, ry_, f"{lhs} →", size=5.02 * PT, weight="bold", fill=NAVY)
+        text(x1 - 10, ry_, rhs, size=5.02 * PT, weight="bold", fill=INK, anchor="end")
     # 6 package pills (3 rows x 2 columns) below expression-routing box
     pw = (w - 22) / 2
     for idx, pkg in enumerate(pkgs):
@@ -715,11 +717,11 @@ def env_card(col, title, state_obj, routes, pkgs):
 
 
 env_card(PX, "Python runtime", "AnnData · Multi-scale",
-         [("counts", "Deconv · SVG"), ("log1p", "Markers · CCC"), ("Pearson", "PCA · Moran's I")],
+         [("counts", "Deconv · SVG"), ("log1p", "Markers · CCC"), ("resid.", "PCA · Moran's I")],
          ["Scanpy", "Squidpy", "STAGATE", "GraphST", "scVelo", "CellRank"])
 env_card(RX, "R runtime", "Seurat / SCE · Assays",
-         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("Pearson", "sctransform")],
-         ["Seurat", "CellChat", "CARD", "RCTD", "SPARK-X", "SPOTlight"])
+         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("resid.", "Seurat PCA")],
+         ["Seurat", "CellChat", "CARD", "RCTD", "SPARK-X", "sctransform"])
 
 # rpy2: two-way link directly between AnnData and Seurat/SCE state boxes!
 BRY = EY + 95
@@ -757,10 +759,9 @@ for k, (lab, n) in enumerate(cats):
     yc = R0 + k * PITCH
     text(BAR_X - 12, yc + 6.8, lab, size=F_BODY, anchor="end")
     bw = BAR_MAX * n / 13
-    # Full-width subtle background track + cobalt progress bar
-    add(f'<rect x="{BAR_X}" y="{yc - BAR_H / 2:.1f}" width="{BAR_MAX}" height="{BAR_H}" rx="4" fill="{TRACK_FILL}"/>')
+    # Clean horizontal bar without full-width "progress bar" track, count directly adjacent
     add(f'<rect x="{BAR_X}" y="{yc - BAR_H / 2:.1f}" width="{bw:.1f}" height="{BAR_H}" rx="4" fill="{COBALT}"/>')
-    text(BAR_X + BAR_MAX + 12, yc + 6.8, str(n), size=F_SMALL, weight="bold", fill=INK)
+    text(BAR_X + bw + 10, yc + 6.8, str(n), size=F_SMALL, weight="bold", fill=INK)
 add('</g>')
 
 add("</svg>")

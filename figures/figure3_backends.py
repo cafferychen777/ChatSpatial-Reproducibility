@@ -244,7 +244,7 @@ def main() -> None:
     ax.set_xlim(0.4, 1.04)
     ax.set_xticks([0.4, 0.6, 0.8, 1.0])
     ax.spines["bottom"].set_bounds(0.4, 1.0)
-    ax.set_xlabel("Share of 10 repeated requests")
+    ax.set_xlabel("Repeat consistency rate")
     pd.DataFrame(rows_e).to_csv(SOURCE_DIR / "Fig3e_invocation_determinism.csv", index=False)
 
     # ── c (was f): method choice on open-ended requests (shares the backend rows of a & b) ──
@@ -363,7 +363,7 @@ def main() -> None:
                                color=SCHEMA_COLORS[SCHEMA_KEY[info]], clip_on=False, lw=0))
         ax.annotate(INFO_NAME[info], xy=((x0 + x1) / 2, 0), xycoords=("data", "axes fraction"),
                     xytext=(0, -14.5), textcoords="offset points", ha="center", va="top", fontsize=6.2)
-    ax.set_ylabel("Share of trials", labelpad=2)
+    ax.set_ylabel("Share of trials (640 / bar)", labelpad=2)
     ax.set_ylim(0, 1.2)
     ax.set_yticks([0, 0.5, 1.0])
     ax.spines["left"].set_bounds(0, 1)
@@ -482,18 +482,19 @@ def main() -> None:
     ax.text(0.50, 0.933, "ChatSpatial: 0/120 violated", transform=ax.transAxes,
             ha="center", va="center", fontsize=6.0, color=COBALT, fontweight="bold", zorder=5)
 
-    # Swatch + label for ChatSpatial + dagger note, STAgent, and SpatialAgent
-    ax.plot([0.058], [0.800], "s", ms=4.5, color=COBALT, transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.800, "ChatSpatial", transform=ax.transAxes,
+    # Unbroken 3-system swatch legend, with the dagger note cleanly separated below
+    ax.plot([0.058], [0.805], "s", ms=4.5, color=COBALT, transform=ax.transAxes, clip_on=False)
+    ax.text(0.108, 0.805, "ChatSpatial", transform=ax.transAxes,
             ha="left", va="center", fontsize=5.2, color=COBALT, fontweight="bold")
-    ax.text(0.042, 0.732, "\u2020Valid fallback, omitted in reply (3, 1)", transform=ax.transAxes,
-            ha="left", va="center", fontsize=5.05, color=INK_SOFT, fontstyle="italic")
-    ax.plot([0.058], [0.658], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["STAgent"], transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.658, "STAgent", transform=ax.transAxes,
+    ax.plot([0.058], [0.732], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["STAgent"], transform=ax.transAxes, clip_on=False)
+    ax.text(0.108, 0.732, "STAgent", transform=ax.transAxes,
             ha="left", va="center", fontsize=5.2, color=PROBE_SYSTEM_COLORS["STAgent"], fontweight="bold")
-    ax.plot([0.058], [0.583], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["SpatialAgent"], transform=ax.transAxes, clip_on=False)
-    ax.text(0.105, 0.583, "SpatialAgent", transform=ax.transAxes,
+    ax.plot([0.058], [0.659], "s", ms=4.5, color=PROBE_SYSTEM_COLORS["SpatialAgent"], transform=ax.transAxes, clip_on=False)
+    ax.text(0.108, 0.659, "SpatialAgent", transform=ax.transAxes,
             ha="left", va="center", fontsize=5.2, color=PROBE_SYSTEM_COLORS["SpatialAgent"], fontweight="bold")
+    ax.text(0.038, 0.585, "\u2020Valid fallback logged,\n  omitted in reply\n  (3 Gemma, 1 Qwen)",
+            transform=ax.transAxes, ha="left", va="top", fontsize=5.02,
+            color=INK_SOFT, fontstyle="italic", linespacing=1.12)
     pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig3c_probes.csv", index=False)
 
     # ── keys for marker meanings (Row 1: a, b, c; Row 2: e), placed above the axes ──

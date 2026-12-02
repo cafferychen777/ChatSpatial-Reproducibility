@@ -34,7 +34,7 @@ import matplotlib.patches as mpatches  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
-from matplotlib.colors import Normalize  # noqa: E402
+from matplotlib.colors import LinearSegmentedColormap, Normalize  # noqa: E402
 from PIL import Image as PILImage  # noqa: E402
 from scipy.spatial import cKDTree  # noqa: E402
 
@@ -83,6 +83,14 @@ COLOR_TC = REGION_COLORS["TC"]
 COLOR_LE = REGION_COLORS["LE"]
 COLOR_OTHER = "#C8D0D8"
 REGION_NAME = {"TC": "Tumor core", "LE": "Leading edge", "Other": "Other tissue"}
+
+# Dedicated continuous colormaps so 5c (Fibroblast) & 5g (LE ligand FN1) do not invert Tumor-core navy (#2E4A6B)
+CMAP_FIBRO = LinearSegmentedColormap.from_list(
+    "oscc_fibro", ["#F6F4F8", "#D9CEE6", "#9E84BD", "#68478D", "#3B1E5E"]
+)
+CMAP_LE_EXPR = LinearSegmentedColormap.from_list(
+    "oscc_le_expr", ["#FBF6EE", "#F2D4A7", "#DF9658", "#C0583C", "#7E2B19"]
+)
 
 # Panel f: ECM-syndecan axis named in the text, highlighted in ink; everything else grey
 ECM_SDC1_AXIS = {("COL1A1", "SDC1"), ("COL1A2", "SDC1"), ("FN1", "SDC1")}
@@ -281,20 +289,34 @@ def _draw_tc_le(ax: plt.Axes, sid: str) -> None:
         _scatter_spots(ax, sub["pixel_col"], sub["pixel_row"], pitch, color=col)
 
 
-def _region_key(ax: plt.Axes) -> None:
-    """Direct key for the TC/LE/Other colours under the lower-right corner of a map."""
-    x = 1.0
-    reg_cols = {"TC": COLOR_TC, "LE": COLOR_LE, "Other": "#8D99A6"}
+def _region_key(fig: plt.Figure, ax_left: plt.Axes, ax_right: plt.Axes) -> None:
+    """Shared TC/LE/Other domain key centered across panels a and b, cleanly below the Sample identifiers."""
+    W, H = fig.get_size_inches()
+    p_l, p_r = ax_left.get_position(), ax_right.get_position()
+    y_key = p_l.y0 - 0.245 / H
+    reg_cols = {"TC": COLOR_TC, "LE": COLOR_LE, "Other": "#7A8694"}
     dot_cols = {"TC": COLOR_TC, "LE": COLOR_LE, "Other": COLOR_OTHER}
-    for reg in ("Other", "LE", "TC"):
-        t = ax.text(x, -0.035, REGION_NAME[reg], transform=ax.transAxes, fontsize=5.6,
-                    color=reg_cols[reg], ha="right", va="top")
-        ax.figure.canvas.draw()
-        bb = t.get_window_extent().transformed(ax.transAxes.inverted())
-        x = bb.x0 - 0.015
-        ax.scatter([x - 0.012], [-0.035 - 0.5 * bb.height], transform=ax.transAxes, s=9,
-                   color=dot_cols[reg], linewidths=0, clip_on=False)
-        x -= 0.055
+    items = [("TC", "Tumor core"), ("LE", "Leading edge"), ("Other", "Other tissue")]
+    # Measure total width so the 3-item strip sits centered under a-b
+    fig.canvas.draw()
+    total_w = 0.0
+    widths = []
+    for reg, lbl in items:
+        tmp = fig.text(0, 0, lbl, fontsize=5.7)
+        w = tmp.get_window_extent().width / (fig.dpi * W)
+        tmp.remove()
+        widths.append(w)
+        total_w += 0.022 + w
+    gap_w = 0.032
+    total_w += gap_w * (len(items) - 1)
+    cx = 0.5 * (p_l.x0 + p_r.x1) - 0.5 * total_w
+    for (reg, lbl), w in zip(items, widths):
+        fig.add_artist(mpl.lines.Line2D([cx + 0.007], [y_key], marker="o", ms=3.3,
+                                        color=dot_cols[reg], ls="none", transform=fig.transFigure))
+        fig.text(cx + 0.020, y_key, lbl, fontsize=5.7, color=reg_cols[reg],
+                 fontweight="bold" if reg in ("TC", "LE") else "normal",
+                 ha="left", va="center")
+        cx += 0.022 + w + gap_w
 
 
 # ── Panel c: Fibroblast deconvolution map (s9, the section of b and g) ──
@@ -308,9 +330,9 @@ def draw_panel_c(fig: plt.Figure, ax: plt.Axes) -> None:
     merged = merged.sort_values("Fibroblast")
     vals = merged["Fibroblast"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
-                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, 1.0))
+                        cmap=CMAP_FIBRO, norm=Normalize(0, 1.0))
     _identifier(ax, "Sample 9")
-    _map_colorbar(fig, ax, sc, "Fibroblast proportion", [0, 0.5, 1])
+    _map_colorbar(fig, ax, sc, "Fibroblast (FlashDeconv)", [0, 0.5, 1])
 
 
 # ── Panel d: per-sample enrichment heatmap ────────────────────────
@@ -352,7 +374,7 @@ def draw_panel_d(fig: plt.Figure, ax: plt.Axes, key_y_in: float) -> None:
     ax.set_yticklabels([CELLTYPE_DISPLAY.get(c, c) for c in CELLTYPE_ORDER], fontsize=FS_TICK)
     ax.set_xticks(np.arange(n_c) + 0.5)
     ax.set_xticklabels([str(i + 1) for i in range(n_c)], fontsize=FS_TICK)
-    ax.set_xlabel("OSCC sample", fontsize=FS_LABEL, labelpad=2)
+    ax.set_xlabel("OSCC sample (FlashDeconv)", fontsize=FS_LABEL, labelpad=2)
     ax.tick_params(length=0, pad=2)
     for s in ax.spines.values():
         s.set_visible(False)
@@ -504,11 +526,11 @@ def draw_panel_f(ax: plt.Axes, key_y_in: float) -> None:
                 clip_on=False, solid_capstyle="butt")
         ax.text(xb + 0.009, 0.5 * (y0 + y1), "ECM–syndecan\naxis", fontsize=FS_SMALL,
                 color=INK, ha="left", va="center", linespacing=1.1, clip_on=False)
-    # Direction identifier in the row's key band
+    # Direction & method identifier in the row's key band
     H = ax.figure.get_size_inches()[1]
     tr = mpl.transforms.blended_transform_factory(ax.transAxes, ax.figure.transFigure)
-    ax.text(0.0, 1 - key_y_in / H, "Fibroblast \u2192 Cancer", transform=tr, fontsize=FS_TICK,
-            color=INK, ha="left", va="center")
+    ax.text(-0.18, 1 - key_y_in / H, "Fibroblast \u2192 Cancer (CellChat, 12 samples)",
+            transform=tr, fontsize=5.6, color=INK, ha="left", va="center")
 
 
 # ── Panel g: FN1 spatial expression (s9, the sample of panel b) ──
@@ -520,7 +542,7 @@ def draw_panel_g(fig: plt.Figure, ax: plt.Axes) -> None:
     merged = pos.merge(expr, left_on="barcode", right_index=True, how="inner").sort_values("FN1_lognorm")
     vals = merged["FN1_lognorm"].to_numpy(float)
     sc = _scatter_spots(ax, merged["pixel_col"], merged["pixel_row"], pitch, frac=SPOT_FRAC_CONT, c=vals,
-                        cmap=CMAP_SEQUENTIAL, norm=Normalize(0, max(5.4, float(np.nanmax(vals)))))
+                        cmap=CMAP_LE_EXPR, norm=Normalize(0, max(5.4, float(np.nanmax(vals)))))
     _identifier(ax, "Sample 9")
     _map_colorbar(fig, ax, sc, ("FN1", " (log-normalized)"), [0, 2.5, 5])
 
@@ -560,11 +582,11 @@ def draw_panel_h(ax: plt.Axes) -> None:
 
     rng = np.random.default_rng(5)
     for yp, (g, val, col) in zip(y_pos, rows):
-        ax.plot([0, val], [yp, yp], color=col, lw=0.9, zorder=2, solid_capstyle="butt")
+        ax.plot([0, val], [yp, yp], color=col, lw=0.8, alpha=0.82, zorder=2, solid_capstyle="butt")
         pts = per.loc[g].dropna().to_numpy(float)
-        ax.scatter(pts, yp + rng.uniform(-0.18, 0.18, len(pts)), s=4, color=col, alpha=0.45,
-                   linewidths=0, zorder=3)
-        ax.scatter([val], [yp], s=16, color=col, linewidths=0, zorder=4)
+        ax.scatter(pts, yp + rng.uniform(-0.19, 0.19, len(pts)), s=7, color=col, alpha=0.72,
+                   edgecolors="white", linewidths=0.32, zorder=3.5)
+        ax.scatter([val], [yp], s=20, color=col, edgecolors="white", linewidths=0.45, zorder=5)
 
     ax.set_yticks(y_pos)
     ax.set_yticklabels([r[0] for r in rows], fontsize=FS_TICK, fontstyle="italic")
@@ -701,7 +723,7 @@ def main() -> None:
     write_source_data()
 
     _finalize_spot_sizes(fig)
-    _region_key(ax_a)
+    _region_key(fig, ax_a, ax_b)
 
     _row_letters(fig, [(ax_a, "a"), (ax_b, "b"), (ax_c, "c")], top_in=0.07, dx_in=0.10)
     _row_letters(fig, [(ax_d, "d"), (ax_e, "e"), (ax_f, "f")], top_in=r2 - 0.40, dx_in=0.06)

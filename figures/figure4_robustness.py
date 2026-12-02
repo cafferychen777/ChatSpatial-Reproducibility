@@ -81,10 +81,10 @@ NOISE = [
     ("umi0.5", "50%", "thin"),
     ("umi0.25", "25%", "thin"),
     ("umi0.1", "10%", "thin"),
-    ("drop0.1", "−10%", "drop"),
-    ("drop0.3", "−30%", "drop"),
+    ("drop0.1", "90%", "drop"),
+    ("drop0.3", "70%", "drop"),
 ]
-NOISE_GROUPS = [("thin", "Count thinning\n(counts kept)"), ("drop", "Spot removal")]
+NOISE_GROUPS = [("thin", "Count thinning\n(counts kept)"), ("drop", "Spot subsampling\n(spots kept)")]
 PLATFORMS = ["Visium", "STARmap", "MERFISH"]
 SAMPLE_NAME = {"starmap": "STARmap", "abc_merfish": "MERFISH"}
 
@@ -181,6 +181,8 @@ def main() -> None:
     ax.set_ylabel("ARI range across\nschema-valid settings")
     ax.set_ylim(0, 0.8)
     ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8])
+    ax.text(0.03, 0.96, "Horizontal bar, median", transform=ax.transAxes,
+            fontsize=5.2, color=INK_SOFT, style="italic", ha="left", va="top")
     letters.append((ax, "a", 1))
     pd.DataFrame(rows_a).to_csv(SOURCE_DIR / "Fig4a_sensitivity.csv", index=False)
 
@@ -218,14 +220,9 @@ def main() -> None:
         x_exp = xb[idx_plat] + dodge[0]
         x_def = xb[idx_plat] + dodge[1]
         ax.plot([x_exp, x_def], [v_exp, v_exp], color=COBALT, lw=0.6, ls=":", zorder=2)
-        ax.annotate(
-            "",
-            xy=(x_def, v_def - 0.004),
-            xytext=(x_def, v_exp),
-            arrowprops=dict(arrowstyle="->", mutation_scale=4.6, color=COBALT, lw=0.75, shrinkA=0, shrinkB=0),
-            zorder=2,
-        )
-        ax.text(x_def + 0.04, v_def + 0.020, f"+{diff:.2f}", ha="center", va="bottom",
+        ax.plot([x_def, x_def], [v_exp, v_def], color=COBALT, lw=1.0, solid_capstyle="butt", zorder=2)
+        ax.plot([x_def, x_def], [v_def + 0.012, v_def + 0.030], color=COBALT, lw=0.5, zorder=2)
+        ax.text(x_def, v_def + 0.033, f"+{diff:.2f}", ha="center", va="bottom",
                 fontsize=5.3, fontweight="bold", color=COBALT)
     ax.set_xticks(xb)
     xt_labels = list(by_full.label)
@@ -288,8 +285,8 @@ def main() -> None:
             fontsize=5.4, fontweight="bold", color=COBALT)
     ax.text(xs[2] + 0.14, series["expert"][2] - 0.01, "Publication", ha="left", va="center",
             fontsize=5.3, color=INK_SOFT)
-    ax.text(xs[2] + 0.14, series["oracle"][2], "Best config.", ha="left", va="center",
-            fontsize=5.3, color=INK)
+    ax.text(xs[2] + 0.14, series["oracle"][2], "Pre-tuned best\n(frozen)", ha="left", va="center",
+            fontsize=5.2, color=INK, linespacing=1.05)
     ax.set_xticks(xs)
     ax.set_xticklabels([n for _, n, _ in NOISE], fontsize=6)
     ax.tick_params(axis="x", length=0, pad=2.5)
@@ -308,27 +305,26 @@ def main() -> None:
     pd.DataFrame(rows_c).to_csv(SOURCE_DIR / "Fig4c_noise.csv", index=False)
 
     # ── d: mean ARI of each method on each platform with the schema defaults; ranks annotated ──
-    hx0, hw = right_x0 + 0.44, 2.38
+    hx0, hw = right_x0 + 0.36, 2.36
     ax_d = ax = add_axes(fig, hx0, bot_y0 + 0.08, hw, bot_h - 0.08)
-    cax = add_axes(fig, hx0 + hw + 0.10, bot_y0 + 0.08, 0.06, bot_h - 0.08)
+    cax = add_axes(fig, hx0 + hw + 0.09, bot_y0 + 0.08, 0.06, bot_h - 0.08)
     sub = plat[plat.strategy == "default"].pivot(index="platform", columns="method", values="ari")
     sub = sub.loc[PLATFORMS, [k for k, _ in PLOT_METHODS]]
     cmap, norm = CMAP_SEQUENTIAL, Normalize(vmin=0.2, vmax=0.6)
     im = ax.pcolormesh(np.arange(sub.shape[1] + 1) - 0.5, np.arange(sub.shape[0] + 1) - 0.5, sub.values,
-                       cmap=cmap, norm=norm, edgecolors="white", linewidth=1.0)
+                       cmap=cmap, norm=norm, edgecolors="white", linewidth=1.1)
     ax.set_ylim(sub.shape[0] - 0.5, -0.5)
     ranks = sub.rank(axis=1, ascending=False).astype(int)
     for i in range(sub.shape[0]):
         for k in range(sub.shape[1]):
             v = sub.values[i, k]
-            tc = "white" if v >= 0.44 else text_colour_for(to_rgb(cmap(norm(v))))
-            ax.text(k, i - 0.1, f"{v:.2f}", ha="center", va="center", fontsize=6, color=tc)
-            ax.text(k, i + 0.22, f"#{ranks.values[i, k]}", ha="center", va="center", fontsize=5.2,
-                    color=tc, alpha=0.92 if tc == "white" else 0.85,
-                    fontweight="bold" if ranks.values[i, k] in (1, 2) else "normal")
-            if ranks.values[i, k] == 1:   # high-contrast double border on top-ranked method per platform
-                ax.add_patch(Rectangle((k - 0.47, i - 0.47), 0.94, 0.94, fill=False, ec=INK, lw=1.0, zorder=3))
-                ax.add_patch(Rectangle((k - 0.43, i - 0.43), 0.86, 0.86, fill=False, ec="white", lw=0.6, zorder=3))
+            tc = "white" if v >= 0.48 else INK
+            ax.text(k, i - 0.10, f"{v:.2f}", ha="center", va="center", fontsize=6, color=tc,
+                    fontweight="bold" if ranks.values[i, k] == 1 else "normal")
+            ax.text(k, i + 0.21, f"#{ranks.values[i, k]}", ha="center", va="center", fontsize=5.2,
+                    color=tc, fontweight="bold" if ranks.values[i, k] in (1, 2) else "normal")
+            if ranks.values[i, k] == 1:   # clean inset white frame on dark-navy #1 cells (no inter-row collision)
+                ax.add_patch(Rectangle((k - 0.42, i - 0.42), 0.84, 0.84, fill=False, ec="white", lw=1.1, zorder=3))
     ax.set_xticks(range(len(PLOT_METHODS)))
     ax.set_xticklabels([n for _, n in PLOT_METHODS], fontsize=5.8, color=INK)
     ax.set_yticks(range(len(PLATFORMS)))
@@ -341,7 +337,7 @@ def main() -> None:
     cb.solids.set_rasterized(False)   # keep the colour bar vector, like the heatmap
     cb.set_ticks([0.2, 0.4, 0.6])
     cb.ax.tick_params(length=2, width=0.5, pad=1.5, labelsize=5.8)
-    cb.set_label("Mean ARI", labelpad=3, fontsize=6)
+    cb.set_label("Mean ARI\n(schema defaults)", labelpad=3, fontsize=5.6, linespacing=1.1)
     letters.append((ax, "d", 2))
     plat.rename(columns={"ari": "mean_ari"}).to_csv(SOURCE_DIR / "Fig4d_platforms.csv", index=False)
 
@@ -363,7 +359,7 @@ def main() -> None:
             ],
         ),
         (
-            "DLPFC equal-weight\n(12 sections × 6)",
+            "DLPFC equal-wt.\ngrid (12 × 6)",
             [
                 ("within_method_parameters", vd_map[("global_equal_weighted", "within_method_parameters")], COBALT,
                  f"Parameters  {vd_map[('global_equal_weighted', 'within_method_parameters')]:.1f}%", "white"),
@@ -375,7 +371,7 @@ def main() -> None:
             ],
         ),
         (
-            "Cross-platform\n(3 platforms × 6)",
+            "Cross-platform\ndefaults (3 × 6)",
             [
                 ("method_x_platform", vd_map[("cross_platform_default", "method_x_platform")], RUST,
                  f"Method × platform {vd_map[('cross_platform_default', 'method_x_platform')]:.1f}%", "white"),
@@ -386,6 +382,7 @@ def main() -> None:
             ],
         ),
     ]
+    ax.axhline(1.5, color=INK_SOFT, lw=0.55, ls=(0, (3, 2)), zorder=1)
     bar_h_e = 0.58
     for yi, (ylabel, segs) in enumerate(bars_e):
         left = 0.0
@@ -477,7 +474,7 @@ def main() -> None:
     ax.set_xlim(0, 126)
     ax.set_xticks([0, 20, 40, 60, 80])
     ax.spines["bottom"].set_bounds(0, 85)
-    ax.set_xlabel(r"Within-method parameter variance ($\eta^2$, %)", fontsize=7.3)
+    ax.set_xlabel(r"Main-effect parameter variance ($\eta^2$, %)", fontsize=7.3)
 
     # Compact 2x2 swatch key above Panel f (zero overflow risk)
     f_key_coords = [

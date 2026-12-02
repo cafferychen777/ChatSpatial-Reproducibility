@@ -209,7 +209,7 @@ def build_figure2() -> None:
     # Row vertical positions (mm from top)
     R1_Y, R1_H = 10.5, 49.5
     R2_Y, R2_H = 72.5, 29.5
-    R3_Y, R3_H = 117.5, 45.5
+    R3_Y, R3_H = 119.5, 43.5
 
     # ═════════════════════════════════════════════════════════════════
     # Load H2H benchmark data (Panels a, b, d) — v1.7.0 (30-seed SpaGCN EV + live Qwen audit2)
@@ -371,12 +371,12 @@ def build_figure2() -> None:
             )
             badge_col = RUST if n_ok < 115 else (COBALT if sys == "chatspatial" else (COBALT_MID if sys == "chatspatial_single" else INK_SOFT))
             sub_ax.text(
-                i, 0.605, f"{n_ok}/{n_tot}", fontsize=5.2,
+                i, 0.595, f"{n_ok}/{n_tot}", fontsize=5.2,
                 fontweight="bold" if n_ok < 115 or sys.startswith("chatspatial") else "normal",
                 color=badge_col, ha="center", va="bottom",
             )
         sub_ax.set_xlim(-0.48, len(H2H_SYSTEMS) - 0.32)
-        sub_ax.set_ylim(0.0, 0.64)
+        sub_ax.set_ylim(0.0, 0.66)
         sub_ax.set_yticks([0.0, 0.2, 0.4, 0.6])
         sub_ax.spines["left"].set_bounds(0.0, 0.6)
         sub_ax.set_xticks(range(len(H2H_SYSTEMS)))
@@ -391,14 +391,23 @@ def build_figure2() -> None:
         sub_ax.tick_params(axis="x", labelsize=5.5)
         if is_left:
             sub_ax.set_ylabel("ARI against expert layers (per section)")
+            sub_ax.text(
+                -0.44, 0.642, "Completed (12 sections × 10 reps):",
+                fontsize=5.02, color=INK_SOFT, style="italic", ha="left", va="bottom",
+            )
             sub_ax.plot([0.62, 1.55], [0.3808, 0.3808], color=COBALT_MID, lw=0.65, ls=(0, (2.2, 1.6)), zorder=1)
         else:
             sub_ax.set_yticklabels([])
             sub_ax.spines["left"].set_color(HAIRLINE)
-            sub_ax.plot([0.62, 3.45], [0.3791, 0.3791], color=COBALT_MID, lw=0.65, ls=(0, (2.2, 1.6)), zorder=1)
             sub_ax.text(
-                2.55, 0.390, "Single-call LLM concordance\n(0.381 vs 0.379)",
-                fontsize=5.0, color=COBALT, style="italic", ha="center", va="bottom",
+                -0.44, 0.642, "Completed (failed runs scored as 0):",
+                fontsize=5.02, color=INK_SOFT, style="italic", ha="left", va="bottom",
+            )
+            sub_ax.plot([0.62, 1.55], [0.3791, 0.3791], color=COBALT_MID, lw=0.65, ls=(0, (2.2, 1.6)), zorder=1)
+            sub_ax.plot([1.48, 1.88], [0.382, 0.435], color=COBALT_MID, lw=0.45, zorder=1)
+            sub_ax.text(
+                2.58, 0.438, "Single-call concordance\n(0.381 vs 0.379)",
+                fontsize=5.02, color=COBALT, style="italic", ha="center", va="bottom",
                 linespacing=1.1, zorder=2,
             )
 
@@ -436,7 +445,7 @@ def build_figure2() -> None:
         )
         ax_b.plot(
             r_son.mean_ari + dx_son, r_son.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=ms_son,
-            mfc=col, mec=col, mew=0.95, zorder=6,
+            mfc=col, mec=col, mew=0.95, clip_on=False, zorder=6,
         )
 
         # Qwen3.8 27B CIs + open marker
@@ -450,33 +459,35 @@ def build_figure2() -> None:
         )
         ax_b.plot(
             r_qwn.mean_ari + dx_qwn, r_qwn.xrep_ari, marker=SYSTEM_MARKERS[sys], ms=ms_qwn,
-            mfc="#FFFFFF", mec=col, mew=1.1, ls="none", zorder=5,
+            mfc="#FFFFFF", mec=col, mew=1.1, ls="none", clip_on=False, zorder=5,
         )
 
-    # Curved upward arrow 1: Sonnet 5.5 leap from STAgent (0.445, 0.538) -> ChatSpatial agent (0.456, 0.766)
+    # Purely vertical reproducibility-gain arrows (both measuring vertical Cross-replicate ARI gain!)
+    # 1. Sonnet 5.5: STAgent (0.445, 0.538) -> ChatSpatial agent (0.456, 0.766) (+0.23)
+    ax_b.plot([0.445, 0.482], [0.538, 0.538], color=COBALT, lw=0.5, ls=":", zorder=2)
+    ax_b.plot([0.456, 0.482], [0.766, 0.766], color=COBALT, lw=0.5, ls=":", zorder=2)
     arr_son = FancyArrowPatch(
-        (0.450, 0.555), (0.461, 0.748),
-        connectionstyle="arc3,rad=-0.20",
-        arrowstyle="-|>,head_length=3.2,head_width=2.0",
-        color=COBALT, lw=0.9, zorder=4,
+        (0.482, 0.542), (0.482, 0.762),
+        arrowstyle="-|>,head_length=3.0,head_width=1.8",
+        color=COBALT, lw=0.85, zorder=4,
     )
     ax_b.add_patch(arr_son)
     ax_b.text(
-        0.474, 0.660, "+0.23",
-        fontsize=5.0, color=COBALT, fontweight="bold", ha="left", va="center", zorder=6,
+        0.488, 0.652, "+0.23",
+        fontsize=5.05, color=COBALT, fontweight="bold", ha="left", va="center", zorder=6,
     )
 
-    # Curved upward/rightward arrow 2: Qwen3.8 27B leap from SpatialAgent (0.215, 0.361) -> ChatSpatial agent (0.330, 0.485)
+    # 2. Qwen3.8 27B: SpatialAgent Qwen (0.215, 0.361) -> ChatSpatial agent Qwen (0.330, 0.485) (+0.12 vertical)
+    ax_b.plot([0.215, 0.330], [0.361, 0.361], color=COBALT, lw=0.55, ls=":", zorder=2)
     arr_qwn = FancyArrowPatch(
-        (0.218, 0.380), (0.320, 0.472),
-        connectionstyle="arc3,rad=0.18",
-        arrowstyle="-|>,head_length=3.0,head_width=1.8",
-        color=COBALT, lw=0.8, ls=(0, (2.5, 1.5)), zorder=4,
+        (0.330, 0.365), (0.330, 0.472),
+        arrowstyle="-|>,head_length=2.8,head_width=1.7",
+        color=COBALT, lw=0.8, ls=(0, (2.2, 1.4)), zorder=4,
     )
     ax_b.add_patch(arr_qwn)
     ax_b.text(
-        0.258, 0.455, "+0.12",
-        fontsize=5.0, color=COBALT, fontweight="bold", ha="right", va="center", zorder=6,
+        0.338, 0.418, "+0.12",
+        fontsize=5.05, color=COBALT, fontweight="bold", ha="left", va="center", zorder=6,
     )
 
     # Clean, well-separated text labels (zero overlaps)
@@ -539,8 +550,8 @@ def build_figure2() -> None:
     )
 
     ax_b.axhline(1.0, color=HAIRLINE, lw=0.4, ls=(0, (2, 2)), zorder=1)
-    ax_b.set_xlim(0.07, 0.53)
-    ax_b.set_ylim(0.18, 1.05)
+    ax_b.set_xlim(0.07, 0.54)
+    ax_b.set_ylim(0.18, 1.065)
     ax_b.set_xticks([0.1, 0.2, 0.3, 0.4, 0.5])
     ax_b.set_yticks([0.2, 0.4, 0.6, 0.8, 1.0])
     ax_b.spines["left"].set_bounds(0.2, 1.0)
@@ -651,7 +662,7 @@ def build_figure2() -> None:
             78.0,
             [
                 ("st_rep1", "Rep 1 (GMM)", "k = 7 · ARI = 0.31"),
-                ("st_rep2", "Rep 2 (r = 0.6)", "k = 8 · ARI = 0.29"),
+                ("st_rep2", "Rep 2 (Leiden, 0.6)", "k = 8 · ARI = 0.29"),
                 ("st_rep3", "Rep 3 (KMeans)", "k = 7 · ARI = 0.19"),
             ],
             "Merged L2\u2013L4 / fragmented boundaries",
@@ -662,8 +673,8 @@ def build_figure2() -> None:
             129.5,
             [
                 ("sa_rep1", "Rep 1 (coord PCA)", "k = 7 · ARI = 0.32"),
-                ("sa_rep2", "Rep 2 (r = 0.8)", "k = 9 · ARI = 0.34"),
-                ("sa_rep3", "Rep 3 (r = 0.3)", "k = 5 · ARI = 0.32"),
+                ("sa_rep2", "Rep 2 (Leiden, 0.8)", "k = 9 · ARI = 0.34"),
+                ("sa_rep3", "Rep 3 (Leiden, 0.3)", "k = 5 · ARI = 0.32"),
             ],
             "Geometric distortion / over-split (k=9) or lost (k=5)",
         ),
@@ -710,7 +721,7 @@ def build_figure2() -> None:
             fontweight="bold" if grp_col == COBALT else "normal",
         )
 
-    # Compact 2-row horizontal layer color legend directly beneath Ground Truth map (including Unannotated)
+    # Compact 2-row horizontal layer color legend directly beneath Ground Truth map (well-spaced columns)
     leg_items = [
         (0, "L1"), (1, "L2"), (2, "L3"), (3, "L4"), (4, "L5"),
         (5, "L6"), (6, "WM"), (7, "k>7"), (-1, "NA"),
@@ -718,8 +729,9 @@ def build_figure2() -> None:
     for k_i, (idx_code, l_name) in enumerate(leg_items):
         row_i = 0 if k_i < 5 else 1
         col_i = k_i if k_i < 5 else (k_i - 5)
-        lx = 2.2 + col_i * 4.6
-        ly = MAP_Y + MAP_H + 4.0 + row_i * 2.7
+        col_step = 5.3 if row_i == 0 else 6.6
+        lx = 2.0 + col_i * col_step
+        ly = MAP_Y + MAP_H + 4.0 + row_i * 2.8
         fig.add_artist(
             Rectangle(
                 (lx / fw, 1 - (ly + 1.5) / fh),
@@ -730,24 +742,24 @@ def build_figure2() -> None:
             )
         )
         text_mm(
-            fig, lx + 1.75, ly + 0.72, l_name,
-            fontsize=5.0, color=INK, va="center", ha="left",
+            fig, lx + 1.8, ly + 0.72, l_name,
+            fontsize=5.02, color=INK, va="center", ha="left",
         )
 
     # ═════════════════════════════════════════════════════════════════
     # Row 3 Left — Panel d: Invocation-level method selection (120 runs)
     # ═════════════════════════════════════════════════════════════════
-    ax_d = ax_mm(fig, 28.0, R3_Y, 64.0, R3_H)
+    ax_d = ax_mm(fig, 29.0, R3_Y, 63.0, R3_H)
 
     qwen_agent_mc = dict(qwen_sum["systems"]["chatspatial"]["method_counts"])
     # Merge 'default' (omitted method parameter -> schema default SpaGCN) into 'spagcn'
     qwen_agent_mc["spagcn"] = int(qwen_agent_mc.get("spagcn", 0)) + int(qwen_agent_mc.pop("default", 0))
 
     d_rows = [
-        ("Claude Sonnet 5.5\n(open-ended agent)", {"spagcn": 66, "stagate": 53, "graphst": 1}),
-        ("Qwen3.8 27B\n(open-ended agent)", qwen_agent_mc),
-        ("Claude Sonnet 5.5\n(single tool call)", {"spagcn": 119, "stagate": 1}),
-        ("Qwen3.8 27B\n(single tool call)", qwen_sum["systems"]["chatspatial_single"]["method_counts"]),
+        ("Claude Sonnet 5.5\n(ChatSpatial agent)", {"spagcn": 66, "stagate": 53, "graphst": 1}),
+        ("Qwen3.8 27B\n(ChatSpatial agent)", qwen_agent_mc),
+        ("Claude Sonnet 5.5\n(ChatSpatial single call)", {"spagcn": 119, "stagate": 1}),
+        ("Qwen3.8 27B\n(ChatSpatial single call)", qwen_sum["systems"]["chatspatial_single"]["method_counts"]),
     ]
     method_order = [
         ("spagcn", "SpaGCN (default)", NAVY_METHOD),
@@ -805,9 +817,17 @@ def build_figure2() -> None:
         for m_key, m_disp, col in method_order
     ]
     ax_d.legend(
-        handles=handles_d, loc="lower left", bbox_to_anchor=(-0.06, 1.02),
-        ncol=3, frameon=False, fontsize=5.2, handlelength=0.9, handletextpad=0.35,
+        handles=handles_d, loc="lower left", bbox_to_anchor=(-0.06, 1.015),
+        ncol=3, frameon=False, fontsize=5.15, handlelength=0.9, handletextpad=0.35,
         columnspacing=0.65,
+    )
+    text_mm(
+        fig, 29.0 + 31.5, R3_Y - 10.6, "DLPFC · 12 sections × 10 replicates",
+        fontsize=5.5, fontweight="bold", color=INK, ha="center", va="bottom",
+    )
+    fig.add_artist(
+        Rectangle((29.0 / fw, 1 - (R3_Y - 9.7) / fh), 63.0 / fw, 0.35 / fh,
+                  transform=fig.transFigure, fc=INK, ec="none")
     )
     pd.DataFrame(source_d_rows).to_csv(SOURCE_DIR / "Fig2d_method_selection.csv", index=False)
 
@@ -888,43 +908,58 @@ def build_figure2() -> None:
     ax_e.set_xticks(x3)
     ax_e.set_xticklabels([f"{ABL_TASK_DISPLAY[t]}\n({ABL_CONC_METRIC_LABEL[t]})" for t in ABL_TASKS])
     ax_e.set_xlim(-0.52, len(ABL_TASKS) - 0.48)
-    ax_e.set_ylim(0, 1.15)
+    ax_e.set_ylim(0, 1.21)
     ax_e.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     ax_e.set_yticklabels(["0", "0.25", "0.50", "0.75", "1.00"])
     ax_e.spines["left"].set_bounds(0, 1.0)
     ax_e.set_ylabel("Cross-model concordance")
     finish_axis(ax_e)
     ax_e.tick_params(axis="x", length=0)
+    ax_e.text(
+        1.0, 1.135, "Minimal bars: surviving calls omitted method \u2192 default fallback",
+        fontsize=5.02, color=INK_SOFT, style="italic", ha="center", va="bottom",
+    )
 
-    # Compact 2x2 schema legend above Panel e
+    # Cohort & LLM context banner above Panel e (resolving DLPFC -> OSCC + 3 LLMs transition!)
+    text_mm(
+        fig, 110.0 + 33.75, R3_Y - 10.6,
+        "OSCC Sample 1 · 3 LLMs (Gemini 2.5, Haiku 4.5, GPT-5.4; T = 1.0)",
+        fontsize=5.35, fontweight="bold", color=INK, ha="center", va="bottom",
+    )
+    fig.add_artist(
+        Rectangle((110.0 / fw, 1 - (R3_Y - 9.7) / fh), 67.5 / fw, 0.35 / fh,
+                  transform=fig.transFigure, fc=INK, ec="none")
+    )
+
+    # Compact 2x2 schema legend above Panel e (defining Full / Bare / Minimal tiers)
     entries = [
-        (ABL_COND_COLORS["full_schema"], "none", None, "Full schema"),
-        (ABL_COND_COLORS["bare_schema"], "none", None, "Bare schema"),
-        (ABL_COND_COLORS["no_schema"], "none", None, "Minimal schema"),
+        (ABL_COND_COLORS["full_schema"], "none", None, "Full (types + guidance)"),
+        (ABL_COND_COLORS["bare_schema"], "none", None, "Bare (types + enums)"),
+        (ABL_COND_COLORS["no_schema"], "none", None, "Minimal (names only)"),
         (COBALT_LIGHT, COBALT_MID, "//////", "*Completed < 50%"),
     ]
     coords = [
-        (110.5, R3_Y - 6.8),
-        (136.5, R3_Y - 6.8),
-        (110.5, R3_Y - 2.8),
-        (136.5, R3_Y - 2.8),
+        (109.5, R3_Y - 6.8),
+        (145.5, R3_Y - 6.8),
+        (109.5, R3_Y - 3.0),
+        (145.5, R3_Y - 3.0),
     ]
     for (fc, ec, ht, label), (kx, ky) in zip(entries, coords):
         fig.add_artist(
             Rectangle(
-                (kx / fw, 1 - (ky + 1.0) / fh), 2.4 / fw, 2.0 / fh,
+                (kx / fw, 1 - (ky + 1.0) / fh), 2.3 / fw, 1.9 / fh,
                 transform=fig.transFigure, fc=fc, ec=ec, lw=0.4 if ht else 0, hatch=ht,
             )
         )
-        text_mm(fig, kx + 3.1, ky, label, fontsize=5.3, color=INK, va="center", ha="left")
+        text_mm(fig, kx + 2.9, ky, label, fontsize=5.15, color=INK, va="center", ha="left")
 
     # ── Panel letters (aligned left-column plumb line at x = 2.0 mm) ──
     for lx_mm, ly_mm, letter in [
         (2.0, 4.2, "a"),
         (114.0, 4.2, "b"),
         (2.0, R2_Y - 0.5, "c"),
-        (2.0, R3_Y - 4.8, "d"),
-        (100.5, R3_Y - 4.8, "e"),
+        (2.0, R3_Y - 10.6, "d"),
+        (100.5, R3_Y - 10.6, "e"),
     ]:
         fig.text(
             lx_mm / fw,

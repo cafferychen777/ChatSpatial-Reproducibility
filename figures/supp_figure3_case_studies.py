@@ -63,12 +63,12 @@ def build_supp_fig3() -> None:
     apply_style()
     plt.rcParams["savefig.bbox"] = "standard"
 
-    fig = plt.figure(figsize=(DOUBLE_COL, 2.95))
+    fig = plt.figure(figsize=(DOUBLE_COL, 3.05))
     gs = gridspec.GridSpec(
         1, 2, figure=fig,
         width_ratios=[1.12, 1.0],
         wspace=0.32,
-        left=0.10, right=0.985, top=0.82, bottom=0.19,
+        left=0.10, right=0.985, top=0.80, bottom=0.19,
     )
 
     # ── Panel a: OSCC 3-method deconvolution triangulation ──
@@ -176,25 +176,29 @@ def build_supp_fig3() -> None:
             px[i] + bar_w / 2, obs_pct[i] + 1.8, f"{obs_pct[i]:.0f}%",
             ha="center", va="bottom", fontsize=5.3, fontweight="bold", color=COBALT,
         )
-        ax_b.text(px[i], 99.5, f"{eps2[i]:.2f}", ha="center", va="center", fontsize=5.1, color=SLATE)
+        ax_b.text(px[i], 96.8, f"{eps2[i]:.2f}", ha="center", va="center", fontsize=5.15, color=SLATE)
 
-    t_eps = ax_b.text(-0.46, 99.5, r"$\varepsilon$", ha="right", va="center", fontsize=6.4, fontweight="bold", color=SLATE)
-    ax_b.annotate("2", xy=(1, 0.55), xycoords=t_eps, xytext=(0.4, 0), textcoords="offset points",
-                  fontsize=5.2, fontweight="bold", color=SLATE, ha="left", va="bottom")
-    ax_b.axhline(93.5, color=HAIRLINE, lw=0.5, ls=(0, (2, 2)), zorder=2)
+    # Full self-explanatory strip header above the Kruskal-Wallis tumor-purity separation values (all >= 5.2 pt)
+    t_hdr = ax_b.text(3.32, 106.5, r"Subclone tumor-purity separation (Kruskal–Wallis $\varepsilon$",
+                      ha="center", va="center", fontsize=5.3, fontweight="bold", color=SLATE)
+    ax_b.annotate("2", xy=(1, 0.56), xycoords=t_hdr, xytext=(0.3, 0), textcoords="offset points",
+                  fontsize=5.1, fontweight="bold", color=SLATE, ha="left", va="bottom")
+    ax_b.annotate(")", xy=(1, 0.50), xycoords=t_hdr, xytext=(3.6, 0), textcoords="offset points",
+                  fontsize=5.3, fontweight="bold", color=SLATE, ha="left", va="center")
+    ax_b.axhline(90.5, color=HAIRLINE, lw=0.5, ls=(0, (2, 2)), zorder=2)
 
-    ax_b.set_xlim(-0.82, len(patients) - 0.35)
+    ax_b.set_xlim(-0.62, len(patients) - 0.38)
     ax_b.set_xticks(px)
     ax_b.set_xticklabels([f"{p}\n($k$ = {k})" for p, k in zip(patients, hgsoc["n_clusters"])], fontsize=5.4, color=INK)
-    ax_b.set_ylim(0, 106)
+    ax_b.set_ylim(0, 113)
     ax_b.set_yticks([0, 20, 40, 60, 80])
     ax_b.spines["left"].set_bounds(0, 80)
     ax_b.set_ylabel("Same-cluster 6-nearest neighbors (%)", fontsize=6.5)
     ax_b.set_xlabel("HGSOC patient ($k$, number of CNV clusters)", fontsize=6.5)
 
     ax_b.legend(
-        loc="lower left", bbox_to_anchor=(-0.04, 1.02),
-        ncol=1, frameon=False, fontsize=5.4, handlelength=1.0, handletextpad=0.4,
+        loc="lower left", bbox_to_anchor=(-0.03, 1.02),
+        ncol=1, frameon=False, fontsize=5.35, handlelength=1.0, handletextpad=0.4,
     )
 
     fw, fh = fig.get_size_inches() * 25.4

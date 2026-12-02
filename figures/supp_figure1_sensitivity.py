@@ -473,7 +473,7 @@ def build_supp_fig1() -> None:
     PARA_SERIES = ["within", "cross"]
     PARA_COLORS = {"within": INK, "cross": INK}
     PARA_MARKERS = {"within": "o", "cross": "o"}
-    PARA_LABELS = {"within": "Within paraphrase", "cross": "Across paraphrases"}
+    PARA_LABELS = {"within": "Within paraphrase (3 LLMs)", "cross": "Across paraphrases"}
 
     row_dots(
         ax_b_top,
@@ -549,24 +549,35 @@ def build_supp_fig1() -> None:
             y -= 1.0
     Y_MIN = y + 0.45
 
-    ax_c = ax_mm(fig, 36.0, R2_Y, 46.0, R2_H)
+    ax_c = ax_mm(fig, 36.0, R2_Y, 50.0, R2_H)
     ax_d = ax_mm(fig, 108.0, R2_Y, 61.0, R2_H)
 
     for yy, kind, task, sys in g_rows:
         if kind == "header":
             continue
         cnt = e2e_counts[(sys, task)]
+        n_scorable = e2e_n_outputs.get((sys, task), cnt["ok"])
         for k in range(cnt["total"]):
-            ok = k < cnt["ok"]
+            has_out = k < n_scorable
+            ran_no_out = (n_scorable <= k < cnt["ok"])
+            if has_out:
+                mfc, mec, mew = SYSTEM_COLORS[sys], SYSTEM_COLORS[sys], 0.6
+            elif ran_no_out:
+                mfc, mec, mew = "#F7EAE6", SYSTEM_COLORS[sys], 0.85
+            else:
+                mfc, mec, mew = "white", "#B8B8B8", 0.6
             ax_c.plot(
                 [k], [yy], marker="o", ms=4.2, ls="none",
-                mfc=SYSTEM_COLORS[sys] if ok else "white",
-                mec=SYSTEM_COLORS[sys] if ok else "#B0B0B0", mew=0.6, zorder=3,
+                mfc=mfc, mec=mec, mew=mew, zorder=3,
             )
+            if ran_no_out:
+                ax_c.plot([k], [yy], marker="x", ms=2.4, ls="none",
+                          mec=SYSTEM_COLORS[sys], mew=0.55, zorder=4)
+        lbl_c = f"{cnt['ok']}/{cnt['total']} (0 L\u2013R)" if (cnt["ok"] > 0 and n_scorable == 0) else f"{cnt['ok']}/{cnt['total']}"
         ax_c.text(
-            cnt["total"] - 0.15, yy, f"{cnt['ok']}/{cnt['total']}", fontsize=5.8,
-            color=INK if cnt["ok"] == cnt["total"] else INK_SOFT,
-            fontweight="bold" if cnt["ok"] == cnt["total"] else "normal",
+            cnt["total"] - 0.20, yy, lbl_c, fontsize=5.3 if n_scorable == 0 else 5.7,
+            color=SYSTEM_COLORS[sys] if (cnt["ok"] > 0 and n_scorable == 0) else (INK if cnt["ok"] == cnt["total"] else INK_SOFT),
+            fontweight="bold" if (cnt["ok"] == cnt["total"] and n_scorable > 0) else "normal",
             va="center", ha="left",
         )
     ax_c.set_yticks([r[0] for r in g_rows])
@@ -583,13 +594,13 @@ def build_supp_fig1() -> None:
             t.set_color(SYSTEM_COLORS[r[3]])
             t.set_fontsize(5.8)
     ax_c.set_ylim(Y_MIN, 0.6)
-    ax_c.set_xlim(-0.5, 6.2)
+    ax_c.set_xlim(-0.5, 7.6)
     ax_c.set_xticks([])
     for sp_name in ("left", "bottom"):
         ax_c.spines[sp_name].set_visible(False)
     ax_c.tick_params(axis="y", length=0, pad=3, labelsize=5.8)
-    ax_c.set_xlabel("Runs completed (human lymph node)", labelpad=6)
-    ax_c.xaxis.label.set_size(FS_LABEL)
+    ax_c.set_xlabel("Runs completed (lymph node, Claude Sonnet 4)", labelpad=6)
+    ax_c.xaxis.label.set_size(6.2)
 
     for yy, kind, task, sys in g_rows:
         if kind == "header":
@@ -601,7 +612,7 @@ def build_supp_fig1() -> None:
         pairs = np.asarray(e2e_concordance.get((sys, task), []), float)
         if len(pairs) == 0:
             k = e2e_n_outputs.get((sys, task), 0)
-            msg = "1 output, no pairs" if k == 1 else ("no scorable output" if k == 0 else f"{k} outputs")
+            msg = "1 output, no pairs" if k == 1 else ("no L\u2013R table saved (0/5 scorable)" if k == 0 else f"{k} outputs")
             ax_d.text(
                 0.5, yy, msg, fontsize=5.6, color=INK_SOFT,
                 va="center", ha="center", style="italic",
