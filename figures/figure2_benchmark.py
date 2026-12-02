@@ -303,8 +303,8 @@ def build_figure2() -> None:
             })
         return pd.DataFrame(rows).set_index("system")
 
-    b_summary = summarize_h2h(section_means, h2h_xrep, h2h_runs, "claude-sonnet-4-6")
-    b_summary_qwen = summarize_h2h(qwen_section_means, qwen_xrep, qwen_runs, "qwen3.5-27b")
+    b_summary = summarize_h2h(section_means, h2h_xrep, h2h_runs, "Claude Sonnet 5.5")
+    b_summary_qwen = summarize_h2h(qwen_section_means, qwen_xrep, qwen_runs, "Qwen3.8 27B")
 
     # ═════════════════════════════════════════════════════════════════
     # Panel a: Per-section ARI & completion (Sonnet 5.5 vs Qwen3.8 27B)
@@ -387,7 +387,7 @@ def build_figure2() -> None:
             sub_ax.spines["left"].set_color(HAIRLINE)
             sub_ax.axhline(0.3791, color=COBALT, lw=0.5, ls=(0, (2.2, 1.8)), alpha=0.65, zorder=1)
             sub_ax.text(
-                2.55, 0.388, "Single-call LLM invariance\n(0.381 vs 0.379)",
+                2.55, 0.388, "Single-call LLM concordance\n(0.381 vs 0.379)",
                 fontsize=5.0, color=COBALT, style="italic", ha="center", va="bottom",
                 linespacing=1.1, zorder=2,
             )
@@ -537,10 +537,10 @@ def build_figure2() -> None:
     # Save source data for Panels a and b
     trials_son = h2h_runs[h2h_runs["system"].isin(H2H_SYSTEMS)][
         ["system", "section", "rep", "finished", "timed_out", "verified", "method", "ari", "nmi", "n_scored"]
-    ].assign(model="claude-sonnet-4-6")
+    ].assign(model="Claude Sonnet 5.5")
     trials_qwn = qwen_runs[qwen_runs["system"].isin(H2H_SYSTEMS)][
         ["system", "section", "rep", "finished", "timed_out", "verified", "method", "ari", "nmi", "n_scored"]
-    ].assign(model="qwen3.5-27b")
+    ].assign(model="Qwen3.8 27B")
     published_floats(pd.concat([trials_son, trials_qwn], ignore_index=True).sort_values(
         ["model", "system", "section", "rep"]
     )).to_csv(SOURCE_DIR / "Fig2ab_h2h_trials.csv", index=False)
@@ -553,7 +553,7 @@ def build_figure2() -> None:
         .merge(h2h_xrep, on=["system", "section"], how="left")
         .rename(columns={"ari": "mean_ari", "n_pairs": "xrep_n_pairs"})
         .query("system in @H2H_SYSTEMS")
-        .assign(model="claude-sonnet-4-6")
+        .assign(model="Claude Sonnet 5.5")
     )
     sec_qwn = (
         qwen_section_means[["system", "section", "ari", "n_scored"]]
@@ -561,7 +561,7 @@ def build_figure2() -> None:
         .merge(qwen_xrep, on=["system", "section"], how="left")
         .rename(columns={"n_pairs": "xrep_n_pairs"})
         .query("system in @H2H_SYSTEMS")
-        .assign(model="qwen3.5-27b")
+        .assign(model="Qwen3.8 27B")
     )
     published_floats(pd.concat([sec_son, sec_qwn], ignore_index=True).sort_values(
         ["model", "system", "section"]

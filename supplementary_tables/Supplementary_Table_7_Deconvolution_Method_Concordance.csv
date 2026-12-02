@@ -1,4 +1,4 @@
-Cell Type,CARD LE/TC-enriched samples (of 12),CARD median log2FC,CARD patient-level q (BH),RCTD LE/TC-enriched samples (of 12),RCTD median log2FC,RCTD patient-level q (BH),FlashDeconv LE/TC-enriched samples (of 12),FlashDeconv median log2FC,FlashDeconv patient-level q (BH)
+Cell Type,CARD LE/TC-enriched sections (of 11 evaluable; 12 in cohort),CARD median log2FC,CARD cohort-level q (BH-FDR),RCTD LE/TC-enriched sections (of 11 evaluable; 12 in cohort),RCTD median log2FC,RCTD cohort-level q (BH-FDR),FlashDeconv LE/TC-enriched sections (of 11 evaluable; 12 in cohort),FlashDeconv median log2FC,FlashDeconv cohort-level q (BH-FDR)
 Cancer,0/6,-0.28,0.001,0/10,-0.71,0.002,0/8,-0.43,0.01
 Endothelial,10/0,2.73,0.002,10/0,0.97,0.002,8/0,3.59,0.026
 Macrophage,11/0,1.81,0.001,11/0,0.93,0.002,8/0,1.14,0.01

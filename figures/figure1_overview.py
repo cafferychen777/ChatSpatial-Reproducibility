@@ -718,8 +718,8 @@ env_card(PX, "Python runtime", "AnnData · Multi-scale state",
          [("counts", "Deconv · SVG"), ("log1p", "Markers · CCC"), ("Pearson", "PCA · Moran's I")],
          ["Scanpy", "Squidpy", "STAGATE", "GraphST", "scVelo", "CellRank"])
 env_card(RX, "R runtime", "Seurat / SCE · Assay state",
-         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("coords", "SPARK-X · Stats")],
-         ["Seurat", "CellChat", "CARD", "RCTD", "SPARK-X", "Slingshot"])
+         [("counts", "RCTD · CARD"), ("log1p", "CellChat · Seurat"), ("counts", "SPARK-X · SVG")],
+         ["Seurat", "CellChat", "CARD", "RCTD", "SPARK-X", "SPOTlight"])
 
 # rpy2: two-way link directly between AnnData and Seurat/SCE state boxes!
 BRY = EY + 95

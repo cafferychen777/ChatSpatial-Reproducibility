@@ -39,7 +39,7 @@ configurations were re-evaluated under ChatSpatial 1.7.0 (`spagcn-modern 1.4.1`,
 |---|---|---|
 | `configurations_dlpfc170.csv.gz` | Every configuration on the 12 DLPFC sections under ChatSpatial 1.7.0 (32,688 rows across 12 sections x 2,724 configurations): configuration, number of domains, coherence, stability, ARI, NMI, runtime, status | Fig. 1b, Fig. 4a,b,e,f; 2,724 configurations per section |
 | `configurations_platforms170.csv.gz` | Same for STARmap and MERFISH under ChatSpatial 1.7.0 | Fig. 4b,d,e |
-| `configurations_noise155.csv.gz`, `noise_retention_v170.csv` | Configurations under count thinning and spot removal, and ARI retained relative to clean data | Fig. 4c; schema defaults retain 96% (30% spots removed) and 89%, 78%, 71% (counts thinned to 50%, 25%, 10%) |
+| `configurations_noise155.csv.gz`, `noise_retention_v170.csv` | Configurations under count thinning and spot removal, and ARI retained relative to clean data | Fig. 4c; schema defaults retain 96% (30% spots removed) and 89%, 78%, 70% (counts thinned to 50%, 25%, 10%) |
 | `strategy_scores_all_v170.csv` | ARI and NMI of each strategy per sample and method | Fig. 4b,d; DLPFC Visium mean ARI 0.424 (defaults) vs 0.431 (publication settings); STARmap 0.521 vs 0.470; MERFISH 0.497 vs 0.472 |
 | `sensitivity_dlpfc_v170.csv`, `sensitivity_platforms_v170.csv` | Minimum, median and maximum ARI over all configurations per section and method | Fig. 4a; median section ARI ranges 0.27 (SpaGCN) to 0.53 (Leiden) |
 | `platform_method_means_v170.csv` | Mean ARI per platform, strategy and method | Fig. 4d; method x platform interaction $\eta^2 = 0.472$, Kendall's $W = 0.14$ (permutation $P = 0.89$) |

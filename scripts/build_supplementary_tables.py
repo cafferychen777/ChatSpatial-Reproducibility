@@ -184,7 +184,7 @@ AI_COMPARISON = [
     (
         "Tool Scope",
         "Cross-Ecosystem (Python & R). 67 methods via 21 MCP tools.",
-        "Python-only. ~19 tools (Scanpy/Squidpy core; STAligner, Tangram extensions).",
+        "Python-only. 8 registered tools (python_repl_tool plus Scanpy/Squidpy wrappers and literature search).",
         "Primarily Python. 72 tools spanning spatial analysis, deconvolution, CCC, trajectory, and literature search; R scripts callable via bash.",
     ),
     (
@@ -232,7 +232,7 @@ def write_effect_sizes():
         rows.append({
             "Cell Type": DISPLAY_NAMES.get(ct, ct),
             "Direction": r["direction"],
-            "n (patients)": int(r["n_samples"]),
+            "n (evaluable sections)": int(r["n_samples"]),
             "Wilcoxon signed-rank q (BH-FDR)": round(q, 4) if pd.notna(q) else "",
             "Median log2FC": round(med, 2) if pd.notna(med) else "",
             "Median log2FC 95% CI lower": round(ci_lo, 2) if pd.notna(ci_lo) else "",
@@ -243,7 +243,7 @@ def write_effect_sizes():
             "n (all)": int(r["n_all"]),
             "Mean |r| (significant samples)": round(mean_r_sig, 3) if pd.notna(mean_r_sig) else "",
             "n (significant)": int(r["n_significant"]),
-            "Consensus (% samples enriched)": f"{r['consensus_pct']:.0f}%",
+            "Consensus (% of 12 cohort sections)": f"{r['consensus_pct']:.0f}%",
         })
 
     out = pd.DataFrame(rows)

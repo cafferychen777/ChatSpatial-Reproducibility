@@ -603,8 +603,8 @@
 <text x="1199.0" y="915.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ RCTD · CARD</text>
 <text x="981.0" y="938.5" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">log1p</text>
 <text x="1199.0" y="938.5" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ CellChat · Seurat</text>
-<text x="981.0" y="962.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">coords</text>
-<text x="1199.0" y="962.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ SPARK-X · Stats</text>
+<text x="981.0" y="962.0" font-size="17.05" font-weight="bold" font-family="Menlo, monospace" fill="#2E4A6B" text-anchor="start">counts</text>
+<text x="1199.0" y="962.0" font-size="17.05" font-weight="bold" fill="#1A1A1A" text-anchor="end">→ SPARK-X · SVG</text>
 <rect x="977.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
 <text x="1031.5" y="999.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Seurat</text>
 <rect x="1094.0" y="980.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
@@ -616,7 +616,7 @@
 <rect x="977.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
 <text x="1031.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPARK-X</text>
 <rect x="1094.0" y="1046.0" width="109.0" height="25.0" rx="12.5" fill="#F8FAFC" stroke="#E4E4E4" stroke-width="1.1"/>
-<text x="1148.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">Slingshot</text>
+<text x="1148.5" y="1065.3" font-size="19.86" font-weight="bold" fill="#1A1A1A" text-anchor="middle">SPOTlight</text>
 <path d="M920 919H968" fill="none" stroke="#1F5A96" stroke-width="1.8" stroke-linecap="butt" stroke-linejoin="round" marker-end="url(#arrC)" marker-start="url(#arrC)"/>
 <rect x="923.0" y="891.0" width="42.0" height="20.0" rx="10.0" fill="#FFFFFF" stroke="#C9DAEC" stroke-width="1.1"/>
 <text x="944.0" y="907.4" font-size="18.74" font-weight="bold" font-family="Menlo, monospace" fill="#1F5A96" text-anchor="middle">rpy2</text>

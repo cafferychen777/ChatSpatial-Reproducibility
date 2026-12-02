@@ -36,7 +36,7 @@ and the HNSCC single-cell reference of Puram et al., GEO GSE103322 (5,902 cells,
 | `figure_inputs/run/deg_tc_vs_le_top500.csv` | `find_markers` results, TC versus LE in each direction | Results text (`AQP3`, `KRT6A`, ..., `VIM`, `COL1A2`, ...) |
 | `figure_inputs/run/moranI_results_all_samples.csv.gz` | Moran's $I$ of every gene in every section (`analyze_spatial_statistics`, gzipped) | Fig. 5h |
 | `figure_inputs/run/cellchat_*.csv` | CellChat interactions, pooled TC+LE spots and LE spots alone | Fig. 5f (105 Fibroblast-to-Cancer interactions across 17 pathways) |
-| `figure_inputs/case/` | Outputs of `scripts/compute_case_study_stats.py`: per-sample enrichment, consensus counts, patient-level tests, effect sizes, consensus genes, Moran's $I$ and CellChat summaries | Fig. 5d,h; Supplementary Table 1 |
+| `figure_inputs/case/` | Outputs of `scripts/compute_case_study_stats.py`: per-sample enrichment, consensus counts, cohort-level tests, effect sizes, consensus genes, Moran's $I$ and CellChat summaries | Fig. 5d,h; Supplementary Table 1 |
 | `figure_inputs/triangulation_runs/`, `triangulation_methods.csv` | CARD, RCTD and FlashDeconv proportions and cohort-level concordance on the same TC/LE spots | Fig. 5e; Supp. Fig. 3a; Supplementary Table 7 (direction agreement in 83 of 88 single-sample detections, 94.3%) |
 
 ## HGSOC (`hgsoc/`; Figure 6, Supplementary Figure 3b)

@@ -1,961 +1,961 @@
 system,section,rep,finished,timed_out,verified,method,ari,nmi,n_scored,model
-chatspatial,151507,0,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,claude-sonnet-4-6
-chatspatial,151507,1,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,2,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,3,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,claude-sonnet-4-6
-chatspatial,151507,4,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,5,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,6,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,7,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,8,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,claude-sonnet-4-6
-chatspatial,151507,9,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,claude-sonnet-4-6
-chatspatial,151508,0,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,1,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,2,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,3,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,4,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,5,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,6,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,7,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,8,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151508,9,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,claude-sonnet-4-6
-chatspatial,151509,0,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,1,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,2,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,3,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,4,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,5,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,6,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,7,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,8,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,claude-sonnet-4-6
-chatspatial,151509,9,True,False,True,stagate,0.4668181648585428,0.6518095331969479,4788.0,claude-sonnet-4-6
-chatspatial,151510,0,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,1,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,claude-sonnet-4-6
-chatspatial,151510,2,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,claude-sonnet-4-6
-chatspatial,151510,3,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,4,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,5,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,6,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,7,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,8,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,claude-sonnet-4-6
-chatspatial,151510,9,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,claude-sonnet-4-6
-chatspatial,151669,0,True,False,True,stagate,0.4167354534833417,0.5905881430400196,3636.0,claude-sonnet-4-6
-chatspatial,151669,1,True,False,True,spagcn,0.2675238189568621,0.5152176551482701,3636.0,claude-sonnet-4-6
-chatspatial,151669,2,True,False,True,spagcn,0.2693991666988384,0.4940075571500761,3636.0,claude-sonnet-4-6
-chatspatial,151669,3,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,claude-sonnet-4-6
-chatspatial,151669,4,True,False,True,stagate,0.4167354534833417,0.5905881430400196,3636.0,claude-sonnet-4-6
-chatspatial,151669,5,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,claude-sonnet-4-6
-chatspatial,151669,6,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,claude-sonnet-4-6
-chatspatial,151669,7,True,False,True,spagcn,0.2693991666988384,0.4940075571500761,3636.0,claude-sonnet-4-6
-chatspatial,151669,8,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,claude-sonnet-4-6
-chatspatial,151669,9,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,claude-sonnet-4-6
-chatspatial,151670,0,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,claude-sonnet-4-6
-chatspatial,151670,1,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,claude-sonnet-4-6
-chatspatial,151670,2,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,claude-sonnet-4-6
-chatspatial,151670,3,True,False,True,spagcn,0.2368678946524997,0.4707024714401461,3484.0,claude-sonnet-4-6
-chatspatial,151670,4,True,False,True,stagate,0.44368946542567,0.5688639286570796,3484.0,claude-sonnet-4-6
-chatspatial,151670,5,True,False,True,spagcn,0.2368678946524997,0.4707024714401461,3484.0,claude-sonnet-4-6
-chatspatial,151670,6,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,claude-sonnet-4-6
-chatspatial,151670,7,True,False,True,stagate,0.44368946542567,0.5688639286570796,3484.0,claude-sonnet-4-6
-chatspatial,151670,8,True,False,True,spagcn,0.2611855679890628,0.4599520935502194,3484.0,claude-sonnet-4-6
-chatspatial,151670,9,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,claude-sonnet-4-6
-chatspatial,151671,0,True,False,True,stagate,0.5435975105933437,0.6784903146764464,4093.0,claude-sonnet-4-6
-chatspatial,151671,1,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,2,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,3,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,4,True,False,True,stagate,0.4926337573215589,0.6350248329436646,4093.0,claude-sonnet-4-6
-chatspatial,151671,5,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,6,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,7,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,8,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151671,9,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,claude-sonnet-4-6
-chatspatial,151672,0,True,False,True,stagate,0.453071326019196,0.6039784634772741,3888.0,claude-sonnet-4-6
-chatspatial,151672,1,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,claude-sonnet-4-6
-chatspatial,151672,2,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,claude-sonnet-4-6
-chatspatial,151672,3,True,False,True,spagcn,0.4958139305659607,0.6400232596495734,3888.0,claude-sonnet-4-6
-chatspatial,151672,4,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,claude-sonnet-4-6
-chatspatial,151672,5,True,False,True,stagate,0.5394684426853258,0.6587750080464263,3888.0,claude-sonnet-4-6
-chatspatial,151672,6,True,False,True,spagcn,0.4958139305659607,0.6400232596495734,3888.0,claude-sonnet-4-6
-chatspatial,151672,7,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,claude-sonnet-4-6
-chatspatial,151672,8,True,False,True,stagate,0.5394684426853258,0.6587750080464263,3888.0,claude-sonnet-4-6
-chatspatial,151672,9,True,False,True,stagate,0.453071326019196,0.6039784634772741,3888.0,claude-sonnet-4-6
-chatspatial,151673,0,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,claude-sonnet-4-6
-chatspatial,151673,1,True,False,True,graphst,0.3844654588845849,0.5697507260778429,3611.0,claude-sonnet-4-6
-chatspatial,151673,2,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,claude-sonnet-4-6
-chatspatial,151673,3,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,claude-sonnet-4-6
-chatspatial,151673,4,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,claude-sonnet-4-6
-chatspatial,151673,5,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,claude-sonnet-4-6
-chatspatial,151673,6,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,claude-sonnet-4-6
-chatspatial,151673,7,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,claude-sonnet-4-6
-chatspatial,151673,8,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,claude-sonnet-4-6
-chatspatial,151673,9,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,claude-sonnet-4-6
-chatspatial,151674,0,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151674,1,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,claude-sonnet-4-6
-chatspatial,151674,2,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,claude-sonnet-4-6
-chatspatial,151674,3,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151674,4,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151674,5,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,claude-sonnet-4-6
-chatspatial,151674,6,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,claude-sonnet-4-6
-chatspatial,151674,7,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151674,8,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151674,9,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,claude-sonnet-4-6
-chatspatial,151675,0,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,1,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,claude-sonnet-4-6
-chatspatial,151675,2,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,3,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,claude-sonnet-4-6
-chatspatial,151675,4,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,5,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,claude-sonnet-4-6
-chatspatial,151675,6,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,7,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,8,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,claude-sonnet-4-6
-chatspatial,151675,9,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,claude-sonnet-4-6
-chatspatial,151676,0,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,1,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,2,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,3,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,4,True,False,True,spagcn,0.4240251790354528,0.5780258554300599,3431.0,claude-sonnet-4-6
-chatspatial,151676,5,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,6,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,7,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,8,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial,151676,9,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,claude-sonnet-4-6
-chatspatial_single,151507,0,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,1,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,2,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,3,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,4,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,5,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,6,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,7,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,8,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151507,9,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,claude-sonnet-4-6
-chatspatial_single,151508,0,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,1,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,2,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,3,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,4,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,5,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,6,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,7,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,8,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151508,9,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,claude-sonnet-4-6
-chatspatial_single,151509,0,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,1,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,2,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,3,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,4,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,5,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,6,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,7,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,8,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151509,9,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,claude-sonnet-4-6
-chatspatial_single,151510,0,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,1,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,2,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,3,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,4,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,5,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,6,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,7,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,8,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151510,9,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,claude-sonnet-4-6
-chatspatial_single,151669,0,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,1,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,2,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,3,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,4,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,5,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,6,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,7,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,8,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151669,9,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,claude-sonnet-4-6
-chatspatial_single,151670,0,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,1,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,2,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,3,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,4,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,5,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,6,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,7,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,8,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151670,9,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,claude-sonnet-4-6
-chatspatial_single,151671,0,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,1,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,2,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,3,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,4,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,5,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,6,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,7,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,8,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151671,9,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,claude-sonnet-4-6
-chatspatial_single,151672,0,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,1,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,2,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,3,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,4,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,5,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,6,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,7,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,8,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151672,9,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,claude-sonnet-4-6
-chatspatial_single,151673,0,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,1,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,2,True,False,True,stagate,0.6470553917899299,0.7193323324519769,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,3,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,4,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,5,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,6,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,7,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,8,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151673,9,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,claude-sonnet-4-6
-chatspatial_single,151674,0,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,1,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,2,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,3,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,4,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,5,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,6,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,7,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,8,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151674,9,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,claude-sonnet-4-6
-chatspatial_single,151675,0,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,1,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,2,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,3,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,4,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,5,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,6,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,7,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,8,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151675,9,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,claude-sonnet-4-6
-chatspatial_single,151676,0,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,1,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,2,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,3,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,4,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,5,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,6,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,7,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,8,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-chatspatial_single,151676,9,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,claude-sonnet-4-6
-spatialagent,151507,0,True,False,True,,0.464923673481736,0.5622037000440662,4221.0,claude-sonnet-4-6
-spatialagent,151507,1,True,False,True,,0.4921813831642146,0.611422746849025,4221.0,claude-sonnet-4-6
-spatialagent,151507,2,True,False,True,,0.5102096631290087,0.6071788520472314,4221.0,claude-sonnet-4-6
-spatialagent,151507,3,True,False,True,,0.3706782044380153,0.50722821079424,4221.0,claude-sonnet-4-6
-spatialagent,151507,4,True,False,True,,0.3882369630687288,0.5026380101017611,4221.0,claude-sonnet-4-6
-spatialagent,151507,5,True,False,True,,0.4764722479091933,0.5720356694213533,4221.0,claude-sonnet-4-6
-spatialagent,151507,6,True,False,True,,0.4879858966377208,0.5674422691196753,4221.0,claude-sonnet-4-6
-spatialagent,151507,7,True,False,True,,0.4745168510598246,0.5773369085189446,4221.0,claude-sonnet-4-6
-spatialagent,151507,8,True,False,True,,0.4913119264567256,0.5749697016524054,4221.0,claude-sonnet-4-6
-spatialagent,151507,9,True,False,True,,0.4836208110167054,0.583494826195956,4221.0,claude-sonnet-4-6
-spatialagent,151508,0,True,False,True,,0.456868276534454,0.5394192398765167,4381.0,claude-sonnet-4-6
-spatialagent,151508,1,True,False,True,,0.4657003006815983,0.5533673753647996,4381.0,claude-sonnet-4-6
-spatialagent,151508,2,True,False,True,,0.4930208762559431,0.5955420193326276,4381.0,claude-sonnet-4-6
-spatialagent,151508,3,True,False,True,,0.4979053963997275,0.603202046142362,4381.0,claude-sonnet-4-6
-spatialagent,151508,4,True,False,True,,0.2657274212044104,0.4712137686724751,4381.0,claude-sonnet-4-6
-spatialagent,151508,5,True,False,True,,0.473927535606045,0.5879912440144782,4381.0,claude-sonnet-4-6
-spatialagent,151508,6,True,False,True,,0.3531068145015653,0.4818914468478752,4381.0,claude-sonnet-4-6
-spatialagent,151508,7,True,False,True,,0.456868276534454,0.5394192398765167,4381.0,claude-sonnet-4-6
-spatialagent,151508,8,True,False,True,,0.4270047146848696,0.5455155408522327,4381.0,claude-sonnet-4-6
-spatialagent,151508,9,True,False,True,,0.4515961519697182,0.5291719644841644,4381.0,claude-sonnet-4-6
-spatialagent,151509,0,True,False,True,,0.3750987141757496,0.5581385096057104,4788.0,claude-sonnet-4-6
-spatialagent,151509,1,True,False,True,,0.3961351399778687,0.572764670473957,4788.0,claude-sonnet-4-6
-spatialagent,151509,2,True,False,True,,0.3897998145660397,0.5692376144295331,4788.0,claude-sonnet-4-6
-spatialagent,151509,3,True,False,True,,0.3202897916651649,0.4924181567437865,4788.0,claude-sonnet-4-6
-spatialagent,151509,4,True,False,True,,0.3754797268322787,0.5615451978569803,4788.0,claude-sonnet-4-6
-spatialagent,151509,5,True,False,True,,0.3642334836659714,0.5690687230411263,4788.0,claude-sonnet-4-6
-spatialagent,151509,6,True,False,True,,0.3994385236733494,0.5802104521420188,4788.0,claude-sonnet-4-6
-spatialagent,151509,7,True,False,True,,0.3960850656709759,0.5724190158623598,4788.0,claude-sonnet-4-6
-spatialagent,151509,8,True,False,True,,0.363415726146073,0.5352279175685052,4788.0,claude-sonnet-4-6
-spatialagent,151509,9,True,False,True,,0.3960850656709759,0.5724190158623598,4788.0,claude-sonnet-4-6
-spatialagent,151510,0,True,False,True,,0.3584523389989166,0.5353659198508515,4595.0,claude-sonnet-4-6
-spatialagent,151510,1,True,False,True,,0.2538538374962144,0.4143970858706233,4595.0,claude-sonnet-4-6
-spatialagent,151510,2,True,False,True,,0.3597314407784384,0.5482353532593092,4595.0,claude-sonnet-4-6
-spatialagent,151510,3,True,False,True,,0.3885028184387157,0.5531788250087826,4595.0,claude-sonnet-4-6
-spatialagent,151510,4,True,False,True,,0.3691058916255165,0.5402490781433836,4595.0,claude-sonnet-4-6
-spatialagent,151510,5,True,False,True,,0.4273143599106797,0.5457144821305071,4595.0,claude-sonnet-4-6
-spatialagent,151510,6,True,False,True,,0.4273143599106797,0.5457144821305071,4595.0,claude-sonnet-4-6
-spatialagent,151510,7,True,False,True,,0.3899135613665905,0.5559730870740427,4595.0,claude-sonnet-4-6
-spatialagent,151510,8,True,False,True,,0.3843966020606789,0.5503018039896322,4595.0,claude-sonnet-4-6
-spatialagent,151510,9,True,False,True,,0.4826564784339107,0.6175170296899252,4595.0,claude-sonnet-4-6
-spatialagent,151669,0,True,False,True,,0.3050420957086484,0.5095793662252921,3636.0,claude-sonnet-4-6
-spatialagent,151669,1,True,False,True,,0.2344976097549844,0.3588419478077729,3636.0,claude-sonnet-4-6
-spatialagent,151669,2,True,False,True,,0.2595924221411339,0.4636910299984319,3636.0,claude-sonnet-4-6
-spatialagent,151669,3,True,False,True,,0.2616759254999862,0.4725956095058553,3636.0,claude-sonnet-4-6
-spatialagent,151669,4,True,False,True,,0.274357555464077,0.4782093946887018,3636.0,claude-sonnet-4-6
-spatialagent,151669,5,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,claude-sonnet-4-6
-spatialagent,151669,6,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,claude-sonnet-4-6
-spatialagent,151669,7,True,False,True,,0.397013580357499,0.4553671007233398,3636.0,claude-sonnet-4-6
-spatialagent,151669,8,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,claude-sonnet-4-6
-spatialagent,151669,9,True,False,True,,0.2559075186973757,0.4622114555977471,3636.0,claude-sonnet-4-6
-spatialagent,151670,0,True,False,True,,0.3168398819525205,0.47902349589057,3484.0,claude-sonnet-4-6
-spatialagent,151670,1,True,False,True,,0.3558659386102392,0.5333286352633965,3484.0,claude-sonnet-4-6
-spatialagent,151670,2,True,False,True,,0.2416600541724481,0.4709106885486098,3484.0,claude-sonnet-4-6
-spatialagent,151670,3,True,False,True,,0.4255419217784189,0.5348901512904866,3484.0,claude-sonnet-4-6
-spatialagent,151670,4,True,False,True,,0.4195333998413645,0.5190260470032714,3484.0,claude-sonnet-4-6
-spatialagent,151670,5,True,False,True,,0.2777397356415798,0.4999560056154792,3484.0,claude-sonnet-4-6
-spatialagent,151670,6,True,False,True,,0.4116809812350775,0.5385790110483807,3484.0,claude-sonnet-4-6
-spatialagent,151670,7,True,False,True,,0.3344733591292481,0.4900423370204585,3484.0,claude-sonnet-4-6
-spatialagent,151670,8,True,False,True,,0.3472116160507655,0.5325020460401999,3484.0,claude-sonnet-4-6
-spatialagent,151670,9,True,False,True,,0.3018297782969956,0.4867890388585887,3484.0,claude-sonnet-4-6
-spatialagent,151671,0,True,False,True,,0.4784720297781765,0.5955279922758298,4093.0,claude-sonnet-4-6
-spatialagent,151671,1,True,False,True,,0.5392195253971468,0.6327529901472883,4093.0,claude-sonnet-4-6
-spatialagent,151671,2,True,False,True,,0.5345910400087391,0.6516442284976559,4093.0,claude-sonnet-4-6
-spatialagent,151671,3,True,False,True,,0.4965836080867462,0.6064761899685144,4093.0,claude-sonnet-4-6
-spatialagent,151671,4,True,False,True,,0.4760799598129785,0.6046386438646109,4093.0,claude-sonnet-4-6
-spatialagent,151671,5,True,False,True,,0.421367035277854,0.5476401475114839,4093.0,claude-sonnet-4-6
-spatialagent,151671,6,True,False,True,,0.4535750054169679,0.5720375240770444,4093.0,claude-sonnet-4-6
-spatialagent,151671,7,True,False,True,,0.4456118098947798,0.6096050470450567,4093.0,claude-sonnet-4-6
-spatialagent,151671,8,True,False,True,,0.5297117977572074,0.6612294128720253,4093.0,claude-sonnet-4-6
-spatialagent,151671,9,True,False,True,,0.4278318242506977,0.5546635544549964,4093.0,claude-sonnet-4-6
-spatialagent,151672,0,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,claude-sonnet-4-6
-spatialagent,151672,1,True,False,True,,0.51766807497142,0.6215879733384655,3888.0,claude-sonnet-4-6
-spatialagent,151672,2,True,False,True,,0.4828722122262643,0.5907214589582459,3888.0,claude-sonnet-4-6
-spatialagent,151672,3,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,claude-sonnet-4-6
-spatialagent,151672,4,True,False,True,,0.4813311826876031,0.598983580700912,3888.0,claude-sonnet-4-6
-spatialagent,151672,5,True,False,True,,0.5259792048022959,0.6278310365925764,3888.0,claude-sonnet-4-6
-spatialagent,151672,6,True,False,True,,0.5209634478848896,0.6284931925345244,3888.0,claude-sonnet-4-6
-spatialagent,151672,7,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,claude-sonnet-4-6
-spatialagent,151672,8,True,False,True,,0.5308505869439203,0.6261895666182845,3888.0,claude-sonnet-4-6
-spatialagent,151672,9,True,False,True,,0.5124733401396064,0.60984660998817,3888.0,claude-sonnet-4-6
-spatialagent,151673,0,True,False,True,,0.3231864783075561,0.4738791465815855,3611.0,claude-sonnet-4-6
-spatialagent,151673,1,True,False,True,,0.3199335838433037,0.4740323745265002,3611.0,claude-sonnet-4-6
-spatialagent,151673,2,True,False,True,,0.4628520073975063,0.5914084177672427,3611.0,claude-sonnet-4-6
-spatialagent,151673,3,True,False,True,,0.5179336782386866,0.6396055859840125,3611.0,claude-sonnet-4-6
-spatialagent,151673,4,True,False,True,,0.3239980069008514,0.4695755888207213,3611.0,claude-sonnet-4-6
-spatialagent,151673,5,True,False,True,,0.4991234892139951,0.6083949468642218,3611.0,claude-sonnet-4-6
-spatialagent,151673,6,True,False,True,,0.2721709461328475,0.4085179312107257,3611.0,claude-sonnet-4-6
-spatialagent,151673,7,True,False,True,,0.4628520073975063,0.5914084177672427,3611.0,claude-sonnet-4-6
-spatialagent,151673,8,True,False,True,,0.2794394404034429,0.4398046519131957,3611.0,claude-sonnet-4-6
-spatialagent,151673,9,True,False,True,,0.2794394404034429,0.4398046519131957,3611.0,claude-sonnet-4-6
-spatialagent,151674,0,True,False,True,,0.3936778304128827,0.5572864777309927,3635.0,claude-sonnet-4-6
-spatialagent,151674,1,True,False,True,,0.3793877579748353,0.5100825474046602,3635.0,claude-sonnet-4-6
-spatialagent,151674,2,True,False,True,,0.4888905515324775,0.6020475100353108,3635.0,claude-sonnet-4-6
-spatialagent,151674,3,True,False,True,,0.4555144480984499,0.5633564539939339,3635.0,claude-sonnet-4-6
-spatialagent,151674,4,True,False,True,,0.3915557623112234,0.5268921600053086,3635.0,claude-sonnet-4-6
-spatialagent,151674,5,True,False,True,,0.4642935895923844,0.5721905608442437,3635.0,claude-sonnet-4-6
-spatialagent,151674,6,True,False,True,,0.2474131960183641,0.4336708359990614,3635.0,claude-sonnet-4-6
-spatialagent,151674,7,True,False,True,,0.462361813031475,0.5739394317639486,3635.0,claude-sonnet-4-6
-spatialagent,151674,8,True,False,True,,0.3559760501877677,0.5198800802331928,3635.0,claude-sonnet-4-6
-spatialagent,151674,9,True,False,True,,0.3269693441545351,0.4304288098815034,3635.0,claude-sonnet-4-6
-spatialagent,151675,0,True,False,True,,0.4734784238021868,0.5966596979970832,3566.0,claude-sonnet-4-6
-spatialagent,151675,1,True,False,True,,0.419154151179882,0.558281478326584,3566.0,claude-sonnet-4-6
-spatialagent,151675,2,True,False,True,,0.3825790039629252,0.5298975651389395,3566.0,claude-sonnet-4-6
-spatialagent,151675,3,True,False,True,,0.4745471108499148,0.6015229001139784,3566.0,claude-sonnet-4-6
-spatialagent,151675,4,True,False,True,,0.4598942304254808,0.5664350639184268,3566.0,claude-sonnet-4-6
-spatialagent,151675,5,True,False,True,,0.463006399137341,0.5975914443602506,3566.0,claude-sonnet-4-6
-spatialagent,151675,6,True,False,True,,0.4860039684604574,0.6091381758174469,3566.0,claude-sonnet-4-6
-spatialagent,151675,7,True,False,True,,0.448755562453611,0.5800739689026911,3566.0,claude-sonnet-4-6
-spatialagent,151675,8,True,False,True,,0.5165046119867368,0.6203445313494956,3566.0,claude-sonnet-4-6
-spatialagent,151675,9,True,False,True,,0.4861097519097188,0.6084601139202195,3566.0,claude-sonnet-4-6
-spatialagent,151676,0,True,False,True,,0.3556319005517467,0.5361640003335658,3431.0,claude-sonnet-4-6
-spatialagent,151676,1,True,False,True,,0.3030074129615815,0.4775598084002287,3431.0,claude-sonnet-4-6
-spatialagent,151676,2,True,False,True,,0.4088818092273057,0.5481482349284673,3431.0,claude-sonnet-4-6
-spatialagent,151676,3,True,False,True,,0.2689614418989008,0.4611497537562133,3431.0,claude-sonnet-4-6
-spatialagent,151676,4,True,False,True,,0.3425132746547251,0.5050346573802318,3431.0,claude-sonnet-4-6
-spatialagent,151676,5,True,False,True,,0.3961070385850746,0.5190064245867257,3431.0,claude-sonnet-4-6
-spatialagent,151676,6,True,False,False,,,,,claude-sonnet-4-6
-spatialagent,151676,7,True,False,True,,0.3518965263242014,0.5161929226096469,3431.0,claude-sonnet-4-6
-spatialagent,151676,8,True,False,True,,0.269965392899795,0.4549209446926557,3431.0,claude-sonnet-4-6
-spatialagent,151676,9,True,False,True,,0.3587182631027782,0.50272116682407,3431.0,claude-sonnet-4-6
-stagent,151507,0,True,False,True,,0.5277144162763121,0.6930818207419163,4221.0,claude-sonnet-4-6
-stagent,151507,1,True,False,True,,0.489330155372108,0.5858571645162037,4221.0,claude-sonnet-4-6
-stagent,151507,2,True,False,True,,0.5607631998007194,0.7039978348876654,4221.0,claude-sonnet-4-6
-stagent,151507,3,True,False,True,,0.4632885688448019,0.6638860941294195,4221.0,claude-sonnet-4-6
-stagent,151507,4,True,True,True,,0.5238844511876143,0.6203288496111459,4221.0,claude-sonnet-4-6
-stagent,151507,5,True,False,True,,0.4939316764877086,0.6035323963572993,4221.0,claude-sonnet-4-6
-stagent,151507,6,True,False,True,,0.49698691074203,0.6681150586007635,4221.0,claude-sonnet-4-6
-stagent,151507,7,True,False,True,,0.4383373156320799,0.6310124862787732,4221.0,claude-sonnet-4-6
-stagent,151507,8,True,False,True,,0.574117910374735,0.6826339967954996,4221.0,claude-sonnet-4-6
-stagent,151507,9,True,False,True,,0.5022835239422136,0.5915722022360794,4221.0,claude-sonnet-4-6
-stagent,151508,0,True,False,True,,0.5244341809394547,0.6705090587761859,4381.0,claude-sonnet-4-6
-stagent,151508,1,True,False,True,,0.454880403615773,0.6260739238563493,4381.0,claude-sonnet-4-6
-stagent,151508,2,True,False,True,,0.4180265260932194,0.5649958517994449,4381.0,claude-sonnet-4-6
-stagent,151508,3,True,False,True,,0.4021931083971369,0.5379949236838037,4381.0,claude-sonnet-4-6
-stagent,151508,4,True,False,True,,0.5016638592616297,0.6252326443572112,4381.0,claude-sonnet-4-6
-stagent,151508,5,True,False,True,,0.4454588790277716,0.6267586369154052,4381.0,claude-sonnet-4-6
-stagent,151508,6,True,False,True,,0.4464167094439967,0.5648309592839337,4381.0,claude-sonnet-4-6
-stagent,151508,7,True,False,True,,0.4486363401127028,0.6130895108647896,4381.0,claude-sonnet-4-6
-stagent,151508,8,True,False,True,,0.4590942889765237,0.5859087291880385,4381.0,claude-sonnet-4-6
-stagent,151508,9,True,False,True,,0.4494868901930026,0.6160659564254336,4381.0,claude-sonnet-4-6
-stagent,151509,0,True,False,True,,0.5006702473364482,0.6346753721216722,4788.0,claude-sonnet-4-6
-stagent,151509,1,True,False,True,,0.280267061444216,0.4721542667473353,4788.0,claude-sonnet-4-6
-stagent,151509,2,True,False,True,,0.4698859097685831,0.6154314957796455,4788.0,claude-sonnet-4-6
-stagent,151509,3,True,False,True,,0.3236534232171356,0.5217066301870782,4788.0,claude-sonnet-4-6
-stagent,151509,4,True,False,True,,0.4650305807507698,0.6486786577727908,4788.0,claude-sonnet-4-6
-stagent,151509,5,True,False,True,,0.3886984820355434,0.5811626453979726,4788.0,claude-sonnet-4-6
-stagent,151509,6,True,False,True,,0.4624202307773669,0.6394375062370345,4788.0,claude-sonnet-4-6
-stagent,151509,7,True,False,True,,0.3604869028411533,0.5351577829892351,4788.0,claude-sonnet-4-6
-stagent,151509,8,True,False,True,,0.3712497486835216,0.5622276454369366,4788.0,claude-sonnet-4-6
-stagent,151509,9,True,False,True,,0.4301672921486486,0.5658124768167546,4788.0,claude-sonnet-4-6
-stagent,151510,0,True,False,True,,0.4433494366087564,0.6090624470716068,4595.0,claude-sonnet-4-6
-stagent,151510,1,True,False,True,,0.3795559153067818,0.5724389549524457,4595.0,claude-sonnet-4-6
-stagent,151510,2,True,False,True,,0.2195255396345307,0.3729533257063442,4595.0,claude-sonnet-4-6
-stagent,151510,3,True,False,True,,0.5059678555106006,0.6548335568362706,4595.0,claude-sonnet-4-6
-stagent,151510,4,True,False,True,,0.3649353551097914,0.5440043728322677,4595.0,claude-sonnet-4-6
-stagent,151510,5,True,False,True,,0.4721946613942553,0.5785303304149566,4595.0,claude-sonnet-4-6
-stagent,151510,6,True,False,True,,0.4959960040865523,0.6478550473098227,4595.0,claude-sonnet-4-6
-stagent,151510,7,True,False,True,,0.4848055773470693,0.6250606108830608,4595.0,claude-sonnet-4-6
-stagent,151510,8,True,False,True,,0.423218610637784,0.5800551422554245,4595.0,claude-sonnet-4-6
-stagent,151510,9,True,False,True,,0.513204133073102,0.6622098091342556,4595.0,claude-sonnet-4-6
-stagent,151669,0,True,False,True,,0.4316068418370796,0.5929922552271851,3636.0,claude-sonnet-4-6
-stagent,151669,1,True,False,True,,0.4076187387784083,0.5726613362419185,3636.0,claude-sonnet-4-6
-stagent,151669,2,True,False,True,,0.3972924734070824,0.5505476321338253,3636.0,claude-sonnet-4-6
-stagent,151669,3,True,False,True,,-0.0524608767881139,0.0351812481661451,3636.0,claude-sonnet-4-6
-stagent,151669,4,True,False,True,,0.4044006754173794,0.5581722482450784,3636.0,claude-sonnet-4-6
-stagent,151669,5,True,False,True,,-0.0532799271932798,0.0357745319133469,3636.0,claude-sonnet-4-6
-stagent,151669,6,True,False,True,,0.2564592515164788,0.430174406517789,3636.0,claude-sonnet-4-6
-stagent,151669,7,True,False,True,,0.4068514750595268,0.5681282532514124,3636.0,claude-sonnet-4-6
-stagent,151669,8,True,False,True,,0.4840537487286183,0.60835630835629,3636.0,claude-sonnet-4-6
-stagent,151669,9,True,False,True,,0.4057820859759205,0.5675929674757795,3636.0,claude-sonnet-4-6
-stagent,151670,0,True,False,True,,0.3132211711375783,0.5525988359293149,3484.0,claude-sonnet-4-6
-stagent,151670,1,True,False,True,,0.3020314376563063,0.5423981770130653,3484.0,claude-sonnet-4-6
-stagent,151670,2,True,False,True,,0.2111126236673576,0.4073872613969337,3484.0,claude-sonnet-4-6
-stagent,151670,3,True,False,True,,0.4151080060667126,0.5593480780156145,3484.0,claude-sonnet-4-6
-stagent,151670,4,True,False,True,,-0.0820119499984143,0.0529217449258252,3484.0,claude-sonnet-4-6
-stagent,151670,5,True,False,True,,0.375395083556527,0.4993107688319027,3484.0,claude-sonnet-4-6
-stagent,151670,6,True,False,True,,0.237000555438479,0.4781525459315493,3484.0,claude-sonnet-4-6
-stagent,151670,7,True,False,True,,0.3828858746459712,0.5532701694518797,3484.0,claude-sonnet-4-6
-stagent,151670,8,True,False,True,,0.3888099746002606,0.5269916049585484,3484.0,claude-sonnet-4-6
-stagent,151670,9,True,False,True,,0.3041668233282837,0.5475591220738734,3484.0,claude-sonnet-4-6
-stagent,151671,0,True,False,True,,0.2892248330459503,0.4347299165628295,4093.0,claude-sonnet-4-6
-stagent,151671,1,True,False,True,,0.6014210771426489,0.632714426051481,4093.0,claude-sonnet-4-6
-stagent,151671,2,True,False,True,,0.5688234056087761,0.667255851399796,4093.0,claude-sonnet-4-6
-stagent,151671,3,True,False,True,,0.5154600945621295,0.648736945444299,4093.0,claude-sonnet-4-6
-stagent,151671,4,True,False,True,,0.3507297553548543,0.5326595467164584,4093.0,claude-sonnet-4-6
-stagent,151671,5,True,False,True,,0.5775555576089096,0.6795203168979939,4093.0,claude-sonnet-4-6
-stagent,151671,6,True,False,True,,0.5796957383654343,0.6755548027988626,4093.0,claude-sonnet-4-6
-stagent,151671,7,True,False,True,,0.4789419154104564,0.615931673527503,4093.0,claude-sonnet-4-6
-stagent,151671,8,True,False,True,,0.5233049747450514,0.6390581095083459,4093.0,claude-sonnet-4-6
-stagent,151671,9,True,False,True,,0.567404370057801,0.62595833128993,4093.0,claude-sonnet-4-6
-stagent,151672,0,True,False,True,,0.7367216341409543,0.7110434192937487,3888.0,claude-sonnet-4-6
-stagent,151672,1,True,False,True,,0.7369144064630413,0.698783416668163,3888.0,claude-sonnet-4-6
-stagent,151672,2,True,False,True,,0.4572459178622248,0.6175060986434597,3888.0,claude-sonnet-4-6
-stagent,151672,3,True,False,True,,0.519551113141024,0.6287702002849201,3888.0,claude-sonnet-4-6
-stagent,151672,4,True,False,True,,0.4970067810100335,0.6021388055323241,3888.0,claude-sonnet-4-6
-stagent,151672,5,True,False,True,,0.5702066736052706,0.6299510673077658,3888.0,claude-sonnet-4-6
-stagent,151672,6,True,False,True,,0.4959560057294634,0.6561558207267696,3888.0,claude-sonnet-4-6
-stagent,151672,7,True,False,True,,0.5000589892163682,0.6551838841963368,3888.0,claude-sonnet-4-6
-stagent,151672,8,True,False,True,,0.5242679685821245,0.6385229482435343,3888.0,claude-sonnet-4-6
-stagent,151672,9,True,False,True,,0.5359749388115865,0.6384009534667837,3888.0,claude-sonnet-4-6
-stagent,151673,0,True,False,True,,0.589427526037399,0.7246082006528554,3611.0,claude-sonnet-4-6
-stagent,151673,1,True,False,True,,0.5915485780402517,0.7242186944589998,3611.0,claude-sonnet-4-6
-stagent,151673,2,True,False,True,,0.4899777656254364,0.5949816475024763,3611.0,claude-sonnet-4-6
-stagent,151673,3,True,False,True,,0.4950495221426558,0.6586297722224155,3611.0,claude-sonnet-4-6
-stagent,151673,4,True,False,True,,0.5793144014793757,0.7125021232729241,3611.0,claude-sonnet-4-6
-stagent,151673,5,True,False,True,,0.5870284717093976,0.7234740266820936,3611.0,claude-sonnet-4-6
-stagent,151673,6,True,False,True,,0.5879219819600511,0.7237541315790237,3611.0,claude-sonnet-4-6
-stagent,151673,7,True,False,True,,0.436639563706661,0.5678903734441669,3611.0,claude-sonnet-4-6
-stagent,151673,8,True,False,True,,0.4003841376824106,0.5972804193300777,3611.0,claude-sonnet-4-6
-stagent,151673,9,True,False,True,,0.5159406367668977,0.6882409048201853,3611.0,claude-sonnet-4-6
-stagent,151674,0,True,False,True,,0.2613940072234888,0.468018555590025,3635.0,claude-sonnet-4-6
-stagent,151674,1,True,False,True,,0.6097828252017918,0.7321257213656334,3635.0,claude-sonnet-4-6
-stagent,151674,2,True,False,True,,0.529830166818375,0.7023497503703262,3635.0,claude-sonnet-4-6
-stagent,151674,3,True,False,True,,0.6066274558817814,0.7336838083806493,3635.0,claude-sonnet-4-6
-stagent,151674,4,True,False,True,,0.5260622654545155,0.7012542095137573,3635.0,claude-sonnet-4-6
-stagent,151674,5,True,False,True,,0.6088172812183235,0.7341136478635165,3635.0,claude-sonnet-4-6
-stagent,151674,6,True,False,True,,0.4025443867289779,0.5590723326435277,3635.0,claude-sonnet-4-6
-stagent,151674,7,True,False,True,,0.3417303903867634,0.5158229407334249,3635.0,claude-sonnet-4-6
-stagent,151674,8,True,False,True,,0.5653188584333693,0.708014191516626,3635.0,claude-sonnet-4-6
-stagent,151674,9,True,False,True,,0.5551394918496636,0.6929235210971644,3635.0,claude-sonnet-4-6
-stagent,151675,0,True,False,True,,0.4767443677439185,0.5955886280315583,3566.0,claude-sonnet-4-6
-stagent,151675,1,True,False,True,,0.5062333947588848,0.6840487886027599,3566.0,claude-sonnet-4-6
-stagent,151675,2,True,False,True,,0.5048263969157893,0.6781374394643411,3566.0,claude-sonnet-4-6
-stagent,151675,3,True,False,True,,0.5513374737925745,0.7106789146739572,3566.0,claude-sonnet-4-6
-stagent,151675,4,True,False,True,,0.4659904384564515,0.6263201441907363,3566.0,claude-sonnet-4-6
-stagent,151675,5,True,False,True,,0.4681963289654801,0.6038813669624506,3566.0,claude-sonnet-4-6
-stagent,151675,6,True,False,True,,0.5069184466752996,0.683205998018347,3566.0,claude-sonnet-4-6
-stagent,151675,7,True,False,True,,0.4066296233081259,0.5489419171689572,3566.0,claude-sonnet-4-6
-stagent,151675,8,True,False,True,,0.5116543581978674,0.6469070599286387,3566.0,claude-sonnet-4-6
-stagent,151675,9,True,False,True,,0.4854548878057958,0.6514621222849846,3566.0,claude-sonnet-4-6
-stagent,151676,0,True,False,True,,0.5483458143379706,0.6837747653443988,3431.0,claude-sonnet-4-6
-stagent,151676,1,True,False,True,,0.4620469476863051,0.6269289204884133,3431.0,claude-sonnet-4-6
-stagent,151676,2,True,False,True,,0.364060217423669,0.4962755821904625,3431.0,claude-sonnet-4-6
-stagent,151676,3,True,False,True,,0.3089420220758926,0.4678016875514884,3431.0,claude-sonnet-4-6
-stagent,151676,4,True,False,True,,0.3036517095542126,0.4816980093472807,3431.0,claude-sonnet-4-6
-stagent,151676,5,True,False,True,,0.3661628058347267,0.5373325289269765,3431.0,claude-sonnet-4-6
-stagent,151676,6,True,False,True,,0.4370590141371309,0.5979996770097729,3431.0,claude-sonnet-4-6
-stagent,151676,7,True,False,True,,0.4521657314732337,0.5862924700864998,3431.0,claude-sonnet-4-6
-stagent,151676,8,True,False,True,,0.2023185171581437,0.4442815466874475,3431.0,claude-sonnet-4-6
-stagent,151676,9,True,False,True,,0.2978160417373091,0.4711527792005531,3431.0,claude-sonnet-4-6
-chatspatial,151507,0,True,False,False,stagate,0.2311400329562139,0.5240790259597186,4214.0,qwen3.5-27b
-chatspatial,151507,1,True,False,True,graphst,0.4547195814031339,0.5499324371690626,4221.0,qwen3.5-27b
-chatspatial,151507,2,True,False,False,leiden,0.4000609507553113,0.5248112542460688,4214.0,qwen3.5-27b
-chatspatial,151507,3,True,False,True,leiden,0.4042761672458534,0.5611776508614644,4221.0,qwen3.5-27b
-chatspatial,151507,4,True,False,True,banksy,0.3937673338130042,0.52351206084242,4221.0,qwen3.5-27b
-chatspatial,151507,5,True,False,False,banksy,0.4267112114147503,0.5385713496598206,4214.0,qwen3.5-27b
-chatspatial,151507,6,True,False,False,graphst,0.4636131665774843,0.5685328245266931,4214.0,qwen3.5-27b
-chatspatial,151507,7,True,False,False,stagate,,,,qwen3.5-27b
-chatspatial,151507,8,True,False,False,banksy,0.3393854782012148,0.5065156254473637,4214.0,qwen3.5-27b
-chatspatial,151507,9,True,False,False,leiden,0.43623713131645,0.5647188424932839,4214.0,qwen3.5-27b
-chatspatial,151508,0,True,False,False,stagate,0.5019869443778471,0.5979176556240883,4376.0,qwen3.5-27b
-chatspatial,151508,1,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,qwen3.5-27b
-chatspatial,151508,2,True,False,True,leiden,0.4055203839966727,0.5140250994741195,4381.0,qwen3.5-27b
-chatspatial,151508,3,True,False,False,stagate,0.2458317503833856,0.4864507866969209,4376.0,qwen3.5-27b
-chatspatial,151508,4,True,False,False,banksy,0.3250910267106783,0.5209919921890288,2585.0,qwen3.5-27b
-chatspatial,151508,5,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,qwen3.5-27b
-chatspatial,151508,6,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,qwen3.5-27b
-chatspatial,151508,7,True,False,True,leiden,0.4055203839966727,0.5140250994741195,4381.0,qwen3.5-27b
-chatspatial,151508,8,True,False,False,graphst,0.4476542003927162,0.5265569136244562,4376.0,qwen3.5-27b
-chatspatial,151508,9,True,False,False,banksy,0.2401622630492252,0.4770973817859501,4376.0,qwen3.5-27b
-chatspatial,151509,0,True,False,True,stagate,0.4251985427335449,0.6118890707945362,4788.0,qwen3.5-27b
-chatspatial,151509,1,True,False,True,graphst,0.3597153469362985,0.5456038571468839,4788.0,qwen3.5-27b
-chatspatial,151509,2,True,False,False,stagate,0.3317920510015983,0.5734801370885407,4758.0,qwen3.5-27b
-chatspatial,151509,3,True,False,True,graphst,0.3443807710579217,0.5524292482293547,4788.0,qwen3.5-27b
-chatspatial,151509,4,True,False,True,stagate,0.3349116557787351,0.5781036257237148,4788.0,qwen3.5-27b
-chatspatial,151509,5,True,False,True,stagate,0.2914810092321073,0.5169243660353409,4788.0,qwen3.5-27b
-chatspatial,151509,6,True,False,True,spagcn,0.3257333587717869,0.5460883878700049,4788.0,qwen3.5-27b
-chatspatial,151509,7,True,False,True,banksy,0.2842643145588479,0.5014567052754226,4788.0,qwen3.5-27b
-chatspatial,151509,8,True,False,True,leiden,0.3397777254597333,0.5201728296844454,4788.0,qwen3.5-27b
-chatspatial,151509,9,True,False,False,stagate,0.2386265959019345,0.5032918671474543,4216.0,qwen3.5-27b
-chatspatial,151510,0,True,False,False,stagate,0.4762013089984283,0.6265162410013995,4594.0,qwen3.5-27b
-chatspatial,151510,1,True,False,False,banksy,0.2083797354268125,0.4616119442283147,3730.0,qwen3.5-27b
-chatspatial,151510,2,True,False,False,leiden,0.3681219684437007,0.5293149782839753,4594.0,qwen3.5-27b
-chatspatial,151510,3,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,qwen3.5-27b
-chatspatial,151510,4,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,qwen3.5-27b
-chatspatial,151510,5,True,False,False,leiden,0.3750613046813608,0.5129640572624753,4594.0,qwen3.5-27b
-chatspatial,151510,6,True,False,False,graphst,0.3995492741181989,0.5155321194115203,4594.0,qwen3.5-27b
-chatspatial,151510,7,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,qwen3.5-27b
-chatspatial,151510,8,True,False,False,stagate,0.3297322816470324,0.5001030708618502,4591.0,qwen3.5-27b
-chatspatial,151510,9,True,False,False,leiden,0.3681219684437007,0.5293149782839753,4594.0,qwen3.5-27b
-chatspatial,151669,0,True,False,True,leiden,0.3017958133894528,0.4049907887504747,3636.0,qwen3.5-27b
-chatspatial,151669,1,True,False,True,banksy,0.1909501304044651,0.4457312188229756,3636.0,qwen3.5-27b
-chatspatial,151669,2,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,qwen3.5-27b
-chatspatial,151669,3,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,qwen3.5-27b
-chatspatial,151669,4,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,qwen3.5-27b
-chatspatial,151669,5,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,qwen3.5-27b
-chatspatial,151669,6,True,False,True,graphst,0.2034021779015373,0.3876283139437622,3636.0,qwen3.5-27b
-chatspatial,151669,7,True,False,True,stagate,0.3771106193498068,0.5975598738348952,3636.0,qwen3.5-27b
-chatspatial,151669,8,True,False,True,leiden,0.2740131839474535,0.3867154722886973,3636.0,qwen3.5-27b
-chatspatial,151669,9,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,qwen3.5-27b
-chatspatial,151670,0,True,False,True,stagate,0.3222078788639349,0.553810045069617,3484.0,qwen3.5-27b
-chatspatial,151670,1,True,False,True,graphst,0.2685809568663462,0.4578583056612592,3484.0,qwen3.5-27b
-chatspatial,151670,2,True,False,True,leiden,0.4237041410945812,0.562068789341699,3484.0,qwen3.5-27b
-chatspatial,151670,3,True,False,True,graphst,0.2984141780472523,0.4976132323255735,3484.0,qwen3.5-27b
-chatspatial,151670,4,True,False,True,graphst,0.2705386403104303,0.4605771384451347,3484.0,qwen3.5-27b
-chatspatial,151670,5,True,False,False,spagcn,0.3079689670282088,0.4905088115339392,2716.0,qwen3.5-27b
-chatspatial,151670,6,True,False,True,leiden,0.2073550410680968,0.4211468000849719,3484.0,qwen3.5-27b
-chatspatial,151670,7,True,False,False,banksy,0.1762328175544468,0.4217005098298141,3422.0,qwen3.5-27b
-chatspatial,151670,8,True,False,True,leiden,0.2073550410680968,0.4211468000849719,3484.0,qwen3.5-27b
-chatspatial,151670,9,True,False,True,leiden,0.1957074098042809,0.4177241834697934,3484.0,qwen3.5-27b
-chatspatial,151671,0,True,False,True,stagate,0.2718051563031477,0.4918554011945966,4093.0,qwen3.5-27b
-chatspatial,151671,1,True,False,True,graphst,0.3410405546074196,0.5157133064910278,4093.0,qwen3.5-27b
-chatspatial,151671,2,True,False,True,stagate,0.5215616056030311,0.6438376080695675,4093.0,qwen3.5-27b
-chatspatial,151671,3,True,False,True,graphst,0.3410405546074196,0.5157133064910278,4093.0,qwen3.5-27b
-chatspatial,151671,4,True,False,False,graphst,0.4585041130281121,0.5557236605685321,4052.0,qwen3.5-27b
-chatspatial,151671,5,True,False,True,banksy,0.2781665342972048,0.4115808955204085,4093.0,qwen3.5-27b
-chatspatial,151671,6,True,False,True,leiden,0.255298310482861,0.3938067655030358,4093.0,qwen3.5-27b
-chatspatial,151671,7,True,False,False,leiden,0.3181305302673418,0.3799892585865098,4052.0,qwen3.5-27b
-chatspatial,151671,8,True,False,True,stagate,0.5215616056030311,0.6438376080695675,4093.0,qwen3.5-27b
-chatspatial,151671,9,True,False,True,banksy,0.3294214524071186,0.4495114240317328,4093.0,qwen3.5-27b
-chatspatial,151672,0,True,False,True,graphst,0.3577999859714588,0.5086874282454323,3888.0,qwen3.5-27b
-chatspatial,151672,1,True,False,True,banksy,0.3333819979352641,0.4754741984867463,3888.0,qwen3.5-27b
-chatspatial,151672,2,True,False,True,leiden,0.39673262493336,0.5082521945421861,3888.0,qwen3.5-27b
-chatspatial,151672,3,True,False,True,stagate,0.5879332199861865,0.6892782809699066,3888.0,qwen3.5-27b
-chatspatial,151672,4,True,False,False,stagate,0.251784604913111,0.39766135815017,3860.0,qwen3.5-27b
-chatspatial,151672,5,True,False,False,,,,,qwen3.5-27b
-chatspatial,151672,6,True,False,True,stagate,0.5879332199861865,0.6892782809699066,3888.0,qwen3.5-27b
-chatspatial,151672,7,True,False,False,leiden,0.2687167949222301,0.3702174778052283,3860.0,qwen3.5-27b
-chatspatial,151672,8,True,False,True,leiden,0.2975333179793812,0.4359021363525832,3888.0,qwen3.5-27b
-chatspatial,151672,9,True,False,True,banksy,0.3333819979352641,0.4754741984867463,3888.0,qwen3.5-27b
-chatspatial,151673,0,True,False,False,banksy,0.3136368144155809,0.4766079850157953,3608.0,qwen3.5-27b
-chatspatial,151673,1,True,False,True,graphst,0.3671557772775169,0.5148382604532261,3611.0,qwen3.5-27b
-chatspatial,151673,2,True,False,True,graphst,0.3325026347813819,0.4994854543489824,3611.0,qwen3.5-27b
-chatspatial,151673,3,True,False,True,stagate,0.4859483662412265,0.6647913511475784,3611.0,qwen3.5-27b
-chatspatial,151673,4,True,False,False,leiden,0.2594373410855771,0.4217809058573261,3608.0,qwen3.5-27b
-chatspatial,151673,5,True,False,False,graphst,0.3187518534287569,0.485673010553434,3608.0,qwen3.5-27b
-chatspatial,151673,6,True,False,True,stagate,0.3855824485489848,0.6185012111267904,3611.0,qwen3.5-27b
-chatspatial,151673,7,True,False,True,stagate,0.4859483662412265,0.6647913511475784,3611.0,qwen3.5-27b
-chatspatial,151673,8,True,False,True,graphst,0.3325026347813819,0.4994854543489824,3611.0,qwen3.5-27b
-chatspatial,151673,9,True,False,False,leiden,0.2885416266351724,0.4724714507732481,3608.0,qwen3.5-27b
-chatspatial,151674,0,True,False,True,stagate,0.2268883469031813,0.4149203567613181,3635.0,qwen3.5-27b
-chatspatial,151674,1,True,False,True,stagate,0.2468314181973003,0.4410224224926693,3635.0,qwen3.5-27b
-chatspatial,151674,2,True,False,True,stagate,0.2468314181973003,0.4410224224926693,3635.0,qwen3.5-27b
-chatspatial,151674,3,True,False,True,graphst,0.328552209049078,0.4427442638256735,3635.0,qwen3.5-27b
-chatspatial,151674,4,True,False,True,leiden,0.3595445300148962,0.4550758411257344,3635.0,qwen3.5-27b
-chatspatial,151674,5,True,False,True,graphst,0.345934019928266,0.4331449038487982,3635.0,qwen3.5-27b
-chatspatial,151674,6,True,False,True,graphst,0.3914593038332375,0.4764512486292085,3635.0,qwen3.5-27b
-chatspatial,151674,7,True,False,True,graphst,0.3479867320416182,0.4365813238980058,3635.0,qwen3.5-27b
-chatspatial,151674,8,True,False,True,leiden,0.278586453676335,0.4640791855618369,3635.0,qwen3.5-27b
-chatspatial,151674,9,True,False,False,stagate,0.2469434994590666,0.4481088780060462,3192.0,qwen3.5-27b
-chatspatial,151675,0,True,False,False,banksy,0.5442496877493995,0.5641281165624883,2072.0,qwen3.5-27b
-chatspatial,151675,1,True,False,True,stagate,0.2458800963117402,0.4601441751736168,3566.0,qwen3.5-27b
-chatspatial,151675,2,True,False,True,banksy,0.2430694504596054,0.4428935724027765,3566.0,qwen3.5-27b
-chatspatial,151675,3,True,False,True,banksy,0.3624072147023495,0.4754245694062428,3566.0,qwen3.5-27b
-chatspatial,151675,4,True,False,True,spagcn,0.3513910759293904,0.5164505468255717,3566.0,qwen3.5-27b
-chatspatial,151675,5,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,qwen3.5-27b
-chatspatial,151675,6,True,False,False,leiden,0.5014354249608688,0.56891615707281,2072.0,qwen3.5-27b
-chatspatial,151675,7,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,qwen3.5-27b
-chatspatial,151675,8,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,qwen3.5-27b
-chatspatial,151675,9,True,False,True,leiden,0.1812684143214965,0.3093081249822523,3566.0,qwen3.5-27b
-chatspatial,151676,0,True,False,True,graphst,0.3128130649283154,0.4560045308700597,3431.0,qwen3.5-27b
-chatspatial,151676,1,True,False,False,banksy,0.2856301101857305,0.4152957244890097,3401.0,qwen3.5-27b
-chatspatial,151676,2,True,False,False,banksy,0.2546081093347382,0.3884898611057807,3401.0,qwen3.5-27b
-chatspatial,151676,3,True,False,True,leiden,0.3252567891967078,0.4697386078708815,3431.0,qwen3.5-27b
-chatspatial,151676,4,True,False,True,stagate,0.421649404468101,0.6473859878965702,3431.0,qwen3.5-27b
-chatspatial,151676,5,True,False,True,stagate,0.421649404468101,0.6473859878965702,3431.0,qwen3.5-27b
-chatspatial,151676,6,True,False,False,leiden,0.3279197795823336,0.46235841437181,3401.0,qwen3.5-27b
-chatspatial,151676,7,True,False,False,graphst,0.3164510220083286,0.4447930839322995,3401.0,qwen3.5-27b
-chatspatial,151676,8,True,False,True,spagcn,0.3868121939860037,0.5221576363834687,3431.0,qwen3.5-27b
-chatspatial,151676,9,True,False,False,stagate,0.2506910771301996,0.4696752258853762,3401.0,qwen3.5-27b
-chatspatial_single,151507,0,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,1,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,2,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,3,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,4,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,5,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,6,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,7,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,8,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151507,9,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,qwen3.5-27b
-chatspatial_single,151508,0,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,1,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,2,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,3,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,4,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,5,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,6,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,7,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,8,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151508,9,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,qwen3.5-27b
-chatspatial_single,151509,0,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,1,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,2,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,3,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,4,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,5,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,6,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,7,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,8,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151509,9,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,qwen3.5-27b
-chatspatial_single,151510,0,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,1,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,2,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,3,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,4,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,5,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,6,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,7,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,8,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151510,9,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,qwen3.5-27b
-chatspatial_single,151669,0,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,1,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,2,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,3,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,4,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,5,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,6,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,7,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,8,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151669,9,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,qwen3.5-27b
-chatspatial_single,151670,0,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,1,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,2,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,3,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,4,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,5,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,6,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,7,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,8,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151670,9,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,qwen3.5-27b
-chatspatial_single,151671,0,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,1,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,2,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,3,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,4,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,5,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,6,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,7,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,8,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151671,9,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,qwen3.5-27b
-chatspatial_single,151672,0,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,1,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,2,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,3,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,4,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,5,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,6,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,7,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,8,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151672,9,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,qwen3.5-27b
-chatspatial_single,151673,0,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,1,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,2,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,3,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,4,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,5,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,6,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,7,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,8,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151673,9,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,qwen3.5-27b
-chatspatial_single,151674,0,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,1,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,2,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,3,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,4,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,5,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,6,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,7,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,8,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151674,9,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,qwen3.5-27b
-chatspatial_single,151675,0,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,1,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,2,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,3,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,4,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,5,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,6,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,7,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,8,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151675,9,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,qwen3.5-27b
-chatspatial_single,151676,0,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,1,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,2,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,3,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,4,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,5,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,6,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,7,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,8,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-chatspatial_single,151676,9,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,qwen3.5-27b
-spatialagent,151507,0,True,False,True,,0.2568944569535351,0.4657875502236081,4221.0,qwen3.5-27b
-spatialagent,151507,1,True,False,True,,0.1963129894569345,0.4532279523058573,4221.0,qwen3.5-27b
-spatialagent,151507,2,True,False,True,,0.3156104899076383,0.4064822972986644,4221.0,qwen3.5-27b
-spatialagent,151507,3,True,False,True,,0.196608234527758,0.3856307158719376,4221.0,qwen3.5-27b
-spatialagent,151507,4,True,False,True,,0.3732444745177441,0.4794953308555726,4221.0,qwen3.5-27b
-spatialagent,151507,5,True,False,True,,0.2831899129658374,0.4784045559939445,4221.0,qwen3.5-27b
-spatialagent,151507,6,True,False,True,,0.4682138401713976,0.5803876950663134,4221.0,qwen3.5-27b
-spatialagent,151507,7,True,False,True,,0.3564366425808581,0.4344957192645552,4221.0,qwen3.5-27b
-spatialagent,151507,8,True,False,True,,0.2487367123286255,0.4122196945986872,4221.0,qwen3.5-27b
-spatialagent,151507,9,True,False,False,,,,,qwen3.5-27b
-spatialagent,151508,0,True,False,True,,0.2278096120734368,0.4988671181929386,4381.0,qwen3.5-27b
-spatialagent,151508,1,True,False,False,,,,,qwen3.5-27b
-spatialagent,151508,2,True,False,True,,0.2755847541986533,0.4768717815666651,4381.0,qwen3.5-27b
-spatialagent,151508,3,True,False,True,,0.2760784577776863,0.3859160601140972,4381.0,qwen3.5-27b
-spatialagent,151508,4,True,False,False,,,,,qwen3.5-27b
-spatialagent,151508,5,True,False,True,,0.2111346636135583,0.364454679219285,4381.0,qwen3.5-27b
-spatialagent,151508,6,True,False,True,,0.3073551909901817,0.5284453676946798,4381.0,qwen3.5-27b
-spatialagent,151508,7,True,False,False,,,,,qwen3.5-27b
-spatialagent,151508,8,True,False,True,,0.2292498802933754,0.3808148208322751,4381.0,qwen3.5-27b
-spatialagent,151508,9,True,False,True,,0.2274875120664754,0.3679042425523597,4381.0,qwen3.5-27b
-spatialagent,151509,0,True,False,True,,0.1300172971245446,0.3288875563699208,4788.0,qwen3.5-27b
-spatialagent,151509,1,True,False,False,,,,,qwen3.5-27b
-spatialagent,151509,2,True,False,True,,0.1766853552667325,0.3750714083208845,4788.0,qwen3.5-27b
-spatialagent,151509,3,True,False,True,,0.2364082162714901,0.3992737346743294,4788.0,qwen3.5-27b
-spatialagent,151509,4,True,False,False,,,,,qwen3.5-27b
-spatialagent,151509,5,True,False,True,,0.2125140416206933,0.3717529081861201,4788.0,qwen3.5-27b
-spatialagent,151509,6,True,False,False,,0.0901574985447594,0.2055795900094717,3756.0,qwen3.5-27b
-spatialagent,151509,7,True,False,True,,0.3250361152885271,0.450390110106901,4788.0,qwen3.5-27b
-spatialagent,151509,8,True,False,True,,0.1410135682520174,0.3016264751301855,4788.0,qwen3.5-27b
-spatialagent,151509,9,True,False,False,,,,,qwen3.5-27b
-spatialagent,151510,0,True,False,False,,,,,qwen3.5-27b
-spatialagent,151510,1,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,qwen3.5-27b
-spatialagent,151510,2,True,False,True,,0.3276913803681092,0.4159162452496996,4595.0,qwen3.5-27b
-spatialagent,151510,3,True,False,True,,0.3525575216624494,0.4214038675574474,4595.0,qwen3.5-27b
-spatialagent,151510,4,True,False,True,,0.111903319533726,0.249893169032325,4595.0,qwen3.5-27b
-spatialagent,151510,5,True,False,True,,0.335774306028699,0.4129090980114654,4595.0,qwen3.5-27b
-spatialagent,151510,6,True,False,False,,,,,qwen3.5-27b
-spatialagent,151510,7,True,False,True,,0.1423541392585897,0.2981901260050315,4595.0,qwen3.5-27b
-spatialagent,151510,8,True,False,True,,0.3464889683307555,0.4245477563035209,4595.0,qwen3.5-27b
-spatialagent,151510,9,True,False,True,,0.3159215221149679,0.3887624624541726,4595.0,qwen3.5-27b
-spatialagent,151669,0,True,False,True,,0.1994278922836531,0.3687660548672001,3636.0,qwen3.5-27b
-spatialagent,151669,1,True,False,True,,0.188238654724581,0.3505486645307263,3636.0,qwen3.5-27b
-spatialagent,151669,2,True,False,True,,0.1947835665567237,0.3278465827137921,3636.0,qwen3.5-27b
-spatialagent,151669,3,True,False,True,,0.27689315790421,0.3667653215667854,3636.0,qwen3.5-27b
-spatialagent,151669,4,True,False,True,,0.0750368864354596,0.2740917828725265,3636.0,qwen3.5-27b
-spatialagent,151669,5,True,False,True,,0.1654095218180687,0.4351053747460613,3636.0,qwen3.5-27b
-spatialagent,151669,6,True,False,True,,0.1337223576365014,0.3604672722853971,3636.0,qwen3.5-27b
-spatialagent,151669,7,True,False,True,,0.3021756817152184,0.5401400884134311,3636.0,qwen3.5-27b
-spatialagent,151669,8,True,False,True,,0.111608013672687,0.3577417927741221,3636.0,qwen3.5-27b
-spatialagent,151669,9,True,False,True,,0.27689315790421,0.3667653215667854,3636.0,qwen3.5-27b
-spatialagent,151670,0,True,False,True,,0.1256083965626868,0.3541223317702032,3484.0,qwen3.5-27b
-spatialagent,151670,1,True,False,True,,0.1470250604386588,0.3564889937216953,3484.0,qwen3.5-27b
-spatialagent,151670,2,True,False,True,,0.152755806913209,0.3330578396857335,3484.0,qwen3.5-27b
-spatialagent,151670,3,True,False,False,,,,,qwen3.5-27b
-spatialagent,151670,4,True,False,False,,,,,qwen3.5-27b
-spatialagent,151670,5,True,False,True,,0.1830757150739945,0.3550422983862822,3484.0,qwen3.5-27b
-spatialagent,151670,6,True,False,True,,0.1687830701917718,0.3706701011676812,3484.0,qwen3.5-27b
-spatialagent,151670,7,True,False,True,,0.1785845311180341,0.388412292032515,3484.0,qwen3.5-27b
-spatialagent,151670,8,True,False,True,,0.1697602311152824,0.3716360930802228,3484.0,qwen3.5-27b
-spatialagent,151670,9,True,False,True,,0.1943878305315478,0.3430662887920322,3484.0,qwen3.5-27b
-spatialagent,151671,0,True,False,True,,0.4311459433401701,0.5851682164959608,4093.0,qwen3.5-27b
-spatialagent,151671,1,True,False,True,,0.2114807452547806,0.4210383674927721,4093.0,qwen3.5-27b
-spatialagent,151671,2,True,False,True,,0.25957478121232,0.4087915794223329,4093.0,qwen3.5-27b
-spatialagent,151671,3,True,False,False,,,,,qwen3.5-27b
-spatialagent,151671,4,True,False,False,,0.1901242976194743,0.3730693396993923,3854.0,qwen3.5-27b
-spatialagent,151671,5,True,False,True,,0.263500073508246,0.3994450565614024,4093.0,qwen3.5-27b
-spatialagent,151671,6,True,False,True,,0.1620542291004084,0.4404401555314721,4093.0,qwen3.5-27b
-spatialagent,151671,7,True,False,False,,,,,qwen3.5-27b
-spatialagent,151671,8,True,False,True,,0.3137995406434388,0.3962186392274878,4093.0,qwen3.5-27b
-spatialagent,151671,9,True,False,False,,,,,qwen3.5-27b
-spatialagent,151672,0,True,False,True,,0.3145686385802152,0.4374103429713563,3888.0,qwen3.5-27b
-spatialagent,151672,1,True,False,True,,0.2656380652845106,0.3964409335176737,3888.0,qwen3.5-27b
-spatialagent,151672,2,True,False,True,,0.2683332346224058,0.3806223164870222,3888.0,qwen3.5-27b
-spatialagent,151672,3,True,False,True,,0.4147933482817329,0.4479384990159651,3888.0,qwen3.5-27b
-spatialagent,151672,4,True,False,True,,0.1595848002170585,0.2000870775745809,3888.0,qwen3.5-27b
-spatialagent,151672,5,True,False,True,,0.2932927184013214,0.4005209389007402,3888.0,qwen3.5-27b
-spatialagent,151672,6,True,False,True,,0.2656380652845106,0.3964409335176737,3888.0,qwen3.5-27b
-spatialagent,151672,7,True,False,True,,0.2932927184013214,0.4005209389007402,3888.0,qwen3.5-27b
-spatialagent,151672,8,True,False,True,,0.5791623743628223,0.6802269989329353,3888.0,qwen3.5-27b
-spatialagent,151672,9,True,False,True,,0.2652034077597411,0.3962133008302645,3888.0,qwen3.5-27b
-spatialagent,151673,0,True,False,False,,,,,qwen3.5-27b
-spatialagent,151673,1,True,False,True,,0.2170484747426113,0.3472450106316834,3611.0,qwen3.5-27b
-spatialagent,151673,2,True,False,True,,0.2534872083348687,0.4382303540219479,3611.0,qwen3.5-27b
-spatialagent,151673,3,True,False,True,,0.4381479582021466,0.590534306833363,3611.0,qwen3.5-27b
-spatialagent,151673,4,True,False,True,,0.2888354601340671,0.3674351121877364,3611.0,qwen3.5-27b
-spatialagent,151673,5,True,False,True,,0.1979873330027033,0.3232953085182973,3611.0,qwen3.5-27b
-spatialagent,151673,6,True,False,False,,,,,qwen3.5-27b
-spatialagent,151673,7,True,False,True,,0.1926416590681776,0.3948116018093404,3611.0,qwen3.5-27b
-spatialagent,151673,8,True,False,False,,,,,qwen3.5-27b
-spatialagent,151673,9,True,False,True,,0.2806873276951003,0.4309088559942886,3527.0,qwen3.5-27b
-spatialagent,151674,0,True,False,True,,0.3561085015117246,0.4504992112402178,3635.0,qwen3.5-27b
-spatialagent,151674,1,True,False,True,,0.2936117685613615,0.4272796647577518,3635.0,qwen3.5-27b
-spatialagent,151674,2,True,False,True,,0.3595624114818098,0.4835725467542376,3635.0,qwen3.5-27b
-spatialagent,151674,3,True,False,True,,0.2266643748155258,0.3352603320490754,3635.0,qwen3.5-27b
-spatialagent,151674,4,True,False,True,,0.3006703804652803,0.4379772996556568,3635.0,qwen3.5-27b
-spatialagent,151674,5,True,False,False,,,,,qwen3.5-27b
-spatialagent,151674,6,True,False,True,,0.2264019569883987,0.4031481081717315,3635.0,qwen3.5-27b
-spatialagent,151674,7,True,False,True,,0.3209782815030731,0.4507128741019582,3635.0,qwen3.5-27b
-spatialagent,151674,8,True,False,True,,0.3368302647505076,0.4298830938077298,3635.0,qwen3.5-27b
-spatialagent,151674,9,True,False,True,,0.3209782815030731,0.4507128741019582,3635.0,qwen3.5-27b
-spatialagent,151675,0,True,False,True,,0.4088866632663372,0.5556405361538409,3566.0,qwen3.5-27b
-spatialagent,151675,1,True,False,True,,0.4226541384779753,0.554981542786463,3566.0,qwen3.5-27b
-spatialagent,151675,2,True,False,True,,0.3225882248165112,0.3970297586212613,3566.0,qwen3.5-27b
-spatialagent,151675,3,True,False,True,,0.3719846433064639,0.4395529829107325,3566.0,qwen3.5-27b
-spatialagent,151675,4,True,False,True,,0.2568081535810271,0.4157489018533136,3566.0,qwen3.5-27b
-spatialagent,151675,5,True,False,True,,0.4014349728548905,0.5194509120604955,3566.0,qwen3.5-27b
-spatialagent,151675,6,True,False,True,,0.3198783711158029,0.4290305673793192,3566.0,qwen3.5-27b
-spatialagent,151675,7,True,False,False,,,,,qwen3.5-27b
-spatialagent,151675,8,True,False,False,,,,,qwen3.5-27b
-spatialagent,151675,9,True,False,True,,0.3257274866817257,0.4282612317589319,3566.0,qwen3.5-27b
-spatialagent,151676,0,True,False,False,,,,,qwen3.5-27b
-spatialagent,151676,1,True,False,True,,0.3114238801362521,0.5070349606292247,3431.0,qwen3.5-27b
-spatialagent,151676,2,True,False,True,,0.292540536303492,0.391682283799407,3431.0,qwen3.5-27b
-spatialagent,151676,3,True,False,False,,,,,qwen3.5-27b
-spatialagent,151676,4,True,False,True,,0.2665086566143014,0.3865327673746954,3431.0,qwen3.5-27b
-spatialagent,151676,5,True,False,True,,0.2912775865985645,0.4335392142648656,3431.0,qwen3.5-27b
-spatialagent,151676,6,True,False,True,,0.226272002219084,0.3953205321472562,3431.0,qwen3.5-27b
-spatialagent,151676,7,True,False,True,,0.2668656176809461,0.3861521904035584,3431.0,qwen3.5-27b
-spatialagent,151676,8,True,False,True,,0.1830850666077132,0.2634028071610517,3428.0,qwen3.5-27b
-spatialagent,151676,9,True,False,True,,0.3035448551553542,0.48722517933525,3431.0,qwen3.5-27b
-stagent,151507,0,True,False,False,,,,,qwen3.5-27b
-stagent,151507,1,True,False,True,,0.1694186219625583,0.2307981369571052,4221.0,qwen3.5-27b
-stagent,151507,2,True,False,False,,,,,qwen3.5-27b
-stagent,151507,3,True,False,False,,0.2154282027587758,0.3573330566841114,3194.0,qwen3.5-27b
-stagent,151507,4,True,False,False,,,,,qwen3.5-27b
-stagent,151507,5,True,True,False,,0.0645247122996075,0.2290380498285697,49.0,qwen3.5-27b
-stagent,151507,6,True,False,True,,0.3730177042075417,0.4778428130474235,4221.0,qwen3.5-27b
-stagent,151507,7,True,False,True,,0.2367651625924422,0.4411427263984716,4221.0,qwen3.5-27b
-stagent,151507,8,True,False,False,,,,,qwen3.5-27b
-stagent,151507,9,True,False,False,,,,,qwen3.5-27b
-stagent,151508,0,True,False,True,,0.3008172242739089,0.3953614055445423,4381.0,qwen3.5-27b
-stagent,151508,1,True,False,True,,0.2891590087564966,0.390294659891615,4381.0,qwen3.5-27b
-stagent,151508,2,True,False,False,,0.2011911236014792,0.3448566284207458,3804.0,qwen3.5-27b
-stagent,151508,3,True,False,False,,,,,qwen3.5-27b
-stagent,151508,4,True,False,True,,0.1504519476225245,0.2535179071718339,4381.0,qwen3.5-27b
-stagent,151508,5,True,False,False,,,,,qwen3.5-27b
-stagent,151508,6,True,False,True,,0.3001584109338431,0.3911243104510753,4381.0,qwen3.5-27b
-stagent,151508,7,True,False,False,,,,,qwen3.5-27b
-stagent,151508,8,True,False,False,,0.3104289956745112,0.3822461209848195,4381.0,qwen3.5-27b
-stagent,151508,9,True,True,True,,0.257237470285105,0.3458911246844914,4381.0,qwen3.5-27b
-stagent,151509,0,True,False,True,,0.1391950848839676,0.4561576944553691,4788.0,qwen3.5-27b
-stagent,151509,1,True,False,True,,0.3351187006461985,0.4365440705460885,4788.0,qwen3.5-27b
-stagent,151509,2,True,False,False,,,,,qwen3.5-27b
-stagent,151509,3,True,False,False,,,,,qwen3.5-27b
-stagent,151509,4,True,False,True,,0.314811056882977,0.4107848494052893,4788.0,qwen3.5-27b
-stagent,151509,5,True,False,False,,,,,qwen3.5-27b
-stagent,151509,6,True,False,True,,0.1870064097361802,0.3586873349138541,4788.0,qwen3.5-27b
-stagent,151509,7,True,False,False,,,,,qwen3.5-27b
-stagent,151509,8,True,False,True,,0.2465352462979666,0.3929648891536553,4788.0,qwen3.5-27b
-stagent,151509,9,True,False,True,,0.1058649247620761,0.2496087911276056,4788.0,qwen3.5-27b
-stagent,151510,0,True,False,True,,0.131300842901816,0.3538673840260476,4595.0,qwen3.5-27b
-stagent,151510,1,True,False,False,,,,,qwen3.5-27b
-stagent,151510,2,True,False,True,,0.1914232834044523,0.4098953623354961,4595.0,qwen3.5-27b
-stagent,151510,3,True,False,False,,,,,qwen3.5-27b
-stagent,151510,4,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,qwen3.5-27b
-stagent,151510,5,True,False,True,,0.3356872953695999,0.4366197880044484,4595.0,qwen3.5-27b
-stagent,151510,6,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,qwen3.5-27b
-stagent,151510,7,True,False,False,,,,,qwen3.5-27b
-stagent,151510,8,True,False,False,,0.1229315179499111,0.1585153860655285,38.0,qwen3.5-27b
-stagent,151510,9,True,False,True,,0.1578355260451673,0.3357580437000174,4595.0,qwen3.5-27b
-stagent,151669,0,True,False,True,,0.5070753100192078,0.4185722827654735,3636.0,qwen3.5-27b
-stagent,151669,1,True,False,False,,0.2272791671430142,0.3664248331338477,3422.0,qwen3.5-27b
-stagent,151669,2,True,False,False,,0.2013670946379339,0.2377259522512015,3422.0,qwen3.5-27b
-stagent,151669,3,True,True,False,,,,,qwen3.5-27b
-stagent,151669,4,True,False,False,,,,,qwen3.5-27b
-stagent,151669,5,True,False,False,,0.0540432448172402,0.3644866206366113,3636.0,qwen3.5-27b
-stagent,151669,6,True,False,False,,,,,qwen3.5-27b
-stagent,151669,7,True,False,True,,0.2439191938368916,0.4199437616175662,3636.0,qwen3.5-27b
-stagent,151669,8,True,False,False,,,,,qwen3.5-27b
-stagent,151669,9,True,True,False,,,,,qwen3.5-27b
-stagent,151670,0,True,False,False,,,,,qwen3.5-27b
-stagent,151670,1,True,False,True,,0.4254293349104374,0.4938138055408139,3484.0,qwen3.5-27b
-stagent,151670,2,True,False,True,,0.2066972871256749,0.3339736190185366,3484.0,qwen3.5-27b
-stagent,151670,3,True,False,True,,0.079956134026204,0.3511620391388275,3484.0,qwen3.5-27b
-stagent,151670,4,True,False,False,,,,,qwen3.5-27b
-stagent,151670,5,True,False,False,,,,,qwen3.5-27b
-stagent,151670,6,True,False,False,,,,,qwen3.5-27b
-stagent,151670,7,True,False,True,,0.2727788991557813,0.3576690824234294,3484.0,qwen3.5-27b
-stagent,151670,8,True,False,True,,0.0976788439246097,0.3745664256879214,3484.0,qwen3.5-27b
-stagent,151670,9,True,False,True,,0.2119551453052544,0.3441526836700256,3484.0,qwen3.5-27b
-stagent,151671,0,True,False,False,,,,,qwen3.5-27b
-stagent,151671,1,True,False,False,,,,,qwen3.5-27b
-stagent,151671,2,True,False,False,,0.0,0.0,24.0,qwen3.5-27b
-stagent,151671,3,True,False,True,,0.2955210995769182,0.4155819297068364,4093.0,qwen3.5-27b
-stagent,151671,4,True,False,False,,,,,qwen3.5-27b
-stagent,151671,5,True,False,False,,,,,qwen3.5-27b
-stagent,151671,6,True,False,False,,,,,qwen3.5-27b
-stagent,151671,7,True,False,False,,0.0,0.0,24.0,qwen3.5-27b
-stagent,151671,8,True,False,False,,,,,qwen3.5-27b
-stagent,151671,9,True,False,False,,,,,qwen3.5-27b
-stagent,151672,0,True,False,False,,,,,qwen3.5-27b
-stagent,151672,1,True,False,False,,0.0,0.0,31.0,qwen3.5-27b
-stagent,151672,2,True,False,False,,,,,qwen3.5-27b
-stagent,151672,3,True,False,False,,,,,qwen3.5-27b
-stagent,151672,4,True,False,False,,,,,qwen3.5-27b
-stagent,151672,5,True,False,True,,0.3474550763274802,0.3650482350387332,3888.0,qwen3.5-27b
-stagent,151672,6,True,False,False,,,,,qwen3.5-27b
-stagent,151672,7,True,False,True,,0.2657613317214168,0.3926385977434172,3888.0,qwen3.5-27b
-stagent,151672,8,True,False,False,,,,,qwen3.5-27b
-stagent,151672,9,True,False,False,,,,,qwen3.5-27b
-stagent,151673,0,True,False,False,,,,,qwen3.5-27b
-stagent,151673,1,True,False,False,,,,,qwen3.5-27b
-stagent,151673,2,True,False,False,,0.0538304833631705,0.0946207393902102,40.0,qwen3.5-27b
-stagent,151673,3,True,False,False,,,,,qwen3.5-27b
-stagent,151673,4,True,False,True,,0.2140422784178282,0.3920075160178691,3611.0,qwen3.5-27b
-stagent,151673,5,True,False,False,,,,,qwen3.5-27b
-stagent,151673,6,True,False,False,,,,,qwen3.5-27b
-stagent,151673,7,True,False,False,,,,,qwen3.5-27b
-stagent,151673,8,True,False,True,,0.4144638007564301,0.5185099681773768,3611.0,qwen3.5-27b
-stagent,151673,9,True,False,False,,0.0538304833631705,0.0946207393902102,40.0,qwen3.5-27b
-stagent,151674,0,True,False,False,,,,,qwen3.5-27b
-stagent,151674,1,True,False,True,,0.163863199888781,0.4326852087904524,3635.0,qwen3.5-27b
-stagent,151674,2,True,False,True,,0.1858012146627257,0.3744689708597132,3635.0,qwen3.5-27b
-stagent,151674,3,True,False,False,,,,,qwen3.5-27b
-stagent,151674,4,True,False,False,,,,,qwen3.5-27b
-stagent,151674,5,True,False,True,,0.2081785446162969,0.4406675282410044,3635.0,qwen3.5-27b
-stagent,151674,6,True,False,False,,,,,qwen3.5-27b
-stagent,151674,7,True,False,False,,,,,qwen3.5-27b
-stagent,151674,8,True,False,True,,0.180080747843001,0.42518068899821,3635.0,qwen3.5-27b
-stagent,151674,9,True,False,True,,0.327562330694149,0.4466585716615651,3635.0,qwen3.5-27b
-stagent,151675,0,True,False,False,,,,0.0,qwen3.5-27b
-stagent,151675,1,True,False,True,,0.2799700916535069,0.411409085454643,3566.0,qwen3.5-27b
-stagent,151675,2,True,False,False,,,,,qwen3.5-27b
-stagent,151675,3,True,False,False,,,,,qwen3.5-27b
-stagent,151675,4,True,False,False,,,,,qwen3.5-27b
-stagent,151675,5,True,False,True,,0.3225860099581417,0.4122939404263475,3566.0,qwen3.5-27b
-stagent,151675,6,True,False,False,,,,0.0,qwen3.5-27b
-stagent,151675,7,True,False,False,,,,,qwen3.5-27b
-stagent,151675,8,True,False,False,,,,,qwen3.5-27b
-stagent,151675,9,True,False,True,,0.1751722434867272,0.4145216860558494,3566.0,qwen3.5-27b
-stagent,151676,0,True,False,True,,0.1799069613665853,0.3709841253426218,3431.0,qwen3.5-27b
-stagent,151676,1,True,False,True,,0.2077716823537921,0.2931993878541508,3431.0,qwen3.5-27b
-stagent,151676,2,True,False,False,,,,0.0,qwen3.5-27b
-stagent,151676,3,True,False,False,,,,,qwen3.5-27b
-stagent,151676,4,True,False,True,,0.1951916907759447,0.3132796863978914,3431.0,qwen3.5-27b
-stagent,151676,5,True,False,False,,,,,qwen3.5-27b
-stagent,151676,6,True,False,True,,0.2828534906390217,0.3920084395080513,3431.0,qwen3.5-27b
-stagent,151676,7,True,False,False,,,,,qwen3.5-27b
-stagent,151676,8,True,False,False,,,,,qwen3.5-27b
-stagent,151676,9,True,False,False,,,,,qwen3.5-27b
+chatspatial,151507,0,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,Claude Sonnet 5.5
+chatspatial,151507,1,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,2,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,3,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,Claude Sonnet 5.5
+chatspatial,151507,4,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,5,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,6,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,7,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,8,True,False,True,spagcn,0.4645523549257306,0.6002123746078147,4221.0,Claude Sonnet 5.5
+chatspatial,151507,9,True,False,True,stagate,0.4745771576363588,0.6665416072736806,4221.0,Claude Sonnet 5.5
+chatspatial,151508,0,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,1,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,2,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,3,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,4,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,5,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,6,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,7,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,8,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151508,9,True,False,True,spagcn,0.4292436327075871,0.5616426835948012,4381.0,Claude Sonnet 5.5
+chatspatial,151509,0,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,1,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,2,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,3,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,4,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,5,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,6,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,7,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,8,True,False,True,spagcn,0.4108227185335484,0.5813000640003707,4788.0,Claude Sonnet 5.5
+chatspatial,151509,9,True,False,True,stagate,0.4668181648585428,0.6518095331969479,4788.0,Claude Sonnet 5.5
+chatspatial,151510,0,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,1,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,Claude Sonnet 5.5
+chatspatial,151510,2,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,Claude Sonnet 5.5
+chatspatial,151510,3,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,4,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,5,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,6,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,7,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,8,True,False,True,spagcn,0.4600082959010555,0.5962618595523621,4595.0,Claude Sonnet 5.5
+chatspatial,151510,9,True,False,True,stagate,0.5441239683775337,0.6614835836188925,4595.0,Claude Sonnet 5.5
+chatspatial,151669,0,True,False,True,stagate,0.4167354534833417,0.5905881430400196,3636.0,Claude Sonnet 5.5
+chatspatial,151669,1,True,False,True,spagcn,0.2675238189568621,0.5152176551482701,3636.0,Claude Sonnet 5.5
+chatspatial,151669,2,True,False,True,spagcn,0.2693991666988384,0.4940075571500761,3636.0,Claude Sonnet 5.5
+chatspatial,151669,3,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,Claude Sonnet 5.5
+chatspatial,151669,4,True,False,True,stagate,0.4167354534833417,0.5905881430400196,3636.0,Claude Sonnet 5.5
+chatspatial,151669,5,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,Claude Sonnet 5.5
+chatspatial,151669,6,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,Claude Sonnet 5.5
+chatspatial,151669,7,True,False,True,spagcn,0.2693991666988384,0.4940075571500761,3636.0,Claude Sonnet 5.5
+chatspatial,151669,8,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,Claude Sonnet 5.5
+chatspatial,151669,9,True,False,True,stagate,0.2764129024697836,0.5378553195627838,3636.0,Claude Sonnet 5.5
+chatspatial,151670,0,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,Claude Sonnet 5.5
+chatspatial,151670,1,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,Claude Sonnet 5.5
+chatspatial,151670,2,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,Claude Sonnet 5.5
+chatspatial,151670,3,True,False,True,spagcn,0.2368678946524997,0.4707024714401461,3484.0,Claude Sonnet 5.5
+chatspatial,151670,4,True,False,True,stagate,0.44368946542567,0.5688639286570796,3484.0,Claude Sonnet 5.5
+chatspatial,151670,5,True,False,True,spagcn,0.2368678946524997,0.4707024714401461,3484.0,Claude Sonnet 5.5
+chatspatial,151670,6,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,Claude Sonnet 5.5
+chatspatial,151670,7,True,False,True,stagate,0.44368946542567,0.5688639286570796,3484.0,Claude Sonnet 5.5
+chatspatial,151670,8,True,False,True,spagcn,0.2611855679890628,0.4599520935502194,3484.0,Claude Sonnet 5.5
+chatspatial,151670,9,True,False,True,stagate,0.3412312258526962,0.5594106693635541,3484.0,Claude Sonnet 5.5
+chatspatial,151671,0,True,False,True,stagate,0.5435975105933437,0.6784903146764464,4093.0,Claude Sonnet 5.5
+chatspatial,151671,1,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,2,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,3,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,4,True,False,True,stagate,0.4926337573215589,0.6350248329436646,4093.0,Claude Sonnet 5.5
+chatspatial,151671,5,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,6,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,7,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,8,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151671,9,True,False,True,spagcn,0.4833228309198882,0.6331444253625953,4093.0,Claude Sonnet 5.5
+chatspatial,151672,0,True,False,True,stagate,0.453071326019196,0.6039784634772741,3888.0,Claude Sonnet 5.5
+chatspatial,151672,1,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,Claude Sonnet 5.5
+chatspatial,151672,2,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,Claude Sonnet 5.5
+chatspatial,151672,3,True,False,True,spagcn,0.4958139305659607,0.6400232596495734,3888.0,Claude Sonnet 5.5
+chatspatial,151672,4,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,Claude Sonnet 5.5
+chatspatial,151672,5,True,False,True,stagate,0.5394684426853258,0.6587750080464263,3888.0,Claude Sonnet 5.5
+chatspatial,151672,6,True,False,True,spagcn,0.4958139305659607,0.6400232596495734,3888.0,Claude Sonnet 5.5
+chatspatial,151672,7,True,False,True,spagcn,0.5785688969617294,0.6862299309849131,3888.0,Claude Sonnet 5.5
+chatspatial,151672,8,True,False,True,stagate,0.5394684426853258,0.6587750080464263,3888.0,Claude Sonnet 5.5
+chatspatial,151672,9,True,False,True,stagate,0.453071326019196,0.6039784634772741,3888.0,Claude Sonnet 5.5
+chatspatial,151673,0,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,Claude Sonnet 5.5
+chatspatial,151673,1,True,False,True,graphst,0.3844654588845849,0.5697507260778429,3611.0,Claude Sonnet 5.5
+chatspatial,151673,2,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,Claude Sonnet 5.5
+chatspatial,151673,3,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,Claude Sonnet 5.5
+chatspatial,151673,4,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,Claude Sonnet 5.5
+chatspatial,151673,5,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,Claude Sonnet 5.5
+chatspatial,151673,6,True,False,True,spagcn,0.4797840074843453,0.6318698464932756,3611.0,Claude Sonnet 5.5
+chatspatial,151673,7,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,Claude Sonnet 5.5
+chatspatial,151673,8,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,Claude Sonnet 5.5
+chatspatial,151673,9,True,False,True,stagate,0.6364656438829822,0.7137825516489473,3611.0,Claude Sonnet 5.5
+chatspatial,151674,0,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151674,1,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,Claude Sonnet 5.5
+chatspatial,151674,2,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,Claude Sonnet 5.5
+chatspatial,151674,3,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151674,4,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151674,5,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,Claude Sonnet 5.5
+chatspatial,151674,6,True,False,True,spagcn,0.4083622416972247,0.5387878830129734,3635.0,Claude Sonnet 5.5
+chatspatial,151674,7,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151674,8,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151674,9,True,False,True,stagate,0.5297972778452803,0.697158469444827,3635.0,Claude Sonnet 5.5
+chatspatial,151675,0,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,1,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,Claude Sonnet 5.5
+chatspatial,151675,2,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,3,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,Claude Sonnet 5.5
+chatspatial,151675,4,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,5,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,Claude Sonnet 5.5
+chatspatial,151675,6,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,7,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,8,True,False,True,stagate,0.528741594275386,0.674228040148943,3566.0,Claude Sonnet 5.5
+chatspatial,151675,9,True,False,True,spagcn,0.434212980724512,0.5730371220522485,3566.0,Claude Sonnet 5.5
+chatspatial,151676,0,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,1,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,2,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,3,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,4,True,False,True,spagcn,0.4240251790354528,0.5780258554300599,3431.0,Claude Sonnet 5.5
+chatspatial,151676,5,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,6,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,7,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,8,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial,151676,9,True,False,True,stagate,0.507606413564429,0.6424049134358252,3431.0,Claude Sonnet 5.5
+chatspatial_single,151507,0,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,1,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,2,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,3,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,4,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,5,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,6,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,7,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,8,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151507,9,True,False,True,spagcn,0.4322512973251578,0.5548453337778549,4221.0,Claude Sonnet 5.5
+chatspatial_single,151508,0,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,1,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,2,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,3,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,4,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,5,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,6,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,7,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,8,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151508,9,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Claude Sonnet 5.5
+chatspatial_single,151509,0,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,1,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,2,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,3,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,4,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,5,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,6,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,7,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,8,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151509,9,True,False,True,spagcn,0.3948815439172836,0.5478301008914971,4788.0,Claude Sonnet 5.5
+chatspatial_single,151510,0,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,1,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,2,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,3,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,4,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,5,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,6,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,7,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,8,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151510,9,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Claude Sonnet 5.5
+chatspatial_single,151669,0,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,1,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,2,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,3,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,4,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,5,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,6,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,7,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,8,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151669,9,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Claude Sonnet 5.5
+chatspatial_single,151670,0,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,1,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,2,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,3,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,4,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,5,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,6,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,7,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,8,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151670,9,True,False,True,spagcn,0.2223479762633541,0.4257950978445856,3484.0,Claude Sonnet 5.5
+chatspatial_single,151671,0,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,1,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,2,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,3,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,4,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,5,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,6,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,7,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,8,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151671,9,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Claude Sonnet 5.5
+chatspatial_single,151672,0,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,1,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,2,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,3,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,4,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,5,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,6,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,7,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,8,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151672,9,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Claude Sonnet 5.5
+chatspatial_single,151673,0,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,1,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,2,True,False,True,stagate,0.6470553917899299,0.7193323324519769,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,3,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,4,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,5,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,6,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,7,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,8,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151673,9,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Claude Sonnet 5.5
+chatspatial_single,151674,0,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,1,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,2,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,3,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,4,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,5,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,6,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,7,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,8,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151674,9,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Claude Sonnet 5.5
+chatspatial_single,151675,0,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,1,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,2,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,3,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,4,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,5,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,6,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,7,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,8,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151675,9,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Claude Sonnet 5.5
+chatspatial_single,151676,0,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,1,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,2,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,3,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,4,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,5,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,6,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,7,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,8,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+chatspatial_single,151676,9,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Claude Sonnet 5.5
+spatialagent,151507,0,True,False,True,,0.464923673481736,0.5622037000440662,4221.0,Claude Sonnet 5.5
+spatialagent,151507,1,True,False,True,,0.4921813831642146,0.611422746849025,4221.0,Claude Sonnet 5.5
+spatialagent,151507,2,True,False,True,,0.5102096631290087,0.6071788520472314,4221.0,Claude Sonnet 5.5
+spatialagent,151507,3,True,False,True,,0.3706782044380153,0.50722821079424,4221.0,Claude Sonnet 5.5
+spatialagent,151507,4,True,False,True,,0.3882369630687288,0.5026380101017611,4221.0,Claude Sonnet 5.5
+spatialagent,151507,5,True,False,True,,0.4764722479091933,0.5720356694213533,4221.0,Claude Sonnet 5.5
+spatialagent,151507,6,True,False,True,,0.4879858966377208,0.5674422691196753,4221.0,Claude Sonnet 5.5
+spatialagent,151507,7,True,False,True,,0.4745168510598246,0.5773369085189446,4221.0,Claude Sonnet 5.5
+spatialagent,151507,8,True,False,True,,0.4913119264567256,0.5749697016524054,4221.0,Claude Sonnet 5.5
+spatialagent,151507,9,True,False,True,,0.4836208110167054,0.583494826195956,4221.0,Claude Sonnet 5.5
+spatialagent,151508,0,True,False,True,,0.456868276534454,0.5394192398765167,4381.0,Claude Sonnet 5.5
+spatialagent,151508,1,True,False,True,,0.4657003006815983,0.5533673753647996,4381.0,Claude Sonnet 5.5
+spatialagent,151508,2,True,False,True,,0.4930208762559431,0.5955420193326276,4381.0,Claude Sonnet 5.5
+spatialagent,151508,3,True,False,True,,0.4979053963997275,0.603202046142362,4381.0,Claude Sonnet 5.5
+spatialagent,151508,4,True,False,True,,0.2657274212044104,0.4712137686724751,4381.0,Claude Sonnet 5.5
+spatialagent,151508,5,True,False,True,,0.473927535606045,0.5879912440144782,4381.0,Claude Sonnet 5.5
+spatialagent,151508,6,True,False,True,,0.3531068145015653,0.4818914468478752,4381.0,Claude Sonnet 5.5
+spatialagent,151508,7,True,False,True,,0.456868276534454,0.5394192398765167,4381.0,Claude Sonnet 5.5
+spatialagent,151508,8,True,False,True,,0.4270047146848696,0.5455155408522327,4381.0,Claude Sonnet 5.5
+spatialagent,151508,9,True,False,True,,0.4515961519697182,0.5291719644841644,4381.0,Claude Sonnet 5.5
+spatialagent,151509,0,True,False,True,,0.3750987141757496,0.5581385096057104,4788.0,Claude Sonnet 5.5
+spatialagent,151509,1,True,False,True,,0.3961351399778687,0.572764670473957,4788.0,Claude Sonnet 5.5
+spatialagent,151509,2,True,False,True,,0.3897998145660397,0.5692376144295331,4788.0,Claude Sonnet 5.5
+spatialagent,151509,3,True,False,True,,0.3202897916651649,0.4924181567437865,4788.0,Claude Sonnet 5.5
+spatialagent,151509,4,True,False,True,,0.3754797268322787,0.5615451978569803,4788.0,Claude Sonnet 5.5
+spatialagent,151509,5,True,False,True,,0.3642334836659714,0.5690687230411263,4788.0,Claude Sonnet 5.5
+spatialagent,151509,6,True,False,True,,0.3994385236733494,0.5802104521420188,4788.0,Claude Sonnet 5.5
+spatialagent,151509,7,True,False,True,,0.3960850656709759,0.5724190158623598,4788.0,Claude Sonnet 5.5
+spatialagent,151509,8,True,False,True,,0.363415726146073,0.5352279175685052,4788.0,Claude Sonnet 5.5
+spatialagent,151509,9,True,False,True,,0.3960850656709759,0.5724190158623598,4788.0,Claude Sonnet 5.5
+spatialagent,151510,0,True,False,True,,0.3584523389989166,0.5353659198508515,4595.0,Claude Sonnet 5.5
+spatialagent,151510,1,True,False,True,,0.2538538374962144,0.4143970858706233,4595.0,Claude Sonnet 5.5
+spatialagent,151510,2,True,False,True,,0.3597314407784384,0.5482353532593092,4595.0,Claude Sonnet 5.5
+spatialagent,151510,3,True,False,True,,0.3885028184387157,0.5531788250087826,4595.0,Claude Sonnet 5.5
+spatialagent,151510,4,True,False,True,,0.3691058916255165,0.5402490781433836,4595.0,Claude Sonnet 5.5
+spatialagent,151510,5,True,False,True,,0.4273143599106797,0.5457144821305071,4595.0,Claude Sonnet 5.5
+spatialagent,151510,6,True,False,True,,0.4273143599106797,0.5457144821305071,4595.0,Claude Sonnet 5.5
+spatialagent,151510,7,True,False,True,,0.3899135613665905,0.5559730870740427,4595.0,Claude Sonnet 5.5
+spatialagent,151510,8,True,False,True,,0.3843966020606789,0.5503018039896322,4595.0,Claude Sonnet 5.5
+spatialagent,151510,9,True,False,True,,0.4826564784339107,0.6175170296899252,4595.0,Claude Sonnet 5.5
+spatialagent,151669,0,True,False,True,,0.3050420957086484,0.5095793662252921,3636.0,Claude Sonnet 5.5
+spatialagent,151669,1,True,False,True,,0.2344976097549844,0.3588419478077729,3636.0,Claude Sonnet 5.5
+spatialagent,151669,2,True,False,True,,0.2595924221411339,0.4636910299984319,3636.0,Claude Sonnet 5.5
+spatialagent,151669,3,True,False,True,,0.2616759254999862,0.4725956095058553,3636.0,Claude Sonnet 5.5
+spatialagent,151669,4,True,False,True,,0.274357555464077,0.4782093946887018,3636.0,Claude Sonnet 5.5
+spatialagent,151669,5,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,Claude Sonnet 5.5
+spatialagent,151669,6,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,Claude Sonnet 5.5
+spatialagent,151669,7,True,False,True,,0.397013580357499,0.4553671007233398,3636.0,Claude Sonnet 5.5
+spatialagent,151669,8,True,False,True,,0.2633478821811224,0.4723860550470837,3636.0,Claude Sonnet 5.5
+spatialagent,151669,9,True,False,True,,0.2559075186973757,0.4622114555977471,3636.0,Claude Sonnet 5.5
+spatialagent,151670,0,True,False,True,,0.3168398819525205,0.47902349589057,3484.0,Claude Sonnet 5.5
+spatialagent,151670,1,True,False,True,,0.3558659386102392,0.5333286352633965,3484.0,Claude Sonnet 5.5
+spatialagent,151670,2,True,False,True,,0.2416600541724481,0.4709106885486098,3484.0,Claude Sonnet 5.5
+spatialagent,151670,3,True,False,True,,0.4255419217784189,0.5348901512904866,3484.0,Claude Sonnet 5.5
+spatialagent,151670,4,True,False,True,,0.4195333998413645,0.5190260470032714,3484.0,Claude Sonnet 5.5
+spatialagent,151670,5,True,False,True,,0.2777397356415798,0.4999560056154792,3484.0,Claude Sonnet 5.5
+spatialagent,151670,6,True,False,True,,0.4116809812350775,0.5385790110483807,3484.0,Claude Sonnet 5.5
+spatialagent,151670,7,True,False,True,,0.3344733591292481,0.4900423370204585,3484.0,Claude Sonnet 5.5
+spatialagent,151670,8,True,False,True,,0.3472116160507655,0.5325020460401999,3484.0,Claude Sonnet 5.5
+spatialagent,151670,9,True,False,True,,0.3018297782969956,0.4867890388585887,3484.0,Claude Sonnet 5.5
+spatialagent,151671,0,True,False,True,,0.4784720297781765,0.5955279922758298,4093.0,Claude Sonnet 5.5
+spatialagent,151671,1,True,False,True,,0.5392195253971468,0.6327529901472883,4093.0,Claude Sonnet 5.5
+spatialagent,151671,2,True,False,True,,0.5345910400087391,0.6516442284976559,4093.0,Claude Sonnet 5.5
+spatialagent,151671,3,True,False,True,,0.4965836080867462,0.6064761899685144,4093.0,Claude Sonnet 5.5
+spatialagent,151671,4,True,False,True,,0.4760799598129785,0.6046386438646109,4093.0,Claude Sonnet 5.5
+spatialagent,151671,5,True,False,True,,0.421367035277854,0.5476401475114839,4093.0,Claude Sonnet 5.5
+spatialagent,151671,6,True,False,True,,0.4535750054169679,0.5720375240770444,4093.0,Claude Sonnet 5.5
+spatialagent,151671,7,True,False,True,,0.4456118098947798,0.6096050470450567,4093.0,Claude Sonnet 5.5
+spatialagent,151671,8,True,False,True,,0.5297117977572074,0.6612294128720253,4093.0,Claude Sonnet 5.5
+spatialagent,151671,9,True,False,True,,0.4278318242506977,0.5546635544549964,4093.0,Claude Sonnet 5.5
+spatialagent,151672,0,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,Claude Sonnet 5.5
+spatialagent,151672,1,True,False,True,,0.51766807497142,0.6215879733384655,3888.0,Claude Sonnet 5.5
+spatialagent,151672,2,True,False,True,,0.4828722122262643,0.5907214589582459,3888.0,Claude Sonnet 5.5
+spatialagent,151672,3,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,Claude Sonnet 5.5
+spatialagent,151672,4,True,False,True,,0.4813311826876031,0.598983580700912,3888.0,Claude Sonnet 5.5
+spatialagent,151672,5,True,False,True,,0.5259792048022959,0.6278310365925764,3888.0,Claude Sonnet 5.5
+spatialagent,151672,6,True,False,True,,0.5209634478848896,0.6284931925345244,3888.0,Claude Sonnet 5.5
+spatialagent,151672,7,True,False,True,,0.5235668739233028,0.6286510100152313,3888.0,Claude Sonnet 5.5
+spatialagent,151672,8,True,False,True,,0.5308505869439203,0.6261895666182845,3888.0,Claude Sonnet 5.5
+spatialagent,151672,9,True,False,True,,0.5124733401396064,0.60984660998817,3888.0,Claude Sonnet 5.5
+spatialagent,151673,0,True,False,True,,0.3231864783075561,0.4738791465815855,3611.0,Claude Sonnet 5.5
+spatialagent,151673,1,True,False,True,,0.3199335838433037,0.4740323745265002,3611.0,Claude Sonnet 5.5
+spatialagent,151673,2,True,False,True,,0.4628520073975063,0.5914084177672427,3611.0,Claude Sonnet 5.5
+spatialagent,151673,3,True,False,True,,0.5179336782386866,0.6396055859840125,3611.0,Claude Sonnet 5.5
+spatialagent,151673,4,True,False,True,,0.3239980069008514,0.4695755888207213,3611.0,Claude Sonnet 5.5
+spatialagent,151673,5,True,False,True,,0.4991234892139951,0.6083949468642218,3611.0,Claude Sonnet 5.5
+spatialagent,151673,6,True,False,True,,0.2721709461328475,0.4085179312107257,3611.0,Claude Sonnet 5.5
+spatialagent,151673,7,True,False,True,,0.4628520073975063,0.5914084177672427,3611.0,Claude Sonnet 5.5
+spatialagent,151673,8,True,False,True,,0.2794394404034429,0.4398046519131957,3611.0,Claude Sonnet 5.5
+spatialagent,151673,9,True,False,True,,0.2794394404034429,0.4398046519131957,3611.0,Claude Sonnet 5.5
+spatialagent,151674,0,True,False,True,,0.3936778304128827,0.5572864777309927,3635.0,Claude Sonnet 5.5
+spatialagent,151674,1,True,False,True,,0.3793877579748353,0.5100825474046602,3635.0,Claude Sonnet 5.5
+spatialagent,151674,2,True,False,True,,0.4888905515324775,0.6020475100353108,3635.0,Claude Sonnet 5.5
+spatialagent,151674,3,True,False,True,,0.4555144480984499,0.5633564539939339,3635.0,Claude Sonnet 5.5
+spatialagent,151674,4,True,False,True,,0.3915557623112234,0.5268921600053086,3635.0,Claude Sonnet 5.5
+spatialagent,151674,5,True,False,True,,0.4642935895923844,0.5721905608442437,3635.0,Claude Sonnet 5.5
+spatialagent,151674,6,True,False,True,,0.2474131960183641,0.4336708359990614,3635.0,Claude Sonnet 5.5
+spatialagent,151674,7,True,False,True,,0.462361813031475,0.5739394317639486,3635.0,Claude Sonnet 5.5
+spatialagent,151674,8,True,False,True,,0.3559760501877677,0.5198800802331928,3635.0,Claude Sonnet 5.5
+spatialagent,151674,9,True,False,True,,0.3269693441545351,0.4304288098815034,3635.0,Claude Sonnet 5.5
+spatialagent,151675,0,True,False,True,,0.4734784238021868,0.5966596979970832,3566.0,Claude Sonnet 5.5
+spatialagent,151675,1,True,False,True,,0.419154151179882,0.558281478326584,3566.0,Claude Sonnet 5.5
+spatialagent,151675,2,True,False,True,,0.3825790039629252,0.5298975651389395,3566.0,Claude Sonnet 5.5
+spatialagent,151675,3,True,False,True,,0.4745471108499148,0.6015229001139784,3566.0,Claude Sonnet 5.5
+spatialagent,151675,4,True,False,True,,0.4598942304254808,0.5664350639184268,3566.0,Claude Sonnet 5.5
+spatialagent,151675,5,True,False,True,,0.463006399137341,0.5975914443602506,3566.0,Claude Sonnet 5.5
+spatialagent,151675,6,True,False,True,,0.4860039684604574,0.6091381758174469,3566.0,Claude Sonnet 5.5
+spatialagent,151675,7,True,False,True,,0.448755562453611,0.5800739689026911,3566.0,Claude Sonnet 5.5
+spatialagent,151675,8,True,False,True,,0.5165046119867368,0.6203445313494956,3566.0,Claude Sonnet 5.5
+spatialagent,151675,9,True,False,True,,0.4861097519097188,0.6084601139202195,3566.0,Claude Sonnet 5.5
+spatialagent,151676,0,True,False,True,,0.3556319005517467,0.5361640003335658,3431.0,Claude Sonnet 5.5
+spatialagent,151676,1,True,False,True,,0.3030074129615815,0.4775598084002287,3431.0,Claude Sonnet 5.5
+spatialagent,151676,2,True,False,True,,0.4088818092273057,0.5481482349284673,3431.0,Claude Sonnet 5.5
+spatialagent,151676,3,True,False,True,,0.2689614418989008,0.4611497537562133,3431.0,Claude Sonnet 5.5
+spatialagent,151676,4,True,False,True,,0.3425132746547251,0.5050346573802318,3431.0,Claude Sonnet 5.5
+spatialagent,151676,5,True,False,True,,0.3961070385850746,0.5190064245867257,3431.0,Claude Sonnet 5.5
+spatialagent,151676,6,True,False,False,,,,,Claude Sonnet 5.5
+spatialagent,151676,7,True,False,True,,0.3518965263242014,0.5161929226096469,3431.0,Claude Sonnet 5.5
+spatialagent,151676,8,True,False,True,,0.269965392899795,0.4549209446926557,3431.0,Claude Sonnet 5.5
+spatialagent,151676,9,True,False,True,,0.3587182631027782,0.50272116682407,3431.0,Claude Sonnet 5.5
+stagent,151507,0,True,False,True,,0.5277144162763121,0.6930818207419163,4221.0,Claude Sonnet 5.5
+stagent,151507,1,True,False,True,,0.489330155372108,0.5858571645162037,4221.0,Claude Sonnet 5.5
+stagent,151507,2,True,False,True,,0.5607631998007194,0.7039978348876654,4221.0,Claude Sonnet 5.5
+stagent,151507,3,True,False,True,,0.4632885688448019,0.6638860941294195,4221.0,Claude Sonnet 5.5
+stagent,151507,4,True,True,True,,0.5238844511876143,0.6203288496111459,4221.0,Claude Sonnet 5.5
+stagent,151507,5,True,False,True,,0.4939316764877086,0.6035323963572993,4221.0,Claude Sonnet 5.5
+stagent,151507,6,True,False,True,,0.49698691074203,0.6681150586007635,4221.0,Claude Sonnet 5.5
+stagent,151507,7,True,False,True,,0.4383373156320799,0.6310124862787732,4221.0,Claude Sonnet 5.5
+stagent,151507,8,True,False,True,,0.574117910374735,0.6826339967954996,4221.0,Claude Sonnet 5.5
+stagent,151507,9,True,False,True,,0.5022835239422136,0.5915722022360794,4221.0,Claude Sonnet 5.5
+stagent,151508,0,True,False,True,,0.5244341809394547,0.6705090587761859,4381.0,Claude Sonnet 5.5
+stagent,151508,1,True,False,True,,0.454880403615773,0.6260739238563493,4381.0,Claude Sonnet 5.5
+stagent,151508,2,True,False,True,,0.4180265260932194,0.5649958517994449,4381.0,Claude Sonnet 5.5
+stagent,151508,3,True,False,True,,0.4021931083971369,0.5379949236838037,4381.0,Claude Sonnet 5.5
+stagent,151508,4,True,False,True,,0.5016638592616297,0.6252326443572112,4381.0,Claude Sonnet 5.5
+stagent,151508,5,True,False,True,,0.4454588790277716,0.6267586369154052,4381.0,Claude Sonnet 5.5
+stagent,151508,6,True,False,True,,0.4464167094439967,0.5648309592839337,4381.0,Claude Sonnet 5.5
+stagent,151508,7,True,False,True,,0.4486363401127028,0.6130895108647896,4381.0,Claude Sonnet 5.5
+stagent,151508,8,True,False,True,,0.4590942889765237,0.5859087291880385,4381.0,Claude Sonnet 5.5
+stagent,151508,9,True,False,True,,0.4494868901930026,0.6160659564254336,4381.0,Claude Sonnet 5.5
+stagent,151509,0,True,False,True,,0.5006702473364482,0.6346753721216722,4788.0,Claude Sonnet 5.5
+stagent,151509,1,True,False,True,,0.280267061444216,0.4721542667473353,4788.0,Claude Sonnet 5.5
+stagent,151509,2,True,False,True,,0.4698859097685831,0.6154314957796455,4788.0,Claude Sonnet 5.5
+stagent,151509,3,True,False,True,,0.3236534232171356,0.5217066301870782,4788.0,Claude Sonnet 5.5
+stagent,151509,4,True,False,True,,0.4650305807507698,0.6486786577727908,4788.0,Claude Sonnet 5.5
+stagent,151509,5,True,False,True,,0.3886984820355434,0.5811626453979726,4788.0,Claude Sonnet 5.5
+stagent,151509,6,True,False,True,,0.4624202307773669,0.6394375062370345,4788.0,Claude Sonnet 5.5
+stagent,151509,7,True,False,True,,0.3604869028411533,0.5351577829892351,4788.0,Claude Sonnet 5.5
+stagent,151509,8,True,False,True,,0.3712497486835216,0.5622276454369366,4788.0,Claude Sonnet 5.5
+stagent,151509,9,True,False,True,,0.4301672921486486,0.5658124768167546,4788.0,Claude Sonnet 5.5
+stagent,151510,0,True,False,True,,0.4433494366087564,0.6090624470716068,4595.0,Claude Sonnet 5.5
+stagent,151510,1,True,False,True,,0.3795559153067818,0.5724389549524457,4595.0,Claude Sonnet 5.5
+stagent,151510,2,True,False,True,,0.2195255396345307,0.3729533257063442,4595.0,Claude Sonnet 5.5
+stagent,151510,3,True,False,True,,0.5059678555106006,0.6548335568362706,4595.0,Claude Sonnet 5.5
+stagent,151510,4,True,False,True,,0.3649353551097914,0.5440043728322677,4595.0,Claude Sonnet 5.5
+stagent,151510,5,True,False,True,,0.4721946613942553,0.5785303304149566,4595.0,Claude Sonnet 5.5
+stagent,151510,6,True,False,True,,0.4959960040865523,0.6478550473098227,4595.0,Claude Sonnet 5.5
+stagent,151510,7,True,False,True,,0.4848055773470693,0.6250606108830608,4595.0,Claude Sonnet 5.5
+stagent,151510,8,True,False,True,,0.423218610637784,0.5800551422554245,4595.0,Claude Sonnet 5.5
+stagent,151510,9,True,False,True,,0.513204133073102,0.6622098091342556,4595.0,Claude Sonnet 5.5
+stagent,151669,0,True,False,True,,0.4316068418370796,0.5929922552271851,3636.0,Claude Sonnet 5.5
+stagent,151669,1,True,False,True,,0.4076187387784083,0.5726613362419185,3636.0,Claude Sonnet 5.5
+stagent,151669,2,True,False,True,,0.3972924734070824,0.5505476321338253,3636.0,Claude Sonnet 5.5
+stagent,151669,3,True,False,True,,-0.0524608767881139,0.0351812481661451,3636.0,Claude Sonnet 5.5
+stagent,151669,4,True,False,True,,0.4044006754173794,0.5581722482450784,3636.0,Claude Sonnet 5.5
+stagent,151669,5,True,False,True,,-0.0532799271932798,0.0357745319133469,3636.0,Claude Sonnet 5.5
+stagent,151669,6,True,False,True,,0.2564592515164788,0.430174406517789,3636.0,Claude Sonnet 5.5
+stagent,151669,7,True,False,True,,0.4068514750595268,0.5681282532514124,3636.0,Claude Sonnet 5.5
+stagent,151669,8,True,False,True,,0.4840537487286183,0.60835630835629,3636.0,Claude Sonnet 5.5
+stagent,151669,9,True,False,True,,0.4057820859759205,0.5675929674757795,3636.0,Claude Sonnet 5.5
+stagent,151670,0,True,False,True,,0.3132211711375783,0.5525988359293149,3484.0,Claude Sonnet 5.5
+stagent,151670,1,True,False,True,,0.3020314376563063,0.5423981770130653,3484.0,Claude Sonnet 5.5
+stagent,151670,2,True,False,True,,0.2111126236673576,0.4073872613969337,3484.0,Claude Sonnet 5.5
+stagent,151670,3,True,False,True,,0.4151080060667126,0.5593480780156145,3484.0,Claude Sonnet 5.5
+stagent,151670,4,True,False,True,,-0.0820119499984143,0.0529217449258252,3484.0,Claude Sonnet 5.5
+stagent,151670,5,True,False,True,,0.375395083556527,0.4993107688319027,3484.0,Claude Sonnet 5.5
+stagent,151670,6,True,False,True,,0.237000555438479,0.4781525459315493,3484.0,Claude Sonnet 5.5
+stagent,151670,7,True,False,True,,0.3828858746459712,0.5532701694518797,3484.0,Claude Sonnet 5.5
+stagent,151670,8,True,False,True,,0.3888099746002606,0.5269916049585484,3484.0,Claude Sonnet 5.5
+stagent,151670,9,True,False,True,,0.3041668233282837,0.5475591220738734,3484.0,Claude Sonnet 5.5
+stagent,151671,0,True,False,True,,0.2892248330459503,0.4347299165628295,4093.0,Claude Sonnet 5.5
+stagent,151671,1,True,False,True,,0.6014210771426489,0.632714426051481,4093.0,Claude Sonnet 5.5
+stagent,151671,2,True,False,True,,0.5688234056087761,0.667255851399796,4093.0,Claude Sonnet 5.5
+stagent,151671,3,True,False,True,,0.5154600945621295,0.648736945444299,4093.0,Claude Sonnet 5.5
+stagent,151671,4,True,False,True,,0.3507297553548543,0.5326595467164584,4093.0,Claude Sonnet 5.5
+stagent,151671,5,True,False,True,,0.5775555576089096,0.6795203168979939,4093.0,Claude Sonnet 5.5
+stagent,151671,6,True,False,True,,0.5796957383654343,0.6755548027988626,4093.0,Claude Sonnet 5.5
+stagent,151671,7,True,False,True,,0.4789419154104564,0.615931673527503,4093.0,Claude Sonnet 5.5
+stagent,151671,8,True,False,True,,0.5233049747450514,0.6390581095083459,4093.0,Claude Sonnet 5.5
+stagent,151671,9,True,False,True,,0.567404370057801,0.62595833128993,4093.0,Claude Sonnet 5.5
+stagent,151672,0,True,False,True,,0.7367216341409543,0.7110434192937487,3888.0,Claude Sonnet 5.5
+stagent,151672,1,True,False,True,,0.7369144064630413,0.698783416668163,3888.0,Claude Sonnet 5.5
+stagent,151672,2,True,False,True,,0.4572459178622248,0.6175060986434597,3888.0,Claude Sonnet 5.5
+stagent,151672,3,True,False,True,,0.519551113141024,0.6287702002849201,3888.0,Claude Sonnet 5.5
+stagent,151672,4,True,False,True,,0.4970067810100335,0.6021388055323241,3888.0,Claude Sonnet 5.5
+stagent,151672,5,True,False,True,,0.5702066736052706,0.6299510673077658,3888.0,Claude Sonnet 5.5
+stagent,151672,6,True,False,True,,0.4959560057294634,0.6561558207267696,3888.0,Claude Sonnet 5.5
+stagent,151672,7,True,False,True,,0.5000589892163682,0.6551838841963368,3888.0,Claude Sonnet 5.5
+stagent,151672,8,True,False,True,,0.5242679685821245,0.6385229482435343,3888.0,Claude Sonnet 5.5
+stagent,151672,9,True,False,True,,0.5359749388115865,0.6384009534667837,3888.0,Claude Sonnet 5.5
+stagent,151673,0,True,False,True,,0.589427526037399,0.7246082006528554,3611.0,Claude Sonnet 5.5
+stagent,151673,1,True,False,True,,0.5915485780402517,0.7242186944589998,3611.0,Claude Sonnet 5.5
+stagent,151673,2,True,False,True,,0.4899777656254364,0.5949816475024763,3611.0,Claude Sonnet 5.5
+stagent,151673,3,True,False,True,,0.4950495221426558,0.6586297722224155,3611.0,Claude Sonnet 5.5
+stagent,151673,4,True,False,True,,0.5793144014793757,0.7125021232729241,3611.0,Claude Sonnet 5.5
+stagent,151673,5,True,False,True,,0.5870284717093976,0.7234740266820936,3611.0,Claude Sonnet 5.5
+stagent,151673,6,True,False,True,,0.5879219819600511,0.7237541315790237,3611.0,Claude Sonnet 5.5
+stagent,151673,7,True,False,True,,0.436639563706661,0.5678903734441669,3611.0,Claude Sonnet 5.5
+stagent,151673,8,True,False,True,,0.4003841376824106,0.5972804193300777,3611.0,Claude Sonnet 5.5
+stagent,151673,9,True,False,True,,0.5159406367668977,0.6882409048201853,3611.0,Claude Sonnet 5.5
+stagent,151674,0,True,False,True,,0.2613940072234888,0.468018555590025,3635.0,Claude Sonnet 5.5
+stagent,151674,1,True,False,True,,0.6097828252017918,0.7321257213656334,3635.0,Claude Sonnet 5.5
+stagent,151674,2,True,False,True,,0.529830166818375,0.7023497503703262,3635.0,Claude Sonnet 5.5
+stagent,151674,3,True,False,True,,0.6066274558817814,0.7336838083806493,3635.0,Claude Sonnet 5.5
+stagent,151674,4,True,False,True,,0.5260622654545155,0.7012542095137573,3635.0,Claude Sonnet 5.5
+stagent,151674,5,True,False,True,,0.6088172812183235,0.7341136478635165,3635.0,Claude Sonnet 5.5
+stagent,151674,6,True,False,True,,0.4025443867289779,0.5590723326435277,3635.0,Claude Sonnet 5.5
+stagent,151674,7,True,False,True,,0.3417303903867634,0.5158229407334249,3635.0,Claude Sonnet 5.5
+stagent,151674,8,True,False,True,,0.5653188584333693,0.708014191516626,3635.0,Claude Sonnet 5.5
+stagent,151674,9,True,False,True,,0.5551394918496636,0.6929235210971644,3635.0,Claude Sonnet 5.5
+stagent,151675,0,True,False,True,,0.4767443677439185,0.5955886280315583,3566.0,Claude Sonnet 5.5
+stagent,151675,1,True,False,True,,0.5062333947588848,0.6840487886027599,3566.0,Claude Sonnet 5.5
+stagent,151675,2,True,False,True,,0.5048263969157893,0.6781374394643411,3566.0,Claude Sonnet 5.5
+stagent,151675,3,True,False,True,,0.5513374737925745,0.7106789146739572,3566.0,Claude Sonnet 5.5
+stagent,151675,4,True,False,True,,0.4659904384564515,0.6263201441907363,3566.0,Claude Sonnet 5.5
+stagent,151675,5,True,False,True,,0.4681963289654801,0.6038813669624506,3566.0,Claude Sonnet 5.5
+stagent,151675,6,True,False,True,,0.5069184466752996,0.683205998018347,3566.0,Claude Sonnet 5.5
+stagent,151675,7,True,False,True,,0.4066296233081259,0.5489419171689572,3566.0,Claude Sonnet 5.5
+stagent,151675,8,True,False,True,,0.5116543581978674,0.6469070599286387,3566.0,Claude Sonnet 5.5
+stagent,151675,9,True,False,True,,0.4854548878057958,0.6514621222849846,3566.0,Claude Sonnet 5.5
+stagent,151676,0,True,False,True,,0.5483458143379706,0.6837747653443988,3431.0,Claude Sonnet 5.5
+stagent,151676,1,True,False,True,,0.4620469476863051,0.6269289204884133,3431.0,Claude Sonnet 5.5
+stagent,151676,2,True,False,True,,0.364060217423669,0.4962755821904625,3431.0,Claude Sonnet 5.5
+stagent,151676,3,True,False,True,,0.3089420220758926,0.4678016875514884,3431.0,Claude Sonnet 5.5
+stagent,151676,4,True,False,True,,0.3036517095542126,0.4816980093472807,3431.0,Claude Sonnet 5.5
+stagent,151676,5,True,False,True,,0.3661628058347267,0.5373325289269765,3431.0,Claude Sonnet 5.5
+stagent,151676,6,True,False,True,,0.4370590141371309,0.5979996770097729,3431.0,Claude Sonnet 5.5
+stagent,151676,7,True,False,True,,0.4521657314732337,0.5862924700864998,3431.0,Claude Sonnet 5.5
+stagent,151676,8,True,False,True,,0.2023185171581437,0.4442815466874475,3431.0,Claude Sonnet 5.5
+stagent,151676,9,True,False,True,,0.2978160417373091,0.4711527792005531,3431.0,Claude Sonnet 5.5
+chatspatial,151507,0,True,False,False,stagate,0.2311400329562139,0.5240790259597186,4214.0,Qwen3.8 27B
+chatspatial,151507,1,True,False,True,graphst,0.4547195814031339,0.5499324371690626,4221.0,Qwen3.8 27B
+chatspatial,151507,2,True,False,False,leiden,0.4000609507553113,0.5248112542460688,4214.0,Qwen3.8 27B
+chatspatial,151507,3,True,False,True,leiden,0.4042761672458534,0.5611776508614644,4221.0,Qwen3.8 27B
+chatspatial,151507,4,True,False,True,banksy,0.3937673338130042,0.52351206084242,4221.0,Qwen3.8 27B
+chatspatial,151507,5,True,False,False,banksy,0.4267112114147503,0.5385713496598206,4214.0,Qwen3.8 27B
+chatspatial,151507,6,True,False,False,graphst,0.4636131665774843,0.5685328245266931,4214.0,Qwen3.8 27B
+chatspatial,151507,7,True,False,False,stagate,,,,Qwen3.8 27B
+chatspatial,151507,8,True,False,False,banksy,0.3393854782012148,0.5065156254473637,4214.0,Qwen3.8 27B
+chatspatial,151507,9,True,False,False,leiden,0.43623713131645,0.5647188424932839,4214.0,Qwen3.8 27B
+chatspatial,151508,0,True,False,False,stagate,0.5019869443778471,0.5979176556240883,4376.0,Qwen3.8 27B
+chatspatial,151508,1,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,Qwen3.8 27B
+chatspatial,151508,2,True,False,True,leiden,0.4055203839966727,0.5140250994741195,4381.0,Qwen3.8 27B
+chatspatial,151508,3,True,False,False,stagate,0.2458317503833856,0.4864507866969209,4376.0,Qwen3.8 27B
+chatspatial,151508,4,True,False,False,banksy,0.3250910267106783,0.5209919921890288,2585.0,Qwen3.8 27B
+chatspatial,151508,5,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,Qwen3.8 27B
+chatspatial,151508,6,True,False,True,stagate,0.2420614190685508,0.484489146703189,4381.0,Qwen3.8 27B
+chatspatial,151508,7,True,False,True,leiden,0.4055203839966727,0.5140250994741195,4381.0,Qwen3.8 27B
+chatspatial,151508,8,True,False,False,graphst,0.4476542003927162,0.5265569136244562,4376.0,Qwen3.8 27B
+chatspatial,151508,9,True,False,False,banksy,0.2401622630492252,0.4770973817859501,4376.0,Qwen3.8 27B
+chatspatial,151509,0,True,False,True,stagate,0.4251985427335449,0.6118890707945362,4788.0,Qwen3.8 27B
+chatspatial,151509,1,True,False,True,graphst,0.3597153469362985,0.5456038571468839,4788.0,Qwen3.8 27B
+chatspatial,151509,2,True,False,False,stagate,0.3317920510015983,0.5734801370885407,4758.0,Qwen3.8 27B
+chatspatial,151509,3,True,False,True,graphst,0.3443807710579217,0.5524292482293547,4788.0,Qwen3.8 27B
+chatspatial,151509,4,True,False,True,stagate,0.3349116557787351,0.5781036257237148,4788.0,Qwen3.8 27B
+chatspatial,151509,5,True,False,True,stagate,0.2914810092321073,0.5169243660353409,4788.0,Qwen3.8 27B
+chatspatial,151509,6,True,False,True,spagcn,0.3257333587717869,0.5460883878700049,4788.0,Qwen3.8 27B
+chatspatial,151509,7,True,False,True,banksy,0.2842643145588479,0.5014567052754226,4788.0,Qwen3.8 27B
+chatspatial,151509,8,True,False,True,leiden,0.3397777254597333,0.5201728296844454,4788.0,Qwen3.8 27B
+chatspatial,151509,9,True,False,False,stagate,0.2386265959019345,0.5032918671474543,4216.0,Qwen3.8 27B
+chatspatial,151510,0,True,False,False,stagate,0.4762013089984283,0.6265162410013995,4594.0,Qwen3.8 27B
+chatspatial,151510,1,True,False,False,banksy,0.2083797354268125,0.4616119442283147,3730.0,Qwen3.8 27B
+chatspatial,151510,2,True,False,False,leiden,0.3681219684437007,0.5293149782839753,4594.0,Qwen3.8 27B
+chatspatial,151510,3,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,Qwen3.8 27B
+chatspatial,151510,4,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,Qwen3.8 27B
+chatspatial,151510,5,True,False,False,leiden,0.3750613046813608,0.5129640572624753,4594.0,Qwen3.8 27B
+chatspatial,151510,6,True,False,False,graphst,0.3995492741181989,0.5155321194115203,4594.0,Qwen3.8 27B
+chatspatial,151510,7,True,False,False,banksy,0.246129200718372,0.461433189499374,4594.0,Qwen3.8 27B
+chatspatial,151510,8,True,False,False,stagate,0.3297322816470324,0.5001030708618502,4591.0,Qwen3.8 27B
+chatspatial,151510,9,True,False,False,leiden,0.3681219684437007,0.5293149782839753,4594.0,Qwen3.8 27B
+chatspatial,151669,0,True,False,True,leiden,0.3017958133894528,0.4049907887504747,3636.0,Qwen3.8 27B
+chatspatial,151669,1,True,False,True,banksy,0.1909501304044651,0.4457312188229756,3636.0,Qwen3.8 27B
+chatspatial,151669,2,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,Qwen3.8 27B
+chatspatial,151669,3,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,Qwen3.8 27B
+chatspatial,151669,4,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,Qwen3.8 27B
+chatspatial,151669,5,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,Qwen3.8 27B
+chatspatial,151669,6,True,False,True,graphst,0.2034021779015373,0.3876283139437622,3636.0,Qwen3.8 27B
+chatspatial,151669,7,True,False,True,stagate,0.3771106193498068,0.5975598738348952,3636.0,Qwen3.8 27B
+chatspatial,151669,8,True,False,True,leiden,0.2740131839474535,0.3867154722886973,3636.0,Qwen3.8 27B
+chatspatial,151669,9,True,False,True,leiden,0.3640612056969685,0.4922834239206882,3636.0,Qwen3.8 27B
+chatspatial,151670,0,True,False,True,stagate,0.3222078788639349,0.553810045069617,3484.0,Qwen3.8 27B
+chatspatial,151670,1,True,False,True,graphst,0.2685809568663462,0.4578583056612592,3484.0,Qwen3.8 27B
+chatspatial,151670,2,True,False,True,leiden,0.4237041410945812,0.562068789341699,3484.0,Qwen3.8 27B
+chatspatial,151670,3,True,False,True,graphst,0.2984141780472523,0.4976132323255735,3484.0,Qwen3.8 27B
+chatspatial,151670,4,True,False,True,graphst,0.2705386403104303,0.4605771384451347,3484.0,Qwen3.8 27B
+chatspatial,151670,5,True,False,False,spagcn,0.3079689670282088,0.4905088115339392,2716.0,Qwen3.8 27B
+chatspatial,151670,6,True,False,True,leiden,0.2073550410680968,0.4211468000849719,3484.0,Qwen3.8 27B
+chatspatial,151670,7,True,False,False,banksy,0.1762328175544468,0.4217005098298141,3422.0,Qwen3.8 27B
+chatspatial,151670,8,True,False,True,leiden,0.2073550410680968,0.4211468000849719,3484.0,Qwen3.8 27B
+chatspatial,151670,9,True,False,True,leiden,0.1957074098042809,0.4177241834697934,3484.0,Qwen3.8 27B
+chatspatial,151671,0,True,False,True,stagate,0.2718051563031477,0.4918554011945966,4093.0,Qwen3.8 27B
+chatspatial,151671,1,True,False,True,graphst,0.3410405546074196,0.5157133064910278,4093.0,Qwen3.8 27B
+chatspatial,151671,2,True,False,True,stagate,0.5215616056030311,0.6438376080695675,4093.0,Qwen3.8 27B
+chatspatial,151671,3,True,False,True,graphst,0.3410405546074196,0.5157133064910278,4093.0,Qwen3.8 27B
+chatspatial,151671,4,True,False,False,graphst,0.4585041130281121,0.5557236605685321,4052.0,Qwen3.8 27B
+chatspatial,151671,5,True,False,True,banksy,0.2781665342972048,0.4115808955204085,4093.0,Qwen3.8 27B
+chatspatial,151671,6,True,False,True,leiden,0.255298310482861,0.3938067655030358,4093.0,Qwen3.8 27B
+chatspatial,151671,7,True,False,False,leiden,0.3181305302673418,0.3799892585865098,4052.0,Qwen3.8 27B
+chatspatial,151671,8,True,False,True,stagate,0.5215616056030311,0.6438376080695675,4093.0,Qwen3.8 27B
+chatspatial,151671,9,True,False,True,banksy,0.3294214524071186,0.4495114240317328,4093.0,Qwen3.8 27B
+chatspatial,151672,0,True,False,True,graphst,0.3577999859714588,0.5086874282454323,3888.0,Qwen3.8 27B
+chatspatial,151672,1,True,False,True,banksy,0.3333819979352641,0.4754741984867463,3888.0,Qwen3.8 27B
+chatspatial,151672,2,True,False,True,leiden,0.39673262493336,0.5082521945421861,3888.0,Qwen3.8 27B
+chatspatial,151672,3,True,False,True,stagate,0.5879332199861865,0.6892782809699066,3888.0,Qwen3.8 27B
+chatspatial,151672,4,True,False,False,stagate,0.251784604913111,0.39766135815017,3860.0,Qwen3.8 27B
+chatspatial,151672,5,True,False,False,,,,,Qwen3.8 27B
+chatspatial,151672,6,True,False,True,stagate,0.5879332199861865,0.6892782809699066,3888.0,Qwen3.8 27B
+chatspatial,151672,7,True,False,False,leiden,0.2687167949222301,0.3702174778052283,3860.0,Qwen3.8 27B
+chatspatial,151672,8,True,False,True,leiden,0.2975333179793812,0.4359021363525832,3888.0,Qwen3.8 27B
+chatspatial,151672,9,True,False,True,banksy,0.3333819979352641,0.4754741984867463,3888.0,Qwen3.8 27B
+chatspatial,151673,0,True,False,False,banksy,0.3136368144155809,0.4766079850157953,3608.0,Qwen3.8 27B
+chatspatial,151673,1,True,False,True,graphst,0.3671557772775169,0.5148382604532261,3611.0,Qwen3.8 27B
+chatspatial,151673,2,True,False,True,graphst,0.3325026347813819,0.4994854543489824,3611.0,Qwen3.8 27B
+chatspatial,151673,3,True,False,True,stagate,0.4859483662412265,0.6647913511475784,3611.0,Qwen3.8 27B
+chatspatial,151673,4,True,False,False,leiden,0.2594373410855771,0.4217809058573261,3608.0,Qwen3.8 27B
+chatspatial,151673,5,True,False,False,graphst,0.3187518534287569,0.485673010553434,3608.0,Qwen3.8 27B
+chatspatial,151673,6,True,False,True,stagate,0.3855824485489848,0.6185012111267904,3611.0,Qwen3.8 27B
+chatspatial,151673,7,True,False,True,stagate,0.4859483662412265,0.6647913511475784,3611.0,Qwen3.8 27B
+chatspatial,151673,8,True,False,True,graphst,0.3325026347813819,0.4994854543489824,3611.0,Qwen3.8 27B
+chatspatial,151673,9,True,False,False,leiden,0.2885416266351724,0.4724714507732481,3608.0,Qwen3.8 27B
+chatspatial,151674,0,True,False,True,stagate,0.2268883469031813,0.4149203567613181,3635.0,Qwen3.8 27B
+chatspatial,151674,1,True,False,True,stagate,0.2468314181973003,0.4410224224926693,3635.0,Qwen3.8 27B
+chatspatial,151674,2,True,False,True,stagate,0.2468314181973003,0.4410224224926693,3635.0,Qwen3.8 27B
+chatspatial,151674,3,True,False,True,graphst,0.328552209049078,0.4427442638256735,3635.0,Qwen3.8 27B
+chatspatial,151674,4,True,False,True,leiden,0.3595445300148962,0.4550758411257344,3635.0,Qwen3.8 27B
+chatspatial,151674,5,True,False,True,graphst,0.345934019928266,0.4331449038487982,3635.0,Qwen3.8 27B
+chatspatial,151674,6,True,False,True,graphst,0.3914593038332375,0.4764512486292085,3635.0,Qwen3.8 27B
+chatspatial,151674,7,True,False,True,graphst,0.3479867320416182,0.4365813238980058,3635.0,Qwen3.8 27B
+chatspatial,151674,8,True,False,True,leiden,0.278586453676335,0.4640791855618369,3635.0,Qwen3.8 27B
+chatspatial,151674,9,True,False,False,stagate,0.2469434994590666,0.4481088780060462,3192.0,Qwen3.8 27B
+chatspatial,151675,0,True,False,False,banksy,0.5442496877493995,0.5641281165624883,2072.0,Qwen3.8 27B
+chatspatial,151675,1,True,False,True,stagate,0.2458800963117402,0.4601441751736168,3566.0,Qwen3.8 27B
+chatspatial,151675,2,True,False,True,banksy,0.2430694504596054,0.4428935724027765,3566.0,Qwen3.8 27B
+chatspatial,151675,3,True,False,True,banksy,0.3624072147023495,0.4754245694062428,3566.0,Qwen3.8 27B
+chatspatial,151675,4,True,False,True,spagcn,0.3513910759293904,0.5164505468255717,3566.0,Qwen3.8 27B
+chatspatial,151675,5,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,Qwen3.8 27B
+chatspatial,151675,6,True,False,False,leiden,0.5014354249608688,0.56891615707281,2072.0,Qwen3.8 27B
+chatspatial,151675,7,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,Qwen3.8 27B
+chatspatial,151675,8,True,False,True,leiden,0.3169680138480958,0.4199641093712576,3566.0,Qwen3.8 27B
+chatspatial,151675,9,True,False,True,leiden,0.1812684143214965,0.3093081249822523,3566.0,Qwen3.8 27B
+chatspatial,151676,0,True,False,True,graphst,0.3128130649283154,0.4560045308700597,3431.0,Qwen3.8 27B
+chatspatial,151676,1,True,False,False,banksy,0.2856301101857305,0.4152957244890097,3401.0,Qwen3.8 27B
+chatspatial,151676,2,True,False,False,banksy,0.2546081093347382,0.3884898611057807,3401.0,Qwen3.8 27B
+chatspatial,151676,3,True,False,True,leiden,0.3252567891967078,0.4697386078708815,3431.0,Qwen3.8 27B
+chatspatial,151676,4,True,False,True,stagate,0.421649404468101,0.6473859878965702,3431.0,Qwen3.8 27B
+chatspatial,151676,5,True,False,True,stagate,0.421649404468101,0.6473859878965702,3431.0,Qwen3.8 27B
+chatspatial,151676,6,True,False,False,leiden,0.3279197795823336,0.46235841437181,3401.0,Qwen3.8 27B
+chatspatial,151676,7,True,False,False,graphst,0.3164510220083286,0.4447930839322995,3401.0,Qwen3.8 27B
+chatspatial,151676,8,True,False,True,spagcn,0.3868121939860037,0.5221576363834687,3431.0,Qwen3.8 27B
+chatspatial,151676,9,True,False,False,stagate,0.2506910771301996,0.4696752258853762,3401.0,Qwen3.8 27B
+chatspatial_single,151507,0,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,1,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,2,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,3,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,4,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,5,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,6,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,7,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,8,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151507,9,True,False,True,spagcn,0.4322512973251579,0.5548453337778549,4221.0,Qwen3.8 27B
+chatspatial_single,151508,0,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,1,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,2,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,3,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,4,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,5,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,6,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,7,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,8,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151508,9,True,False,True,spagcn,0.4116620890627331,0.5266363700141484,4381.0,Qwen3.8 27B
+chatspatial_single,151509,0,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,1,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,2,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,3,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,4,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,5,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,6,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,7,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,8,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151509,9,True,False,True,spagcn,0.3948815439172837,0.5478301008914971,4788.0,Qwen3.8 27B
+chatspatial_single,151510,0,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,1,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,2,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,3,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,4,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,5,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,6,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,7,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,8,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151510,9,True,False,True,spagcn,0.4320630531775176,0.5516401930718637,4595.0,Qwen3.8 27B
+chatspatial_single,151669,0,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,1,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,2,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,3,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,4,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,5,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,6,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,7,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,8,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151669,9,True,False,True,spagcn,0.249086612369331,0.4583561695609444,3636.0,Qwen3.8 27B
+chatspatial_single,151670,0,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,1,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,2,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,3,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,4,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,5,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,6,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,7,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,8,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151670,9,True,False,True,spagcn,0.2223479762633542,0.4257950978445856,3484.0,Qwen3.8 27B
+chatspatial_single,151671,0,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,1,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,2,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,3,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,4,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,5,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,6,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,7,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,8,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151671,9,True,False,True,spagcn,0.401850987466389,0.5612135859185439,4093.0,Qwen3.8 27B
+chatspatial_single,151672,0,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,1,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,2,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,3,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,4,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,5,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,6,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,7,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,8,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151672,9,True,False,True,spagcn,0.3946220328723334,0.543151454100507,3888.0,Qwen3.8 27B
+chatspatial_single,151673,0,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,1,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,2,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,3,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,4,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,5,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,6,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,7,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,8,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151673,9,True,False,True,spagcn,0.4337691840118237,0.5722905374517588,3611.0,Qwen3.8 27B
+chatspatial_single,151674,0,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,1,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,2,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,3,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,4,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,5,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,6,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,7,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,8,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151674,9,True,False,True,spagcn,0.3948233777678224,0.5085900585247938,3635.0,Qwen3.8 27B
+chatspatial_single,151675,0,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,1,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,2,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,3,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,4,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,5,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,6,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,7,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,8,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151675,9,True,False,True,spagcn,0.415648566435578,0.529153008187079,3566.0,Qwen3.8 27B
+chatspatial_single,151676,0,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,1,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,2,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,3,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,4,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,5,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,6,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,7,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,8,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+chatspatial_single,151676,9,True,False,True,spagcn,0.3657921203352491,0.490569480753984,3431.0,Qwen3.8 27B
+spatialagent,151507,0,True,False,True,,0.2568944569535351,0.4657875502236081,4221.0,Qwen3.8 27B
+spatialagent,151507,1,True,False,True,,0.1963129894569345,0.4532279523058573,4221.0,Qwen3.8 27B
+spatialagent,151507,2,True,False,True,,0.3156104899076383,0.4064822972986644,4221.0,Qwen3.8 27B
+spatialagent,151507,3,True,False,True,,0.196608234527758,0.3856307158719376,4221.0,Qwen3.8 27B
+spatialagent,151507,4,True,False,True,,0.3732444745177441,0.4794953308555726,4221.0,Qwen3.8 27B
+spatialagent,151507,5,True,False,True,,0.2831899129658374,0.4784045559939445,4221.0,Qwen3.8 27B
+spatialagent,151507,6,True,False,True,,0.4682138401713976,0.5803876950663134,4221.0,Qwen3.8 27B
+spatialagent,151507,7,True,False,True,,0.3564366425808581,0.4344957192645552,4221.0,Qwen3.8 27B
+spatialagent,151507,8,True,False,True,,0.2487367123286255,0.4122196945986872,4221.0,Qwen3.8 27B
+spatialagent,151507,9,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151508,0,True,False,True,,0.2278096120734368,0.4988671181929386,4381.0,Qwen3.8 27B
+spatialagent,151508,1,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151508,2,True,False,True,,0.2755847541986533,0.4768717815666651,4381.0,Qwen3.8 27B
+spatialagent,151508,3,True,False,True,,0.2760784577776863,0.3859160601140972,4381.0,Qwen3.8 27B
+spatialagent,151508,4,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151508,5,True,False,True,,0.2111346636135583,0.364454679219285,4381.0,Qwen3.8 27B
+spatialagent,151508,6,True,False,True,,0.3073551909901817,0.5284453676946798,4381.0,Qwen3.8 27B
+spatialagent,151508,7,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151508,8,True,False,True,,0.2292498802933754,0.3808148208322751,4381.0,Qwen3.8 27B
+spatialagent,151508,9,True,False,True,,0.2274875120664754,0.3679042425523597,4381.0,Qwen3.8 27B
+spatialagent,151509,0,True,False,True,,0.1300172971245446,0.3288875563699208,4788.0,Qwen3.8 27B
+spatialagent,151509,1,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151509,2,True,False,True,,0.1766853552667325,0.3750714083208845,4788.0,Qwen3.8 27B
+spatialagent,151509,3,True,False,True,,0.2364082162714901,0.3992737346743294,4788.0,Qwen3.8 27B
+spatialagent,151509,4,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151509,5,True,False,True,,0.2125140416206933,0.3717529081861201,4788.0,Qwen3.8 27B
+spatialagent,151509,6,True,False,False,,0.0901574985447594,0.2055795900094717,3756.0,Qwen3.8 27B
+spatialagent,151509,7,True,False,True,,0.3250361152885271,0.450390110106901,4788.0,Qwen3.8 27B
+spatialagent,151509,8,True,False,True,,0.1410135682520174,0.3016264751301855,4788.0,Qwen3.8 27B
+spatialagent,151509,9,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151510,0,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151510,1,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,Qwen3.8 27B
+spatialagent,151510,2,True,False,True,,0.3276913803681092,0.4159162452496996,4595.0,Qwen3.8 27B
+spatialagent,151510,3,True,False,True,,0.3525575216624494,0.4214038675574474,4595.0,Qwen3.8 27B
+spatialagent,151510,4,True,False,True,,0.111903319533726,0.249893169032325,4595.0,Qwen3.8 27B
+spatialagent,151510,5,True,False,True,,0.335774306028699,0.4129090980114654,4595.0,Qwen3.8 27B
+spatialagent,151510,6,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151510,7,True,False,True,,0.1423541392585897,0.2981901260050315,4595.0,Qwen3.8 27B
+spatialagent,151510,8,True,False,True,,0.3464889683307555,0.4245477563035209,4595.0,Qwen3.8 27B
+spatialagent,151510,9,True,False,True,,0.3159215221149679,0.3887624624541726,4595.0,Qwen3.8 27B
+spatialagent,151669,0,True,False,True,,0.1994278922836531,0.3687660548672001,3636.0,Qwen3.8 27B
+spatialagent,151669,1,True,False,True,,0.188238654724581,0.3505486645307263,3636.0,Qwen3.8 27B
+spatialagent,151669,2,True,False,True,,0.1947835665567237,0.3278465827137921,3636.0,Qwen3.8 27B
+spatialagent,151669,3,True,False,True,,0.27689315790421,0.3667653215667854,3636.0,Qwen3.8 27B
+spatialagent,151669,4,True,False,True,,0.0750368864354596,0.2740917828725265,3636.0,Qwen3.8 27B
+spatialagent,151669,5,True,False,True,,0.1654095218180687,0.4351053747460613,3636.0,Qwen3.8 27B
+spatialagent,151669,6,True,False,True,,0.1337223576365014,0.3604672722853971,3636.0,Qwen3.8 27B
+spatialagent,151669,7,True,False,True,,0.3021756817152184,0.5401400884134311,3636.0,Qwen3.8 27B
+spatialagent,151669,8,True,False,True,,0.111608013672687,0.3577417927741221,3636.0,Qwen3.8 27B
+spatialagent,151669,9,True,False,True,,0.27689315790421,0.3667653215667854,3636.0,Qwen3.8 27B
+spatialagent,151670,0,True,False,True,,0.1256083965626868,0.3541223317702032,3484.0,Qwen3.8 27B
+spatialagent,151670,1,True,False,True,,0.1470250604386588,0.3564889937216953,3484.0,Qwen3.8 27B
+spatialagent,151670,2,True,False,True,,0.152755806913209,0.3330578396857335,3484.0,Qwen3.8 27B
+spatialagent,151670,3,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151670,4,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151670,5,True,False,True,,0.1830757150739945,0.3550422983862822,3484.0,Qwen3.8 27B
+spatialagent,151670,6,True,False,True,,0.1687830701917718,0.3706701011676812,3484.0,Qwen3.8 27B
+spatialagent,151670,7,True,False,True,,0.1785845311180341,0.388412292032515,3484.0,Qwen3.8 27B
+spatialagent,151670,8,True,False,True,,0.1697602311152824,0.3716360930802228,3484.0,Qwen3.8 27B
+spatialagent,151670,9,True,False,True,,0.1943878305315478,0.3430662887920322,3484.0,Qwen3.8 27B
+spatialagent,151671,0,True,False,True,,0.4311459433401701,0.5851682164959608,4093.0,Qwen3.8 27B
+spatialagent,151671,1,True,False,True,,0.2114807452547806,0.4210383674927721,4093.0,Qwen3.8 27B
+spatialagent,151671,2,True,False,True,,0.25957478121232,0.4087915794223329,4093.0,Qwen3.8 27B
+spatialagent,151671,3,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151671,4,True,False,False,,0.1901242976194743,0.3730693396993923,3854.0,Qwen3.8 27B
+spatialagent,151671,5,True,False,True,,0.263500073508246,0.3994450565614024,4093.0,Qwen3.8 27B
+spatialagent,151671,6,True,False,True,,0.1620542291004084,0.4404401555314721,4093.0,Qwen3.8 27B
+spatialagent,151671,7,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151671,8,True,False,True,,0.3137995406434388,0.3962186392274878,4093.0,Qwen3.8 27B
+spatialagent,151671,9,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151672,0,True,False,True,,0.3145686385802152,0.4374103429713563,3888.0,Qwen3.8 27B
+spatialagent,151672,1,True,False,True,,0.2656380652845106,0.3964409335176737,3888.0,Qwen3.8 27B
+spatialagent,151672,2,True,False,True,,0.2683332346224058,0.3806223164870222,3888.0,Qwen3.8 27B
+spatialagent,151672,3,True,False,True,,0.4147933482817329,0.4479384990159651,3888.0,Qwen3.8 27B
+spatialagent,151672,4,True,False,True,,0.1595848002170585,0.2000870775745809,3888.0,Qwen3.8 27B
+spatialagent,151672,5,True,False,True,,0.2932927184013214,0.4005209389007402,3888.0,Qwen3.8 27B
+spatialagent,151672,6,True,False,True,,0.2656380652845106,0.3964409335176737,3888.0,Qwen3.8 27B
+spatialagent,151672,7,True,False,True,,0.2932927184013214,0.4005209389007402,3888.0,Qwen3.8 27B
+spatialagent,151672,8,True,False,True,,0.5791623743628223,0.6802269989329353,3888.0,Qwen3.8 27B
+spatialagent,151672,9,True,False,True,,0.2652034077597411,0.3962133008302645,3888.0,Qwen3.8 27B
+spatialagent,151673,0,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151673,1,True,False,True,,0.2170484747426113,0.3472450106316834,3611.0,Qwen3.8 27B
+spatialagent,151673,2,True,False,True,,0.2534872083348687,0.4382303540219479,3611.0,Qwen3.8 27B
+spatialagent,151673,3,True,False,True,,0.4381479582021466,0.590534306833363,3611.0,Qwen3.8 27B
+spatialagent,151673,4,True,False,True,,0.2888354601340671,0.3674351121877364,3611.0,Qwen3.8 27B
+spatialagent,151673,5,True,False,True,,0.1979873330027033,0.3232953085182973,3611.0,Qwen3.8 27B
+spatialagent,151673,6,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151673,7,True,False,True,,0.1926416590681776,0.3948116018093404,3611.0,Qwen3.8 27B
+spatialagent,151673,8,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151673,9,True,False,True,,0.2806873276951003,0.4309088559942886,3527.0,Qwen3.8 27B
+spatialagent,151674,0,True,False,True,,0.3561085015117246,0.4504992112402178,3635.0,Qwen3.8 27B
+spatialagent,151674,1,True,False,True,,0.2936117685613615,0.4272796647577518,3635.0,Qwen3.8 27B
+spatialagent,151674,2,True,False,True,,0.3595624114818098,0.4835725467542376,3635.0,Qwen3.8 27B
+spatialagent,151674,3,True,False,True,,0.2266643748155258,0.3352603320490754,3635.0,Qwen3.8 27B
+spatialagent,151674,4,True,False,True,,0.3006703804652803,0.4379772996556568,3635.0,Qwen3.8 27B
+spatialagent,151674,5,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151674,6,True,False,True,,0.2264019569883987,0.4031481081717315,3635.0,Qwen3.8 27B
+spatialagent,151674,7,True,False,True,,0.3209782815030731,0.4507128741019582,3635.0,Qwen3.8 27B
+spatialagent,151674,8,True,False,True,,0.3368302647505076,0.4298830938077298,3635.0,Qwen3.8 27B
+spatialagent,151674,9,True,False,True,,0.3209782815030731,0.4507128741019582,3635.0,Qwen3.8 27B
+spatialagent,151675,0,True,False,True,,0.4088866632663372,0.5556405361538409,3566.0,Qwen3.8 27B
+spatialagent,151675,1,True,False,True,,0.4226541384779753,0.554981542786463,3566.0,Qwen3.8 27B
+spatialagent,151675,2,True,False,True,,0.3225882248165112,0.3970297586212613,3566.0,Qwen3.8 27B
+spatialagent,151675,3,True,False,True,,0.3719846433064639,0.4395529829107325,3566.0,Qwen3.8 27B
+spatialagent,151675,4,True,False,True,,0.2568081535810271,0.4157489018533136,3566.0,Qwen3.8 27B
+spatialagent,151675,5,True,False,True,,0.4014349728548905,0.5194509120604955,3566.0,Qwen3.8 27B
+spatialagent,151675,6,True,False,True,,0.3198783711158029,0.4290305673793192,3566.0,Qwen3.8 27B
+spatialagent,151675,7,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151675,8,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151675,9,True,False,True,,0.3257274866817257,0.4282612317589319,3566.0,Qwen3.8 27B
+spatialagent,151676,0,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151676,1,True,False,True,,0.3114238801362521,0.5070349606292247,3431.0,Qwen3.8 27B
+spatialagent,151676,2,True,False,True,,0.292540536303492,0.391682283799407,3431.0,Qwen3.8 27B
+spatialagent,151676,3,True,False,False,,,,,Qwen3.8 27B
+spatialagent,151676,4,True,False,True,,0.2665086566143014,0.3865327673746954,3431.0,Qwen3.8 27B
+spatialagent,151676,5,True,False,True,,0.2912775865985645,0.4335392142648656,3431.0,Qwen3.8 27B
+spatialagent,151676,6,True,False,True,,0.226272002219084,0.3953205321472562,3431.0,Qwen3.8 27B
+spatialagent,151676,7,True,False,True,,0.2668656176809461,0.3861521904035584,3431.0,Qwen3.8 27B
+spatialagent,151676,8,True,False,True,,0.1830850666077132,0.2634028071610517,3428.0,Qwen3.8 27B
+spatialagent,151676,9,True,False,True,,0.3035448551553542,0.48722517933525,3431.0,Qwen3.8 27B
+stagent,151507,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151507,1,True,False,True,,0.1694186219625583,0.2307981369571052,4221.0,Qwen3.8 27B
+stagent,151507,2,True,False,False,,,,,Qwen3.8 27B
+stagent,151507,3,True,False,False,,0.2154282027587758,0.3573330566841114,3194.0,Qwen3.8 27B
+stagent,151507,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151507,5,True,True,False,,0.0645247122996075,0.2290380498285697,49.0,Qwen3.8 27B
+stagent,151507,6,True,False,True,,0.3730177042075417,0.4778428130474235,4221.0,Qwen3.8 27B
+stagent,151507,7,True,False,True,,0.2367651625924422,0.4411427263984716,4221.0,Qwen3.8 27B
+stagent,151507,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151507,9,True,False,False,,,,,Qwen3.8 27B
+stagent,151508,0,True,False,True,,0.3008172242739089,0.3953614055445423,4381.0,Qwen3.8 27B
+stagent,151508,1,True,False,True,,0.2891590087564966,0.390294659891615,4381.0,Qwen3.8 27B
+stagent,151508,2,True,False,False,,0.2011911236014792,0.3448566284207458,3804.0,Qwen3.8 27B
+stagent,151508,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151508,4,True,False,True,,0.1504519476225245,0.2535179071718339,4381.0,Qwen3.8 27B
+stagent,151508,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151508,6,True,False,True,,0.3001584109338431,0.3911243104510753,4381.0,Qwen3.8 27B
+stagent,151508,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151508,8,True,False,False,,0.3104289956745112,0.3822461209848195,4381.0,Qwen3.8 27B
+stagent,151508,9,True,True,True,,0.257237470285105,0.3458911246844914,4381.0,Qwen3.8 27B
+stagent,151509,0,True,False,True,,0.1391950848839676,0.4561576944553691,4788.0,Qwen3.8 27B
+stagent,151509,1,True,False,True,,0.3351187006461985,0.4365440705460885,4788.0,Qwen3.8 27B
+stagent,151509,2,True,False,False,,,,,Qwen3.8 27B
+stagent,151509,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151509,4,True,False,True,,0.314811056882977,0.4107848494052893,4788.0,Qwen3.8 27B
+stagent,151509,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151509,6,True,False,True,,0.1870064097361802,0.3586873349138541,4788.0,Qwen3.8 27B
+stagent,151509,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151509,8,True,False,True,,0.2465352462979666,0.3929648891536553,4788.0,Qwen3.8 27B
+stagent,151509,9,True,False,True,,0.1058649247620761,0.2496087911276056,4788.0,Qwen3.8 27B
+stagent,151510,0,True,False,True,,0.131300842901816,0.3538673840260476,4595.0,Qwen3.8 27B
+stagent,151510,1,True,False,False,,,,,Qwen3.8 27B
+stagent,151510,2,True,False,True,,0.1914232834044523,0.4098953623354961,4595.0,Qwen3.8 27B
+stagent,151510,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151510,4,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,Qwen3.8 27B
+stagent,151510,5,True,False,True,,0.3356872953695999,0.4366197880044484,4595.0,Qwen3.8 27B
+stagent,151510,6,True,False,True,,0.3352864944967719,0.4098494778901071,4595.0,Qwen3.8 27B
+stagent,151510,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151510,8,True,False,False,,0.1229315179499111,0.1585153860655285,38.0,Qwen3.8 27B
+stagent,151510,9,True,False,True,,0.1578355260451673,0.3357580437000174,4595.0,Qwen3.8 27B
+stagent,151669,0,True,False,True,,0.5070753100192078,0.4185722827654735,3636.0,Qwen3.8 27B
+stagent,151669,1,True,False,False,,0.2272791671430142,0.3664248331338477,3422.0,Qwen3.8 27B
+stagent,151669,2,True,False,False,,0.2013670946379339,0.2377259522512015,3422.0,Qwen3.8 27B
+stagent,151669,3,True,True,False,,,,,Qwen3.8 27B
+stagent,151669,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151669,5,True,False,False,,0.0540432448172402,0.3644866206366113,3636.0,Qwen3.8 27B
+stagent,151669,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151669,7,True,False,True,,0.2439191938368916,0.4199437616175662,3636.0,Qwen3.8 27B
+stagent,151669,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151669,9,True,True,False,,,,,Qwen3.8 27B
+stagent,151670,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151670,1,True,False,True,,0.4254293349104374,0.4938138055408139,3484.0,Qwen3.8 27B
+stagent,151670,2,True,False,True,,0.2066972871256749,0.3339736190185366,3484.0,Qwen3.8 27B
+stagent,151670,3,True,False,True,,0.079956134026204,0.3511620391388275,3484.0,Qwen3.8 27B
+stagent,151670,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151670,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151670,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151670,7,True,False,True,,0.2727788991557813,0.3576690824234294,3484.0,Qwen3.8 27B
+stagent,151670,8,True,False,True,,0.0976788439246097,0.3745664256879214,3484.0,Qwen3.8 27B
+stagent,151670,9,True,False,True,,0.2119551453052544,0.3441526836700256,3484.0,Qwen3.8 27B
+stagent,151671,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,1,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,2,True,False,False,,0.0,0.0,24.0,Qwen3.8 27B
+stagent,151671,3,True,False,True,,0.2955210995769182,0.4155819297068364,4093.0,Qwen3.8 27B
+stagent,151671,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,7,True,False,False,,0.0,0.0,24.0,Qwen3.8 27B
+stagent,151671,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151671,9,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,1,True,False,False,,0.0,0.0,31.0,Qwen3.8 27B
+stagent,151672,2,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,5,True,False,True,,0.3474550763274802,0.3650482350387332,3888.0,Qwen3.8 27B
+stagent,151672,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,7,True,False,True,,0.2657613317214168,0.3926385977434172,3888.0,Qwen3.8 27B
+stagent,151672,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151672,9,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,1,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,2,True,False,False,,0.0538304833631705,0.0946207393902102,40.0,Qwen3.8 27B
+stagent,151673,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,4,True,False,True,,0.2140422784178282,0.3920075160178691,3611.0,Qwen3.8 27B
+stagent,151673,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151673,8,True,False,True,,0.4144638007564301,0.5185099681773768,3611.0,Qwen3.8 27B
+stagent,151673,9,True,False,False,,0.0538304833631705,0.0946207393902102,40.0,Qwen3.8 27B
+stagent,151674,0,True,False,False,,,,,Qwen3.8 27B
+stagent,151674,1,True,False,True,,0.163863199888781,0.4326852087904524,3635.0,Qwen3.8 27B
+stagent,151674,2,True,False,True,,0.1858012146627257,0.3744689708597132,3635.0,Qwen3.8 27B
+stagent,151674,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151674,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151674,5,True,False,True,,0.2081785446162969,0.4406675282410044,3635.0,Qwen3.8 27B
+stagent,151674,6,True,False,False,,,,,Qwen3.8 27B
+stagent,151674,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151674,8,True,False,True,,0.180080747843001,0.42518068899821,3635.0,Qwen3.8 27B
+stagent,151674,9,True,False,True,,0.327562330694149,0.4466585716615651,3635.0,Qwen3.8 27B
+stagent,151675,0,True,False,False,,,,0.0,Qwen3.8 27B
+stagent,151675,1,True,False,True,,0.2799700916535069,0.411409085454643,3566.0,Qwen3.8 27B
+stagent,151675,2,True,False,False,,,,,Qwen3.8 27B
+stagent,151675,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151675,4,True,False,False,,,,,Qwen3.8 27B
+stagent,151675,5,True,False,True,,0.3225860099581417,0.4122939404263475,3566.0,Qwen3.8 27B
+stagent,151675,6,True,False,False,,,,0.0,Qwen3.8 27B
+stagent,151675,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151675,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151675,9,True,False,True,,0.1751722434867272,0.4145216860558494,3566.0,Qwen3.8 27B
+stagent,151676,0,True,False,True,,0.1799069613665853,0.3709841253426218,3431.0,Qwen3.8 27B
+stagent,151676,1,True,False,True,,0.2077716823537921,0.2931993878541508,3431.0,Qwen3.8 27B
+stagent,151676,2,True,False,False,,,,0.0,Qwen3.8 27B
+stagent,151676,3,True,False,False,,,,,Qwen3.8 27B
+stagent,151676,4,True,False,True,,0.1951916907759447,0.3132796863978914,3431.0,Qwen3.8 27B
+stagent,151676,5,True,False,False,,,,,Qwen3.8 27B
+stagent,151676,6,True,False,True,,0.2828534906390217,0.3920084395080513,3431.0,Qwen3.8 27B
+stagent,151676,7,True,False,False,,,,,Qwen3.8 27B
+stagent,151676,8,True,False,False,,,,,Qwen3.8 27B
+stagent,151676,9,True,False,False,,,,,Qwen3.8 27B
