@@ -53,9 +53,9 @@ TABLE_5_ROWS = [
     },
     {
         "Workflow Aspect": "Cross-Language Integration (e.g., Python to R)",
-        "ChatSpatial (Conversational Orchestration)": "Handled inside wrappers and recorded in the workflow log. The framework manages data conversion without user-written export scripts.",
+        "ChatSpatial (Conversational Orchestration)": "Handled inside wrappers and recorded in the workflow log; data conversion requires no user-written export scripts",
         "GUI Platforms (e.g., Loupe Browser, Giotto Viewer)": "Generally confined to a single ecosystem (Python or R); cross-language workflows not supported",
-        "Direct Programming (Python/R)": "Manual and error-prone. Requires writing explicit export/import scripts (e.g., via zellkonverter).",
+        "Direct Programming (Python/R)": "Manual and error-prone; requires explicit export/import scripts (e.g., via zellkonverter)",
     },
     {
         "Workflow Aspect": "Parameter Selection",
@@ -71,9 +71,9 @@ TABLE_5_ROWS = [
     },
     {
         "Workflow Aspect": "Role of Foundational Libraries (Scanpy, Seurat, etc.)",
-        "ChatSpatial (Conversational Orchestration)": "Act as versioned execution engines invoked through auditable schemas.",
+        "ChatSpatial (Conversational Orchestration)": "Act as versioned execution engines invoked through auditable schemas",
         "GUI Platforms (e.g., Loupe Browser, Giotto Viewer)": "Bundled internally; user interacts through the GUI layer",
-        "Direct Programming (Python/R)": "Act as the direct, code-level interface for the user.",
+        "Direct Programming (Python/R)": "Act as the direct, code-level interface for the user",
     },
 ]
 
